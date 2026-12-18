@@ -43,9 +43,32 @@ def http_get_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
+
+def has_espn_fixtures_in_window(espn_slug: str, now_utc: datetime.datetime, window_end: datetime.datetime) -> bool:
+    """Free zero-API pre-check via public ESPN scoreboard. Fail-open (True) on any error."""
+    if not espn_slug:
+        return True
+    d1 = now_utc.strftime("%Y%m%d")
+    d2 = (window_end + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/scoreboard?dates={d1}-{d2}"
+    try:
+        data = http_get_json(url)
+        events = data.get("events", [])
+        for ev in events:
+            dt_str = ev.get("date", "")
+            if not dt_str:
+                continue
+            ct = datetime.datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+            if now_utc + datetime.timedelta(minutes=15) <= ct <= window_end:
+                return True
+        return False
+    except Exception:
+        return True
+
+
 def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
     now_bj = now_utc.astimezone(BJ_TZ)
-    # 仅抓取当晚至次日北京时间中午 12:00 开球的比赛，不串到明晚 23:00 的赛程
+    # Matchday window: now+15m until next Beijing noon (12:00 BJ), never bleeding into tomorrow night's 23:00 slate
     if now_bj.hour < 6:
         end_bj = now_bj.replace(hour=12, minute=0, second=0, microsecond=0)
     else:
@@ -53,11 +76,17 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
     window_end = end_bj.astimezone(datetime.timezone.utc)
 
     candidates = []
+    skipped_leagues, queried_leagues = 0, 0
     pref_bms = ["pinnacle", "betfair_ex_eu", "onexbet", "unibet_eu", "marathonbet", "betmgm"]
     for lg_code, cfg in cal["leagues"].items():
         sk = cfg.get("sportKey")
         if not sk:
             continue
+        espn_slug = cfg.get("espnSlug", "")
+        if espn_slug and not has_espn_fixtures_in_window(espn_slug, now_utc, window_end):
+            skipped_leagues += 1
+            continue
+        queried_leagues += 1
         rg = "au" if lg_code == "A_LEAGUE" else "eu"
         url = (
             f"https://api.the-odds-api.com/v4/sports/{urllib.parse.quote(sk)}/odds"
@@ -115,6 +144,7 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
                     "ouOdds": ou_odds,
                 })
     candidates.sort(key=lambda x: x["_ts"])
+    print(f"[QUOTA] ESPN 免费预检跳过 {skipped_leagues} 个无赛程联赛，仅请求 {queried_leagues} 个有球联赛。")
     print(f"[INFO] 当日赛程窗口截止 {end_bj.strftime('%m-%d %H:%M 北京时间')}，共命中 {len(candidates)} 场候选比赛。")
     return candidates[:24]
 
@@ -165,6 +195,95 @@ def estimate_xg_with_gemini(candidates: list) -> dict:
 
     print("[INFO] Gemini 不可用，自动切换为纯数学盘口反推 xG 兜底模式。")
     return {}
+
+
+
+def _norm_team(name: str) -> str:
+    return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
+
+
+def fetch_espn_standings(espn_slug: str) -> dict:
+    """Free zero-API team attack/defense stats from ESPN public standings."""
+    if not espn_slug:
+        return {}
+    url = f"https://site.api.espn.com/apis/v2/sports/soccer/{espn_slug}/standings"
+    try:
+        data = http_get_json(url)
+    except Exception as e:
+        print(f"[WARN] ESPN standings {espn_slug}: {e}")
+        return {}
+    teams = {}
+    tot_gp, tot_gf = 0.0, 0.0
+    for child in data.get("children", []):
+        entries = child.get("standings", {}).get("entries", [])
+        for entry in entries:
+            team = entry.get("team", {})
+            stats = {s.get("name"): float(s.get("value", 0)) for s in entry.get("stats", []) if s.get("value") is not None}
+            gp = stats.get("gamesPlayed", 0.0)
+            gf = stats.get("pointsFor", 0.0)
+            ga = stats.get("pointsAgainst", 0.0)
+            if gp <= 0:
+                continue
+            tot_gp += gp
+            tot_gf += gf
+            rec = {"gp": gp, "gf": gf, "ga": ga, "name": team.get("displayName", "")}
+            for key_name in (team.get("displayName"), team.get("name"), team.get("shortDisplayName")):
+                nk = _norm_team(key_name)
+                if nk:
+                    teams[nk] = rec
+    if tot_gp <= 0 or not teams:
+        return {}
+    avg_gpg = max(0.8, min(2.2, tot_gf / tot_gp))
+    return {"teams": teams, "avg_gpg": avg_gpg}
+
+
+def _match_espn_team(standings: dict, team_en: str):
+    teams = standings.get("teams", {})
+    nt = _norm_team(team_en)
+    if not nt:
+        return None
+    if nt in teams:
+        return teams[nt]
+    for k, rec in teams.items():
+        if len(nt) >= 5 and len(k) >= 5 and (nt in k or k in nt):
+            return rec
+    return None
+
+
+def estimate_xg_from_espn(cand: dict, standings: dict, league_avg_total: float = 2.68):
+    """Independent fundamental xG from ESPN home/away attack & defense strengths (no bookmaker odds used)."""
+    if not standings:
+        return None
+    h_rec = _match_espn_team(standings, cand["homeEn"])
+    a_rec = _match_espn_team(standings, cand["awayEn"])
+    if not h_rec or not a_rec:
+        return None
+    avg_gpg = standings.get("avg_gpg") or (league_avg_total / 2.0)
+
+    def shrunk_rate(total: float, gp: float) -> float:
+        prior_n = 6.0
+        return (total + prior_n * avg_gpg) / (gp + prior_n)
+
+    h_atk = shrunk_rate(h_rec["gf"], h_rec["gp"]) / avg_gpg
+    h_def = shrunk_rate(h_rec["ga"], h_rec["gp"]) / avg_gpg
+    a_atk = shrunk_rate(a_rec["gf"], a_rec["gp"]) / avg_gpg
+    a_def = shrunk_rate(a_rec["ga"], a_rec["gp"]) / avg_gpg
+
+    # Classic home advantage split (~1.12 home / 0.89 away)
+    home_xg = max(0.35, min(3.80, avg_gpg * h_atk * a_def * 1.12))
+    away_xg = max(0.25, min(3.50, avg_gpg * a_atk * h_def * 0.89))
+
+    home_cn = TEAM_CN.get(cand["homeEn"], cand["homeEn"])
+    away_cn = TEAM_CN.get(cand["awayEn"], cand["awayEn"])
+    return {
+        "home": home_cn,
+        "away": away_cn,
+        "venue": "",
+        "homeXg": round(home_xg, 2),
+        "awayXg": round(away_xg, 2),
+        "congestion": "normal",
+        "summary": f"ESPN 独立基本面建模：主队场均进{h_rec['gf']/h_rec['gp']:.2f}失{h_rec['ga']/h_rec['gp']:.2f}，客队场均进{a_rec['gf']/a_rec['gp']:.2f}失{a_rec['ga']/a_rec['gp']:.2f}（独立于庄家赔率）。",
+    }
 
 
 def estimate_xg_from_market(cand: dict, rho: float = -0.11) -> dict:
@@ -218,14 +337,26 @@ def main():
         return
 
     ai_map = estimate_xg_with_gemini(cands)
+    espn_cache = {}
     priced = []
+    espn_hits, market_hits = 0, 0
     for c in cands:
-        prof = cal.get("leagues", {}).get(c["league"], {"rho": -0.11})
-        ai = ai_map.get(c["eventId"]) or estimate_xg_from_market(c, float(prof.get("rho", -0.11)))
+        prof = cal.get("leagues", {}).get(c["league"], {"rho": -0.11, "avgGoals": 2.68})
+        lg = c["league"]
+        if lg not in espn_cache:
+            espn_cache[lg] = fetch_espn_standings(prof.get("espnSlug", ""))
+        ai = ai_map.get(c["eventId"])
+        if not ai:
+            ai = estimate_xg_from_espn(c, espn_cache[lg], float(prof.get("avgGoals", 2.68)))
+            if ai:
+                espn_hits += 1
+            else:
+                ai = estimate_xg_from_market(c, float(prof.get("rho", -0.11)))
+                market_hits += 1
         m = {
             "id": f"{now_bj.strftime('%Y%m%d')}_{c['eventId'][:8]}",
             "eventId": c["eventId"],
-            "league": c["league"],
+            "league": lg,
             "leagueLabel": c["leagueLabel"],
             "kickoff": c["kickoff"],
             "venue": ai.get("venue", ""),
@@ -249,14 +380,34 @@ def main():
         }
         priced.append(price_match(m, cal))
 
-    priced.sort(key=lambda x: (not x["circuitBreaker"], x.get("bestEv", -1.0)), reverse=True)
-    selected = priced[:target_n]
+    print(f"[INFO] 估值来源统计：Gemini={len(ai_map)}，ESPN独立基本面={espn_hits}，盘口兜底={market_hits}")
+
+    # 严格剔除全线负 EV 场次；优先稳健正 EV（≤2.40），其次高赔博冷正 EV
+    pos_only = [
+        x for x in priced
+        if x.get("mainPick", {}).get("market") != "pass"
+        or x.get("highOddsPick", {}).get("market") != "pass"
+    ]
+    pos_only.sort(
+        key=lambda x: (
+            x.get("mainPick", {}).get("market") != "pass",
+            not x["circuitBreaker"],
+            x.get("bestEv", -1.0),
+        ),
+        reverse=True,
+    )
+    selected = pos_only[:target_n]
     for m in selected:
         m.pop("bestEv", None)
 
+    cadence_label = (
+        f"{'周末加码' if is_weekend else '工作日精选'} ({len(selected)}场)"
+        if selected
+        else "今日无正 EV · 严格空仓"
+    )
     out = {
         "date": now_bj.strftime("%Y-%m-%d"),
-        "cadence": f"{'周末加码' if is_weekend else '工作日精选'} ({len(selected)}场)",
+        "cadence": cadence_label,
         "generatedAt": now_bj.strftime("%Y-%m-%d %H:%M 北京时间"),
         "matches": selected,
     }
