@@ -202,6 +202,137 @@ def _norm_team(name: str) -> str:
     return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
 
 
+
+def fetch_espn_match_intel(espn_slug: str, home_en: str, away_en: str, now_utc: datetime.datetime, window_end: datetime.datetime) -> dict:
+    """Free zero-API match intel from ESPN scoreboard + summary: injuries, venue, recent form."""
+    if not espn_slug:
+        return {}
+    d1 = now_utc.strftime("%Y%m%d")
+    d2 = (window_end + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    sb_url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/scoreboard?dates={d1}-{d2}"
+    try:
+        sb = http_get_json(sb_url)
+    except Exception:
+        return {}
+
+    nh, na = _norm_team(home_en), _norm_team(away_en)
+    matched_ev = None
+    for ev in sb.get("events", []):
+        comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
+        h_c = next((c for c in comps if c.get("homeAway") == "home"), None)
+        a_c = next((c for c in comps if c.get("homeAway") == "away"), None)
+        if not h_c or not a_c:
+            continue
+        eh = _norm_team((h_c.get("team") or {}).get("displayName") or (h_c.get("team") or {}).get("name"))
+        ea = _norm_team((a_c.get("team") or {}).get("displayName") or (a_c.get("team") or {}).get("name"))
+        if nh and na and (nh[:5] in eh or eh[:5] in nh) and (na[:5] in ea or ea[:5] in na):
+            matched_ev = ev
+            break
+    if not matched_ev:
+        return {}
+
+    comp = (matched_ev.get("competitions") or [{}])[0]
+    comps = comp.get("competitors", [])
+    h_c = next((c for c in comps if c.get("homeAway") == "home"), {})
+    a_c = next((c for c in comps if c.get("homeAway") == "away"), {})
+    venue = (comp.get("venue") or {}).get("fullName", "")
+    home_form = str(h_c.get("form") or "").upper()[:5]
+    away_form = str(a_c.get("form") or "").upper()[:5]
+
+    intel = {
+        "venue": venue,
+        "homeForm": home_form,
+        "awayForm": away_form,
+        "homeInjuries": [],
+        "awayInjuries": [],
+    }
+    ev_id = matched_ev.get("id")
+    if not ev_id:
+        return intel
+
+    sum_url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/summary?event={ev_id}"
+    try:
+        sm = http_get_json(sum_url)
+    except Exception:
+        return intel
+
+    # Extract venue fallback
+    if not intel["venue"]:
+        intel["venue"] = ((sm.get("gameInfo") or {}).get("venue") or {}).get("fullName", "")
+
+    # Extract injuries/suspensions per team
+    for blk in sm.get("injuries", []):
+        t_name = _norm_team((blk.get("team") or {}).get("displayName") or (blk.get("team") or {}).get("name"))
+        target_key = None
+        if t_name and (nh[:5] in t_name or t_name[:5] in nh):
+            target_key = "homeInjuries"
+        elif t_name and (na[:5] in t_name or t_name[:5] in na):
+            target_key = "awayInjuries"
+        if not target_key:
+            continue
+        items = []
+        for inj in (blk.get("injuries") or [])[:6]:
+            ath = inj.get("athlete") or {}
+            name = ath.get("shortName") or ath.get("displayName") or ""
+            status = inj.get("status") or ""
+            detail = (inj.get("details") or {}).get("type") or ""
+            tag = status or detail
+            if name:
+                items.append(f"{name}({tag})" if tag else name)
+        intel[target_key] = items
+
+    return intel
+
+
+def _build_practical_advice(pm: dict, fund: dict) -> list:
+    """Generate concise, actionable betting & risk-control advice tailored to the match."""
+    advice = []
+    mp = pm.get("mainPick", {})
+    hp = pm.get("highOddsPick", {})
+    breaker = pm.get("circuitBreaker", False)
+    eff_tot = round(pm["homeXg"] + pm["awayXg"], 2)
+    mkt_tot = pm.get("marketTotalXg", eff_tot)
+    diff = abs(eff_tot - mkt_tot)
+    ou_line = float(pm.get("ouLine", 2.5))
+    ou_odds = pm.get("ouOdds", [1.90, 1.90])
+    h_inj = fund.get("homeInjuries") or []
+    a_inj = fund.get("awayInjuries") or []
+
+    # 1. Main stake advice (based on 100 RMB/unit)
+    if mp.get("market") != "pass":
+        unit = 50 if breaker else 100
+        advice.append(
+            f"主推仓位：{mp['label']}，按 100 元/手参考投入约 {unit} 元"
+            + ("（已触发 0.40 熔断强制减半仓）。" if breaker else "（1/4 凯利参考 " + mp.get("kelly", "-") + "）。")
+        )
+    elif hp.get("market") != "pass":
+        advice.append(f"主推仓位：常规低水盘无正 EV，仅建议 30–50 元极小注博冷「{hp['label']}」或直接观望。")
+    else:
+        advice.append("主推仓位：当前全盘口无正 EV，严格执行空仓观望。")
+
+    # 2. Tolerance / alternative line tip
+    if mp.get("market") in ("ah_home", "ah_away") and eff_tot < mkt_tot - 0.15 and float(ou_odds[1]) >= 1.75:
+        is_int = abs(ou_line - round(ou_line)) < 1e-6
+        tip = f"若看好进球偏少且想提升容错，可关注「小 {ou_line:g} 球 @ {float(ou_odds[1]):.2f}」"
+        tip += "（整数盘打出恰好走水退本）。" if is_int else "。"
+        advice.append(f"备选容错：{tip}")
+    elif mp.get("market") in ("under", "over"):
+        if abs(ou_line - round(ou_line)) < 1e-6:
+            advice.append(f"备选容错：当前 {ou_line:g} 球为整数盘，恰好打出可全额走水退本，容错较高。")
+        else:
+            advice.append(f"备选容错：当前 {ou_line:g} 球为非整数盘（无走水），控制单注不超过半手至一手。")
+
+    # 3. Injury & divergence risk alert
+    if h_inj or a_inj:
+        advice.append(f"伤停风控：检测到公开缺阵名单（主 {len(h_inj)} 人 / 客 {len(a_inj)} 人），临场首发公布前务必复核核心球员是否替补或轮休。")
+    elif diff >= 0.40:
+        advice.append(f"分歧风控：模型总球与市场差 {diff:.2f} 球（≥0.40），可能存在未计入的临场伤停/战意因素，严禁重仓。")
+    else:
+        advice.append("临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。")
+
+    return advice
+
+
 def fetch_espn_standings(espn_slug: str) -> dict:
     """Free zero-API team attack/defense stats from ESPN public standings."""
     if not espn_slug:
@@ -429,6 +560,21 @@ def main():
             )
         else:
             reason = "当前各盘口均无显著正 EV，不建议出手。"
+        # 补充免费 ESPN 伤停 / 停赛 / 近5场状态 / 球场
+        intel = fetch_espn_match_intel(prof.get("espnSlug", ""), c["homeEn"], c["awayEn"], now_utc, window_end)
+        fund = pm.get("fundamentals") or {}
+        if intel.get("venue") and not pm.get("venue"):
+            pm["venue"] = intel["venue"]
+        if intel.get("homeForm"):
+            fund["homeForm"] = intel["homeForm"]
+        if intel.get("awayForm"):
+            fund["awayForm"] = intel["awayForm"]
+        if intel.get("homeInjuries"):
+            fund["homeInjuries"] = intel["homeInjuries"]
+        if intel.get("awayInjuries"):
+            fund["awayInjuries"] = intel["awayInjuries"]
+        fund["advice"] = _build_practical_advice(pm, fund)
+        pm["fundamentals"] = fund
         pm["reason"] = reason
         priced.append(pm)
 
