@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="GoGoGoal" />
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='26' fill='%23050807'/%3E%3Crect x='14' y='14' width='152' height='152' rx='18' fill='%230b110f' stroke='%2300e5a0' stroke-width='5'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%2300e5a0' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='64' font-weight='900'%3EXv%3C/text%3E%3C/svg%3E" />
-  <title>GoGoGoal · 足球量化终端 v1.2</title>
+  <title>GoGoGoal · 足球量化终端 v1.2.2</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -620,8 +620,17 @@
     }
 
     .topbar {
-      background: rgba(5, 8, 7, 0.92);
+      background: rgba(5, 8, 7, 0.94);
       border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+    @media (display-mode: standalone) {
+      .topbar {
+        padding-top: max(58px, calc(14px + env(safe-area-inset-top, 0px)));
+      }
+      .toast {
+        top: max(116px, calc(72px + env(safe-area-inset-top, 0px)));
+      }
     }
 
     .brand-icon {
@@ -683,6 +692,7 @@
     }
 
     .toast {
+      top: calc(70px + env(safe-area-inset-top, 0px));
       background: #0b110f;
       border: 1px solid #00e5a0;
       border-radius: 6px;
@@ -835,7 +845,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.2 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.2.2 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3102,7 +3112,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.2 · " + meta.name;
+        if (sub) sub.textContent = "v1.2.2 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
