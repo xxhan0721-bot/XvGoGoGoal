@@ -1,67 +1,67 @@
 {
   "date": "2026-12-18",
   "cadence": "工作日精选 (2场)",
-  "generatedAt": "2026-12-18 21:22 北京时间",
+  "generatedAt": "2026-12-18 23:12 北京时间",
   "matches": [
     {
-      "id": "20261218_2d1953b6",
-      "eventId": "2d1953b6e59e78fc4fa48b33501f0ed4",
-      "league": "SERIE_A",
-      "leagueLabel": "意甲 Serie A",
-      "kickoff": "12-19 03:45 北京时间",
+      "id": "20261218_026080c4",
+      "eventId": "026080c40e97796947786400a5843ec9",
+      "league": "BUNDESLIGA",
+      "leagueLabel": "德甲 Bundesliga",
+      "kickoff": "12-19 03:30 北京时间",
       "venue": "",
-      "home": "莱切",
-      "away": "国际米兰",
-      "homeEn": "Lecce",
-      "awayEn": "Inter Milan",
-      "sportKey": "soccer_italy_serie_a",
-      "homeXg": 0.79,
-      "awayXg": 2.56,
+      "home": "拜仁慕尼黑",
+      "away": "不莱梅",
+      "homeEn": "Bayern Munich",
+      "awayEn": "Werder Bremen",
+      "sportKey": "soccer_germany_bundesliga",
+      "homeXg": 2.53,
+      "awayXg": 1.18,
       "congestion": "normal",
       "odds1x2": [
-        10.55,
-        6.23,
-        1.29
+        1.36,
+        6.11,
+        7.63
       ],
-      "ahLine": 1.5,
+      "ahLine": -1.5,
       "ahOdds": [
-        2.14,
-        1.81
+        1.88,
+        2.04
       ],
-      "ouLine": 3.25,
+      "ouLine": 3.75,
       "ouOdds": [
-        1.99,
-        1.92
+        1.84,
+        2.08
       ],
       "bttsOdds": [],
-      "lastRefreshed": "21:22",
+      "lastRefreshed": "23:12",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "summary": "纯数学兜底模式：由实时 1X2 与大小球赔率反推隐含 xG（盘口为最新实时数据）。",
-      "marketTotalXg": 3.35,
+      "summary": "ESPN 独立基本面建模：主队场均进2.46失1.00，客队场均进1.92失1.77（独立于庄家赔率）。",
+      "marketTotalXg": 4.08,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "平局 @ 6.23",
-        "odds": 6.23,
-        "market": "draw",
-        "ev": "+3.86%",
-        "kelly": "0.18%",
-        "fair": "6.00"
+        "label": "小 3.75 球 @ 2.08",
+        "odds": 2.08,
+        "market": "under",
+        "ev": "+12.02%",
+        "kelly": "3.28%",
+        "fair": "1.84"
       },
       "highOddsPick": {
-        "label": "无高赔正 EV · 建议放弃",
-        "odds": 0,
-        "market": "pass",
-        "ev": "0.00%",
-        "kelly": "0.00%",
-        "fair": "-"
+        "label": "不莱梅 胜 @ 7.63",
+        "odds": 7.63,
+        "market": "away",
+        "ev": "+16.55%",
+        "kelly": "0.62%",
+        "fair": "6.55"
       },
       "scorePick": {
-        "label": "0-2 (公允 @8.70)",
-        "odds": 8.7,
+        "label": "2-1 (公允 @10.82)",
+        "odds": 10.82,
         "ev": "高于公允可博",
-        "prob": "11.50%"
+        "prob": "9.24%"
       },
-      "confidence": "正EV可博"
+      "confidence": "高把握"
     },
     {
       "id": "20261218_a59c135f",
@@ -75,37 +75,37 @@
       "homeEn": "Frosinone",
       "awayEn": "Lazio",
       "sportKey": "soccer_italy_serie_a",
-      "homeXg": 1.61,
-      "awayXg": 2.02,
+      "homeXg": 1.63,
+      "awayXg": 2.0,
       "congestion": "normal",
       "odds1x2": [
         3.3,
-        4.02,
-        2.11
+        3.95,
+        2.13
       ],
       "ahLine": 0.25,
       "ahOdds": [
-        2.07,
-        1.86
+        2.06,
+        1.87
       ],
       "ouLine": 3.5,
       "ouOdds": [
-        1.99,
-        1.92
+        2.02,
+        1.88
       ],
       "bttsOdds": [],
-      "lastRefreshed": "21:22",
+      "lastRefreshed": "23:12",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "summary": "纯数学兜底模式：由实时 1X2 与大小球赔率反推隐含 xG（盘口为最新实时数据）。",
-      "marketTotalXg": 3.63,
+      "summary": "ESPN 独立基本面建模：主队场均进2.33失1.73，客队场均进2.27失0.87（独立于庄家赔率）。",
+      "marketTotalXg": 3.59,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "暂无正 EV · 建议观望空仓",
-        "odds": 1.0,
-        "market": "pass",
-        "ev": "0.00%",
-        "kelly": "0.00%",
-        "fair": "-"
+        "label": "弗罗西诺内 胜 @ 3.30",
+        "odds": 3.3,
+        "market": "home",
+        "ev": "+1.90%",
+        "kelly": "0.21%",
+        "fair": "3.24"
       },
       "highOddsPick": {
         "label": "无高赔正 EV · 建议放弃",
@@ -116,12 +116,12 @@
         "fair": "-"
       },
       "scorePick": {
-        "label": "1-1 (公允 @10.45)",
-        "odds": 10.45,
+        "label": "1-1 (公允 @10.42)",
+        "odds": 10.42,
         "ev": "高于公允可博",
-        "prob": "9.57%"
+        "prob": "9.60%"
       },
-      "confidence": "建议观望"
+      "confidence": "正EV可博"
     }
   ]
 }
