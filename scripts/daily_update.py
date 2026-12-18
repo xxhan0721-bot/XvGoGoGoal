@@ -18,6 +18,7 @@ TEAM_CN = {
     "Fulham": "富勒姆", "Liverpool": "利物浦", "Manchester City": "曼城", "Manchester United": "曼联",
     "Newcastle United": "纽卡斯尔", "Nottingham Forest": "诺丁汉森林", "Tottenham Hotspur": "热刺",
     "West Ham United": "西汉姆联", "Wolverhampton Wanderers": "狼队", "Leeds United": "利兹联",
+    "Hull City": "赫尔城", "Burnley": "伯恩利", "Sunderland": "桑德兰",
     "Real Madrid": "皇马", "Barcelona": "巴塞罗那", "Atletico Madrid": "马德里竞技", "Athletic Bilbao": "毕尔巴鄂",
     "Real Sociedad": "皇家社会", "Villarreal": "比利亚雷亚尔", "Real Betis": "皇家贝蒂斯", "Sevilla": "塞维利亚",
     "Valencia": "瓦伦西亚", "Girona": "赫罗纳", "Celta Vigo": "塞尔塔", "Osasuna": "奥萨苏纳",
@@ -43,7 +44,14 @@ def http_get_json(url: str):
 
 
 def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
-    window_end = now_utc + datetime.timedelta(hours=28)
+    now_bj = now_utc.astimezone(BJ_TZ)
+    # 仅抓取当晚至次日北京时间中午 12:00 开球的比赛，不串到明晚 23:00 的赛程
+    if now_bj.hour < 6:
+        end_bj = now_bj.replace(hour=12, minute=0, second=0, microsecond=0)
+    else:
+        end_bj = (now_bj + datetime.timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+    window_end = end_bj.astimezone(datetime.timezone.utc)
+
     candidates = []
     pref_bms = ["pinnacle", "betfair_ex_eu", "onexbet", "unibet_eu", "marathonbet", "betmgm"]
     for lg_code, cfg in cal["leagues"].items():
@@ -62,7 +70,7 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
             continue
         for ev in events:
             ct = datetime.datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
-            if not (now_utc + datetime.timedelta(minutes=20) <= ct <= window_end):
+            if not (now_utc + datetime.timedelta(minutes=15) <= ct <= window_end):
                 continue
             bms = sorted(
                 ev.get("bookmakers", []),
@@ -92,6 +100,7 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
             if o1x2 and ou_odds:
                 bj_dt = ct.astimezone(BJ_TZ)
                 candidates.append({
+                    "_ts": ct.timestamp(),
                     "eventId": ev["id"],
                     "league": lg_code,
                     "leagueLabel": cfg["label"],
@@ -105,7 +114,9 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
                     "ouLine": ou_line,
                     "ouOdds": ou_odds,
                 })
-    return candidates[:10]
+    candidates.sort(key=lambda x: x["_ts"])
+    print(f"[INFO] 当日赛程窗口截止 {end_bj.strftime('%m-%d %H:%M 北京时间')}，共命中 {len(candidates)} 场候选比赛。")
+    return candidates[:24]
 
 
 def estimate_xg_with_gemini(candidates: list) -> dict:
@@ -203,7 +214,7 @@ def main():
 
     cands = fetch_upcoming_matches(cal, now_utc)
     if not cands:
-        print("未来28小时内未检索到目标联赛比赛，保持现有 daily_picks.json。")
+        print("当日赛程窗口内未检索到目标联赛比赛，保持现有 daily_picks.json。")
         return
 
     ai_map = estimate_xg_with_gemini(cands)
