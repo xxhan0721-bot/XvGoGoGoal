@@ -1,131 +1,127 @@
 {
   "date": "2026-12-18",
   "cadence": "工作日精选 (2场)",
-  "generatedAt": "2026-12-18 16:00 北京时间",
+  "generatedAt": "2026-12-18 19:26 北京时间",
   "matches": [
     {
-      "id": "20261218_syd_per",
-      "league": "A_LEAGUE",
-      "leagueLabel": "澳超 A-League Men",
-      "kickoff": "12-18 16:40 北京时间",
-      "venue": "安联球场 (悉尼)",
-      "home": "悉尼 FC",
-      "away": "珀斯光荣",
-      "homeEn": "Sydney FC",
-      "awayEn": "Perth Glory",
-      "sportKey": "soccer_australia_aleague",
-      "homeXg": 1.65,
-      "awayXg": 0.73,
-      "marketTotalXg": 2.92,
+      "id": "20261218_071f9e0e",
+      "eventId": "071f9e0e91b0a046d4ea64ceb0634310",
+      "league": "EPL",
+      "leagueLabel": "英超 EPL",
+      "kickoff": "12-19 23:00 北京时间",
+      "venue": "",
+      "home": "曼城",
+      "away": "Hull City",
+      "homeEn": "Manchester City",
+      "awayEn": "Hull City",
+      "sportKey": "soccer_epl",
+      "homeXg": 2.69,
+      "awayXg": 0.82,
       "congestion": "normal",
       "odds1x2": [
-        1.68,
-        3.8,
-        4.4
+        1.25,
+        7.17,
+        10.21
       ],
-      "ahLine": -0.75,
+      "ahLine": -2.0,
       "ahOdds": [
-        1.85,
-        1.87
+        2.14,
+        1.78
       ],
-      "ouLine": 2.5,
+      "ouLine": 3.5,
       "ouOdds": [
-        1.65,
-        2.08
+        2.08,
+        1.81
       ],
-      "bttsOdds": [
-        1.64,
-        2.1
-      ],
-      "confidence": "熔断减半",
-      "circuitBreaker": true,
-      "lastRefreshed": "",
-      "oddsDeltaNote": "",
-      "summary": "悉尼主场7场不败且近4次对珀斯全零封；珀斯客场13场不胜叠加大跨度客场0.94衰减。主让-0.75微负EV，市场高估总进球触发0.40熔断（差0.54球），减半仓50元博弈BTTS No与1-0波胆。",
+      "bttsOdds": [],
+      "lastRefreshed": "19:26",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "summary": "纯数学兜底模式：由实时 1X2 与大小球赔率反推隐含 xG（盘口为最新实时数据）。",
+      "marketTotalXg": 3.51,
+      "circuitBreaker": false,
       "mainPick": {
-        "label": "双方进球：否 @ 2.10 (减半仓)",
-        "odds": 2.1,
-        "market": "btts_no",
-        "ev": "+20.23%",
-        "kelly": "2.30%",
-        "fair": "1.75"
+        "label": "平局 @ 7.17",
+        "odds": 7.17,
+        "market": "draw",
+        "ev": "+14.46%",
+        "kelly": "0.59%",
+        "fair": "6.26"
       },
       "highOddsPick": {
-        "label": "小 2.5 球 @ 2.08 (减半仓)",
-        "odds": 2.08,
-        "market": "ou_under",
-        "ev": "+19.62%",
-        "kelly": "2.27%",
-        "fair": "1.74"
+        "label": "无高赔正 EV · 建议放弃",
+        "odds": 0,
+        "market": "pass",
+        "ev": "0.00%",
+        "kelly": "0.00%",
+        "fair": "-"
       },
       "scorePick": {
-        "label": "1-0 @ 7.00",
-        "odds": 7.0,
-        "ev": "+0.69%",
-        "prob": "14.38%"
-      }
+        "label": "2-0 (公允 @9.24)",
+        "odds": 9.24,
+        "ev": "高于公允可博",
+        "prob": "10.82%"
+      },
+      "confidence": "高把握"
     },
     {
-      "id": "20261218_fro_laz",
-      "league": "SERIE_A",
-      "leagueLabel": "意甲 第16轮",
-      "kickoff": "12-19 01:30 北京时间",
-      "venue": "贝尼托·斯蒂尔佩球场",
-      "home": "弗罗西诺内",
-      "away": "拉齐奥",
-      "homeEn": "Frosinone",
-      "awayEn": "Lazio",
-      "sportKey": "soccer_italy_serie_a",
-      "homeXg": 1.42,
-      "awayXg": 1.95,
-      "marketTotalXg": 3.7,
+      "id": "20261218_66284619",
+      "eventId": "66284619d2539becc21eabc92bcfdc67",
+      "league": "EPL",
+      "leagueLabel": "英超 EPL",
+      "kickoff": "12-19 23:00 北京时间",
+      "venue": "",
+      "home": "利兹联",
+      "away": "富勒姆",
+      "homeEn": "Leeds United",
+      "awayEn": "Fulham",
+      "sportKey": "soccer_epl",
+      "homeXg": 1.62,
+      "awayXg": 0.95,
       "congestion": "normal",
       "odds1x2": [
-        3.2,
-        3.85,
-        2.0
+        1.83,
+        3.78,
+        4.49
       ],
-      "ahLine": 0.5,
+      "ahLine": -0.5,
       "ahOdds": [
-        1.79,
-        1.96
+        1.84,
+        2.08
       ],
       "ouLine": 2.5,
       "ouOdds": [
-        1.32,
-        3.3
+        2.05,
+        1.85
       ],
-      "bttsOdds": [
-        1.3,
-        3.3
-      ],
-      "confidence": "高把握",
+      "bttsOdds": [],
+      "lastRefreshed": "19:26",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "summary": "纯数学兜底模式：由实时 1X2 与大小球赔率反推隐含 xG（盘口为最新实时数据）。",
+      "marketTotalXg": 2.57,
       "circuitBreaker": false,
-      "lastRefreshed": "",
-      "oddsDeltaNote": "",
-      "summary": "今日唯一未触发0.40熔断（差0.33球）的高把握场次。1X2与亚盘定价紧密无正EV，但市场将大2.5压至1.32过于极端，反向小2.5与BTTS No双双出现两位数正EV，可按标准100元/手执行。",
       "mainPick": {
-        "label": "小 2.5 球 @ 3.30",
-        "odds": 3.3,
-        "market": "ou_under",
-        "ev": "+14.15%",
-        "kelly": "1.54%",
-        "fair": "2.89"
+        "label": "平局 @ 3.78",
+        "odds": 3.78,
+        "market": "draw",
+        "ev": "+5.39%",
+        "kelly": "0.48%",
+        "fair": "3.59"
       },
       "highOddsPick": {
-        "label": "双方进球：否 @ 3.30",
-        "odds": 3.3,
-        "market": "btts_no",
-        "ev": "+11.95%",
-        "kelly": "1.30%",
-        "fair": "2.95"
+        "label": "无高赔正 EV · 建议放弃",
+        "odds": 0,
+        "market": "pass",
+        "ev": "0.00%",
+        "kelly": "0.00%",
+        "fair": "-"
       },
       "scorePick": {
-        "label": "0-2 @ 13.00 (参考)",
-        "odds": 13.0,
-        "ev": "-EV参考",
-        "prob": "6.50%"
-      }
+        "label": "1-1 (公允 @7.51)",
+        "odds": 7.51,
+        "ev": "高于公允可博",
+        "prob": "13.31%"
+      },
+      "confidence": "正EV可博"
     }
   ]
 }
