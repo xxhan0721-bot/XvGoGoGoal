@@ -1,0 +1,30 @@
+name: Daily Football Picks (18:00 Beijing)
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-picks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate daily picks via Odds API + Gemini + Dixon-Coles
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/daily_update.py
+      - name: Commit updated daily_picks.json
+        run: |
+          git config user.name "XvGoGoGoal Bot"
+          git config user.email "bot@xvgogogoal.local"
+          git add daily_picks.json
+          git diff --cached --quiet || git commit -m "chore: auto update daily picks"
+          git push
