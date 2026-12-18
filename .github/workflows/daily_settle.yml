@@ -1,0 +1,29 @@
+name: Morning Settlement & Weekly Calibration (08:00 Beijing)
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  settle-and-calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Settle finished matches & run Sunday calibration
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 scripts/daily_settle.py
+      - name: Commit ledger & calibration updates
+        run: |
+          git config user.name "XvGoGoGoal Bot"
+          git config user.email "bot@xvgogogoal.local"
+          git add ledger.json calibration.json
+          git diff --cached --quiet || git commit -m "chore: auto morning settlement & calibration"
+          git push
