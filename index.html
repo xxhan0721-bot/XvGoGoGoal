@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="XvGoGoGoal" />
-  <meta name="theme-color" content="#0b0f17" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0f17'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2310b981' stroke-width='8'/%3E%3Cpolygon points='90,50 124,74 111,114 69,114 56,74' fill='%2310b981' opacity='0.22' stroke='%2310b981' stroke-width='4'/%3E%3Ctext x='90' y='99' text-anchor='middle' fill='%23f8fafc' font-family='-apple-system,sans-serif' font-size='28' font-weight='900'%3EXvG%3C/text%3E%3C/svg%3E" />
-  <title>XvGoGoGoal · 足球量化与月度记账台</title>
+  <meta name="apple-mobile-web-app-title" content="GoGoGoal" />
+  <meta name="theme-color" content="#050807" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='26' fill='%23050807'/%3E%3Crect x='14' y='14' width='152' height='152' rx='18' fill='%230b110f' stroke='%2300e5a0' stroke-width='5'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%2300e5a0' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='64' font-weight='900'%3EXv%3C/text%3E%3C/svg%3E" />
+  <title>GoGoGoal · 足球量化终端 v1.2</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -577,24 +577,271 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .muted { color: var(--text-muted); }
     .small { font-size: 11px; }
+
+    /* === v1.1 Terminal Matrix Theme (B · 彭博战术台) === */
+    :root {
+      --bg: #050807;
+      --surface: #0b110f;
+      --surface-2: #101916;
+      --surface-3: #16241f;
+      --border: rgba(0, 229, 160, 0.24);
+      --border-strong: rgba(0, 229, 160, 0.42);
+      --text: #ecfdf5;
+      --text-muted: #7aa395;
+      --text-dim: #4c7366;
+      --green: #00e5a0;
+      --green-soft: rgba(0, 229, 160, 0.12);
+      --amber: #ffb020;
+      --amber-soft: rgba(255, 176, 32, 0.13);
+      --red: #ff5a5f;
+      --red-soft: rgba(255, 90, 95, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --purple: #38bdf8;
+      --purple-soft: rgba(56, 189, 248, 0.11);
+      --radius: 8px;
+      --radius-sm: 5px;
+    }
+
+    html, body {
+      background: #030504;
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(180deg, rgba(0, 229, 160, 0.06) 0%, transparent 220px),
+        radial-gradient(rgba(0, 229, 160, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+      border-left: 1px solid rgba(0, 229, 160, 0.12);
+      border-right: 1px solid rgba(0, 229, 160, 0.12);
+    }
+
+    .topbar {
+      background: rgba(5, 8, 7, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      border-radius: 6px;
+      background: rgba(0, 229, 160, 0.12);
+      border: 1px solid rgba(0, 229, 160, 0.45);
+      color: #00e5a0;
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 14px rgba(0, 229, 160, 0.16);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #ecfdf5 25%, #00e5a0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card, .match-card, .cadence-banner, .summary-card, .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: none;
+    }
+
+    .pick-row, .metric-box, .xg-strip, .odds-delta-banner, .ledger-item {
+      border-radius: var(--radius-sm);
+    }
+
+    .btn {
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      letter-spacing: 0.1px;
+    }
+
+    .btn-primary {
+      background: #00e5a0;
+      color: #03150e;
+      border-color: #00e5a0;
+      font-weight: 800;
+    }
+
+    .btn-primary:hover {
+      background: #1ff0b0;
+    }
+
+    .bottom-nav {
+      background: rgba(8, 13, 11, 0.96);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn.active {
+      color: #00e5a0;
+    }
+
+    .toast {
+      background: #0b110f;
+      border: 1px solid #00e5a0;
+      border-radius: 6px;
+      color: #ecfdf5;
+    }
+
+    .brand > div { min-width: 0; overflow: hidden; }
+    .brand-sub { overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-switch-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--green);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .theme-switch-btn:active { transform: scale(0.95); }
+
+    /* === Theme A: 黑金投行 (Obsidian Gold) === */
+    html[data-theme="gold"] {
+      --bg: #09090b;
+      --surface: #131317;
+      --surface-2: #1b1b21;
+      --surface-3: #24242c;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-strong: rgba(229, 193, 88, 0.48);
+      --text: #fafaf9;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.13);
+      --amber: #e5c158;
+      --amber-soft: rgba(229, 193, 88, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --cyan: #e5c158;
+      --cyan-soft: rgba(229, 193, 88, 0.13);
+      --purple: #d4af37;
+      --purple-soft: rgba(212, 175, 55, 0.12);
+      --radius: 15px;
+      --radius-sm: 10px;
+    }
+    html[data-theme="gold"], html[data-theme="gold"] body {
+      background: #050507;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    html[data-theme="gold"] .app-shell {
+      background-image: radial-gradient(circle at 85% 0%, rgba(212, 175, 55, 0.14), transparent 360px);
+      background-size: 100% 100%;
+      border-color: rgba(212, 175, 55, 0.14);
+    }
+    html[data-theme="gold"] .topbar { background: rgba(9, 9, 11, 0.92); }
+    html[data-theme="gold"] .brand-icon {
+      border-radius: 10px;
+      background: rgba(229, 193, 88, 0.14);
+      border-color: rgba(229, 193, 88, 0.45);
+      color: #e5c158;
+      box-shadow: 0 0 14px rgba(229, 193, 88, 0.14);
+    }
+    html[data-theme="gold"] .brand-title {
+      background: linear-gradient(90deg, #fafaf9 25%, #e5c158 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="gold"] .btn-primary {
+      background: #e5c158;
+      color: #09090b;
+      border-color: #e5c158;
+    }
+    html[data-theme="gold"] .theme-switch-btn,
+    html[data-theme="gold"] .nav-btn.active { color: #e5c158; }
+    html[data-theme="gold"] .bottom-nav { background: rgba(12, 12, 15, 0.96); }
+    html[data-theme="gold"] .toast { background: #131317; border-color: #e5c158; }
+
+    /* === Theme C: 午夜球场 (Midnight Pitch) === */
+    html[data-theme="pitch"] {
+      --bg: #070c17;
+      --surface: rgba(20, 30, 48, 0.86);
+      --surface-2: rgba(30, 44, 68, 0.78);
+      --surface-3: rgba(41, 59, 90, 0.82);
+      --border: rgba(148, 163, 184, 0.20);
+      --border-strong: rgba(45, 212, 191, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --green: #2dd4bf;
+      --green-soft: rgba(45, 212, 191, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.15);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+    html[data-theme="pitch"], html[data-theme="pitch"] body {
+      background: #040811;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    html[data-theme="pitch"] .app-shell {
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(45, 212, 191, 0.20), transparent 340px),
+        radial-gradient(circle at 95% 18%, rgba(56, 189, 248, 0.16), transparent 360px);
+      background-size: 100% 100%;
+      border-color: rgba(148, 163, 184, 0.12);
+    }
+    html[data-theme="pitch"] .topbar { background: rgba(7, 12, 23, 0.88); }
+    html[data-theme="pitch"] .brand-icon {
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #2dd4bf;
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.16);
+    }
+    html[data-theme="pitch"] .brand-title {
+      background: linear-gradient(90deg, #f8fafc 25%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="pitch"] .btn-primary {
+      background: #2dd4bf;
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    html[data-theme="pitch"] .theme-switch-btn,
+    html[data-theme="pitch"] .nav-btn.active { color: #2dd4bf; }
+    html[data-theme="pitch"] .bottom-nav { background: rgba(11, 18, 32, 0.94); }
+    html[data-theme="pitch"] .toast { background: #0f172a; border-color: #2dd4bf; }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <polygon points="12,7 16,10 14.5,15 9.5,15 8,10"/>
-          </svg>
-        </div>
+        <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
-          <div class="brand-title">XvGoGoGoal</div>
-          <div class="brand-sub">Dixon-Coles · 盘口刷新 · 100元月度记账</div>
+          <div class="brand-title">GoGoGoal</div>
+          <div class="brand-sub" id="brandSubText">v1.2 · 彭博战术台</div>
         </div>
       </div>
-      <span class="pill-status" id="cadencePill">工作日 · 1-2场</span>
+      <div class="topbar-right">
+        <button class="theme-switch-btn" id="themeSwitchBtn" type="button" title="一键切换三款暗黑主题">主题·终端</button>
+        <span class="pill-status" id="cadencePill">工作日 · 1-2场</span>
+      </div>
     </header>
 
     <main class="main">
@@ -2652,12 +2899,6 @@
         }
         document.getElementById("importJsonText").value = txt;
       });
-      if (document.getElementById("resetPicksBtn")) document.getElementById("resetPicksBtn").addEventListener("click", () => {
-        picksState = JSON.parse(JSON.stringify(DEFAULT_PICKS_PAYLOAD));
-        safeSave(STORAGE_KEYS.picks, picksState);
-        renderPicks();
-        showToast("已恢复今日默认精选");
-      });
 
       // Month selector & Ledger actions
       document.getElementById("monthSelector").addEventListener("click", e => {
@@ -2845,6 +3086,38 @@
               }
             }
           }).catch(() => {});
+      }
+
+      // === v1.2 一键切换三款暗黑主题（默认彭博战术台，自动持久化） ===
+      const THEME_ORDER = ["terminal", "gold", "pitch"];
+      const THEME_META = {
+        terminal: { btn: "主题·终端", name: "彭博战术台", color: "#050807" },
+        gold:     { btn: "主题·黑金", name: "黑金投行",   color: "#09090b" },
+        pitch:    { btn: "主题·球场", name: "午夜球场",   color: "#070c17" }
+      };
+      function applyAppTheme(key, announce) {
+        const k = THEME_META[key] ? key : "terminal";
+        document.documentElement.setAttribute("data-theme", k);
+        const meta = THEME_META[k];
+        const btn = document.getElementById("themeSwitchBtn");
+        if (btn) btn.textContent = meta.btn;
+        const sub = document.getElementById("brandSubText");
+        if (sub) sub.textContent = "v1.2 · " + meta.name;
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute("content", meta.color);
+        try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
+        if (announce) showToast("已切换暗黑主题：" + meta.name);
+      }
+      let savedTheme = "terminal";
+      try { savedTheme = localStorage.getItem("gogogoal_theme_v1") || "terminal"; } catch (e) {}
+      applyAppTheme(savedTheme, false);
+      const themeBtn = document.getElementById("themeSwitchBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") || "terminal";
+          const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+          applyAppTheme(next, true);
+        });
       }
     })();
   </script>
