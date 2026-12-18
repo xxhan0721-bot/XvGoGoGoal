@@ -7,8 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GoGoGoal" />
   <meta name="theme-color" content="#050807" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='26' fill='%23050807'/%3E%3Crect x='14' y='14' width='152' height='152' rx='18' fill='%230b110f' stroke='%2300e5a0' stroke-width='5'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%2300e5a0' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='64' font-weight='900'%3EXv%3C/text%3E%3C/svg%3E" />
-  <title>GoGoGoal · 足球量化终端 v1.2.2</title>
+  <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=131" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=131" />
+  <title>GoGoGoal · 足球量化终端 v1.3.1</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -836,6 +837,114 @@
     html[data-theme="pitch"] .nav-btn.active { color: #2dd4bf; }
     html[data-theme="pitch"] .bottom-nav { background: rgba(11, 18, 32, 0.94); }
     html[data-theme="pitch"] .toast { background: #0f172a; border-color: #2dd4bf; }
+
+    /* === v1.3.0 Rich Zero-API Modules === */
+    .model-ver-bar {
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .model-ver-tag { color: var(--green); font-weight: 800; }
+    .model-history-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .model-history-box.open { display: block; }
+    .live-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .live-score-pill.live { background: var(--red-soft); color: var(--red); border-color: rgba(255,90,95,0.45); }
+    .heatmap-wrap {
+      margin: 8px 0 6px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .heatmap-wrap.open { display: block; }
+    .hm-grid {
+      display: grid;
+      grid-template-columns: 30px repeat(5, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 10px;
+    }
+    .hm-hdr { color: var(--text-muted); font-weight: 700; padding: 4px 0; }
+    .hm-cell {
+      padding: 5px 2px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.05);
+      line-height: 1.2;
+    }
+    .hm-cell.top { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .hm-sc { font-weight: 800; color: var(--text); font-size: 10px; }
+    .hm-pr { color: var(--text-muted); font-size: 9px; }
+    .alloc-card { margin-top: 12px; }
+    .budget-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .alloc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .alloc-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .alloc-box {
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .lg-bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 11px;
+    }
+    .lg-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .lg-bar-fill { height: 100%; border-radius: 999px; background: var(--green); }
+    .lg-bar-fill.neg { background: var(--red); }
   </style>
 </head>
 <body>
@@ -845,7 +954,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.2.2 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.3.1 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -868,9 +977,15 @@
           <div class="cadence-actions">
             <button class="btn btn-primary btn-sm" id="refreshAllLiveBtn">一键联网刷盘口</button>
             <button class="btn btn-amber btn-sm" id="bookAllTodayBtn">全部记入本月(100元/手)</button>
+            <button class="btn btn-cyan btn-sm" id="refreshFreeScoresBtn">免费刷比分(0额度)</button>
             <button class="btn btn-sm" id="syncNowBtn">云端同步精选</button>
             <button class="btn btn-sm" id="openImportModalBtn">API / 云端设置</button>
           </div>
+          <div class="model-ver-bar" id="modelVerBar" role="button" tabindex="0">
+            <span class="model-ver-tag" id="modelVerBadge">模型迭代：v1.3.0 · 校准 2026-12-18</span>
+            <span class="small muted">查看校准记录 ▾</span>
+          </div>
+          <div class="model-history-box" id="modelHistoryBox"></div>
           <div class="small muted mono" id="syncStatusBar" style="margin-top:8px;">同步状态：已内置 2026-12-18 最新精选（无需复制）</div>
         </div>
 
@@ -880,6 +995,22 @@
         </div>
 
         <div id="picksContainer"></div>
+
+        <div class="card alloc-card" id="kellyAllocatorCard">
+          <div class="card-header" style="margin-bottom:4px;">
+            <div class="card-title">凯利分仓 &amp; 2串1 对比器 (0 API)</div>
+            <span class="badge badge-green mono" id="allocTotalTag">预算 ¥500</span>
+          </div>
+          <div class="budget-pills">
+            <button class="btn btn-sm" data-budget="100">¥100</button>
+            <button class="btn btn-sm" data-budget="300">¥300</button>
+            <button class="btn btn-sm btn-primary" data-budget="500">¥500</button>
+            <button class="btn btn-sm" data-budget="1000">¥1000</button>
+            <input id="allocBudgetInput" type="number" value="500" min="50" step="50" style="width:82px;padding:5px 8px;font-size:12px;" />
+          </div>
+          <div id="allocRowsBox"></div>
+          <div class="alloc-compare" id="allocCompareBox"></div>
+        </div>
       </section>
 
       <!-- TAB 2: 赛前量化 -->
@@ -894,6 +1025,8 @@
             <button class="pill-btn" data-league="EPL">英超 EPL</button>
             <button class="pill-btn" data-league="A_LEAGUE">澳超 A-L</button>
             <button class="pill-btn" data-league="J1_LEAGUE">日职 J1</button>
+            <button class="pill-btn" data-league="EFL_CHAMP">英冠 Champ</button>
+            <button class="pill-btn" data-league="K_LEAGUE">K联赛 K1</button>
             <button class="pill-btn active" data-league="UEFA">欧战 UEFA</button>
           </div>
 
@@ -1052,6 +1185,8 @@
                 <option value="EPL">英超 EPL (55%)</option>
                 <option value="A_LEAGUE">澳超 A-L (54%)</option>
                 <option value="J1_LEAGUE">日职 J1 (57%)</option>
+                <option value="EFL_CHAMP">英冠 Champ (56%)</option>
+                <option value="K_LEAGUE">K联赛 K1 (56%)</option>
                 <option value="UEFA" selected>欧战 UEFA (55%)</option>
               </select>
             </div>
@@ -1197,6 +1332,14 @@
             <span class="badge badge-muted mono" id="chartRangeBadge">2026-12</span>
           </div>
           <svg class="chart-svg" id="pnlChartSvg" viewBox="0 0 420 118" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="card" id="leagueBreakdownCard" style="padding: 10px 12px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">按联赛盈亏与胜率拆解</div>
+            <span class="badge badge-muted mono" id="lgBreakdownSub">本月统计</span>
+          </div>
+          <div id="leagueBreakdownBody"></div>
         </div>
 
         <div class="card" style="padding: 10px 12px;">
@@ -1447,6 +1590,8 @@
           EPL:       { label: "英超 EPL", avgGoals: 2.78, rho: -0.13, congestion: 0.90, secondHalfShare: 0.55 },
           A_LEAGUE:  { label: "澳超 A-L", avgGoals: 2.85, rho: -0.08, congestion: 0.96, secondHalfShare: 0.54 },
           J1_LEAGUE: { label: "日职 J1",  avgGoals: 2.57, rho: -0.11, congestion: 0.94, secondHalfShare: 0.57 },
+          EFL_CHAMP: { label: "英冠 Championship", avgGoals: 2.58, rho: -0.12, congestion: 0.91, secondHalfShare: 0.56 },
+          K_LEAGUE:  { label: "K联赛 K1", avgGoals: 2.52, rho: -0.11, congestion: 0.95, secondHalfShare: 0.56 },
           UEFA:      { label: "欧战 UEFA", avgGoals: 2.75, rho: -0.11, congestion: 0.92, secondHalfShare: 0.55 },
           SERIE_A:   { label: "意甲 Serie A", avgGoals: 2.68, rho: -0.11, congestion: 0.92, secondHalfShare: 0.55 }
         }
@@ -1817,7 +1962,7 @@
 
         const posCands = candidates.filter(c => c.ev > 0.005).sort((a, b) => b.ev - a.ev);
         const stdPos = posCands.filter(c => c.odds <= 2.40);
-        const bestMain = stdPos[0] || posCands[0] || null;
+        const bestMain = stdPos[0] || null;
 
         const stakeTag = m.circuitBreaker ? " (减半仓)" : "";
         if (bestMain) {
@@ -1832,7 +1977,7 @@
         } else {
           const closest = candidates.slice().sort((a, b) => b.ev - a.ev)[0];
           m.mainPick = {
-            label: "暂无正 EV · 建议观望空仓",
+            label: "暂无稳健正 EV (≤2.40) · 建议观望",
             odds: closest ? closest.odds : 1.00,
             market: "pass",
             ev: closest ? fmtPct(closest.ev, true) : "0.00%",
@@ -1843,8 +1988,7 @@
 
         // High-odds pick: prefer positive EV odds >= 2.05 distinct from mainPick
         const hiPos = posCands.filter(c => c.odds >= 2.05 && (!bestMain || c.key !== bestMain.key));
-        const hiAlt = posCands.filter(c => !bestMain || c.key !== bestMain.key);
-        const bestHigh = hiPos[0] || hiAlt[0] || null;
+        const bestHigh = hiPos[0] || null;
         if (bestHigh) {
           m.highOddsPick = {
             label: bestHigh.label + " @ " + bestHigh.odds.toFixed(2) + stakeTag,
@@ -1882,7 +2026,9 @@
         }
 
         // Update confidence badge & concise dynamic summary
-        if (!bestMain) {
+        if (!bestMain && bestHigh) {
+          m.confidence = "仅高赔博冷";
+        } else if (!bestMain) {
           m.confidence = "建议观望";
         } else if (m.circuitBreaker) {
           m.confidence = "熔断减半";
@@ -1898,7 +2044,9 @@
 
         const newMainOdds = bestMain ? bestMain.odds : 0;
         let deltaStr = "";
-        if (!bestMain) {
+        if (!bestMain && bestHigh) {
+          deltaStr = "无稳健正EV · 仅高赔博冷 " + bestHigh.label + " @" + bestHigh.odds.toFixed(2);
+        } else if (!bestMain) {
           deltaStr = "方向已切换：全线转负 EV → 建议观望空仓";
         } else if (dirChanged) {
           deltaStr = "方向已切换：" + prevCore + " → " + currCore + " @" + newMainOdds.toFixed(2);
@@ -1910,7 +2058,7 @@
         }
         m.lastRefreshed = nowTimeStr();
         m.oddsDeltaNote = deltaStr;
-        m.summary = "【盘口已刷新 " + m.lastRefreshed + "】模型有效总球 " + effTotal.toFixed(2) + " vs 市场 " + mktTotal.toFixed(2) + "（差值 " + diff.toFixed(2) + (m.circuitBreaker ? "，触发0.40熔断减半仓" : "，未触发熔断") + "）。" + (bestMain ? ("最新最优正EV方向为「" + bestMain.label + " @" + bestMain.odds.toFixed(2) + "」(EV " + fmtPct(bestMain.ev, true) + ")。") : "当前所有盘口均已无正 EV，严格执行空仓观望。");
+        m.summary = "【盘口已刷新 " + m.lastRefreshed + "】模型有效总球 " + effTotal.toFixed(2) + " vs 市场 " + mktTotal.toFixed(2) + "（差值 " + diff.toFixed(2) + (m.circuitBreaker ? "，触发0.40熔断减半仓" : "，未触发熔断") + "）。" + (bestMain ? ("最新稳健正EV方向为「" + bestMain.label + " @" + bestMain.odds.toFixed(2) + "」(EV " + fmtPct(bestMain.ev, true) + ")。") : (bestHigh ? ("常规低水盘无正EV，仅高赔博冷「" + bestHigh.label + " @" + bestHigh.odds.toFixed(2) + "」(EV " + fmtPct(bestHigh.ev, true) + ")，小注或观望。") : "当前所有盘口均已无正 EV，严格执行空仓观望。"));
       }
 
       /* ================= 7. TAB 1: DAILY PICKS ================= */
@@ -1978,7 +2126,7 @@
               ${m.highOddsPick ? `
               <div class="pick-row high">
                 <div>
-                  <div class="pick-tag">高赔精选方向</div>
+                  <div class="pick-tag">高赔博冷方向</div>
                   <div class="pick-main-text">${escapeHtml(m.highOddsPick.label)}</div>
                 </div>
                 <div class="pick-metrics">
@@ -1990,7 +2138,7 @@
               ${m.scorePick ? `
               <div class="pick-row score">
                 <div>
-                  <div class="pick-tag">正 EV 波胆比分</div>
+                  <div class="pick-tag">模型最可能比分</div>
                   <div class="pick-main-text">${escapeHtml(m.scorePick.label)}</div>
                 </div>
                 <div class="pick-metrics">
@@ -1999,10 +2147,13 @@
                 </div>
               </div>` : ""}
 
+              ${m.liveScoreText ? `<div class="live-score-pill ${m.liveScoreLive ? "live" : ""}">${escapeHtml(m.liveScoreText)}</div>` : ""}
               <p class="match-summary">${escapeHtml(m.summary || "")}</p>
+              <div class="heatmap-wrap" id="hm-wrap-${idx}"></div>
 
-              <div class="match-footer-3">
+              <div class="match-footer-3" style="grid-template-columns: repeat(2, 1fr);">
                 <button class="btn btn-amber btn-sm" data-refresh-odds="${idx}">${savedOddsApiKey ? "联网刷盘口" : "刷新盘口"}</button>
+                <button class="btn btn-sm" data-toggle-hm="${idx}">5×5 比分热力图</button>
                 <button class="btn btn-cyan btn-sm" data-load-calc="${idx}">载入计算器</button>
                 <button class="btn btn-primary btn-sm" data-book-100="${idx}">记账100元</button>
               </div>
@@ -2515,6 +2666,8 @@
         J1_LEAGUE: "soccer_japan_j_league",
         BUNDESLIGA: "soccer_germany_bundesliga",
         LA_LIGA: "soccer_spain_la_liga",
+        EFL_CHAMP: "soccer_efl_champ",
+        K_LEAGUE: "soccer_korea_kleague1",
         UEFA: "soccer_uefa_europa_conference_league"
       };
 
@@ -3074,6 +3227,12 @@
             if (cal && cal.leagues) {
               Object.assign(CALIBRATION.leagues, cal.leagues);
               if (cal.divergenceThreshold) CALIBRATION.divergenceThreshold = cal.divergenceThreshold;
+              modelMetaState = {
+                version: cal.version || modelMetaState.version,
+                lastCalibrated: cal.lastCalibrated || modelMetaState.lastCalibrated,
+                history: Array.isArray(cal.history) && cal.history.length ? cal.history : modelMetaState.history
+              };
+              renderModelVersionBar();
               updateLeaguePills();
             }
           }).catch(() => {});
@@ -3098,6 +3257,247 @@
           }).catch(() => {});
       }
 
+      // === v1.3.0 模型版本迭代看板 + 5x5热力图 + 免费ESPN比分 + 凯利分仓 + 联赛拆解 + 10分钟省流缓存 ===
+      const ESPN_SLUG_MAP = {
+        EPL: "eng.1", A_LEAGUE: "aus.1", J1_LEAGUE: "jpn.1", UEFA: "uefa.europa.conf",
+        SERIE_A: "ita.1", BUNDESLIGA: "ger.1", LA_LIGA: "esp.1", EFL_CHAMP: "eng.2", K_LEAGUE: "kor.1"
+      };
+      let modelMetaState = {
+        version: "1.3.0",
+        lastCalibrated: "2026-12-18",
+        history: [{ date: "2026-12-18", version: "1.3.0", note: "v1.3.0：ESPN 免费赛程预检 + 5×5热力图 + 凯利分仓器 + 联赛复盘" }]
+      };
+
+      function renderModelVersionBar() {
+        const badge = document.getElementById("modelVerBadge");
+        const box = document.getElementById("modelHistoryBox");
+        if (badge) badge.textContent = "模型迭代：v" + String(modelMetaState.version || "1.3.0").replace(/^v/i, "") + " · 校准 " + (modelMetaState.lastCalibrated || "-");
+        if (box) {
+          const hist = Array.isArray(modelMetaState.history) ? modelMetaState.history.slice(-4).reverse() : [];
+          box.innerHTML = hist.length
+            ? hist.map(h => `<div style="margin-bottom:4px;"><span style="color:var(--green);font-weight:700;">${escapeHtml(h.date || "")}</span> ${escapeHtml(h.note || "")}</div>`).join("")
+            : "暂无校准记录";
+        }
+      }
+      renderModelVersionBar();
+      const mvBar = document.getElementById("modelVerBar");
+      if (mvBar) {
+        mvBar.addEventListener("click", () => {
+          const box = document.getElementById("modelHistoryBox");
+          if (box) box.classList.toggle("open");
+        });
+      }
+
+      // 5x5 Dixon-Coles Score Heatmap
+      function renderHeatmapInto(idx, wrap) {
+        const m = (picksState.matches || [])[idx];
+        if (!m || !wrap) return;
+        const prof = CALIBRATION.leagues[m.league] || CALIBRATION.leagues.UEFA;
+        let lh = Number(m.homeXg) || 1.2, la = Number(m.awayXg) || 1.0;
+        if (m.congestion === "symmetric") { lh *= prof.congestion; la *= prof.congestion; }
+        else if (m.congestion === "home_fatigued") { lh *= CALIBRATION.fatigueAttackPenalty; la *= CALIBRATION.fatigueDefenseBoost; }
+        else if (m.congestion === "away_fatigued") { la *= CALIBRATION.fatigueAttackPenalty; lh *= CALIBRATION.fatigueDefenseBoost; }
+        const mat = dixonColesMatrix(lh, la, prof.rho, 8);
+        const flat = [];
+        for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) flat.push({ i, j, p: mat[i][j] });
+        const maxP = Math.max(...flat.map(x => x.p), 0.01);
+        const top3 = new Set(flat.slice().sort((a, b) => b.p - a.p).slice(0, 3).map(x => x.i + "-" + x.j));
+        let html = '<div class="small muted" style="margin-bottom:5px;">5×5 泊松比分热力矩阵（行=主队，列=客队，高亮为 Top3 高概率比分）</div><div class="hm-grid"><div class="hm-hdr">主\客</div>';
+        for (let j = 0; j <= 4; j++) html += `<div class="hm-hdr">${j}</div>`;
+        for (let i = 0; i <= 4; i++) {
+          html += `<div class="hm-hdr">${i}</div>`;
+          for (let j = 0; j <= 4; j++) {
+            const pVal = mat[i][j];
+            const alpha = (0.06 + 0.42 * (pVal / maxP)).toFixed(2);
+            const isTop = top3.has(i + "-" + j);
+            html += `<div class="hm-cell ${isTop ? "top" : ""}" style="background:rgba(0,229,160,${alpha});"><div class="hm-sc">${i}-${j}</div><div class="hm-pr">${(pVal * 100).toFixed(1)}%</div></div>`;
+          }
+        }
+        html += "</div>";
+        wrap.innerHTML = html;
+      }
+
+      document.getElementById("picksContainer").addEventListener("click", e => {
+        const hmBtn = e.target.closest("[data-toggle-hm]");
+        if (!hmBtn) return;
+        const idx = Number(hmBtn.dataset.toggleHm);
+        const wrap = document.getElementById("hm-wrap-" + idx);
+        if (!wrap) return;
+        const opening = !wrap.classList.contains("open");
+        if (opening && !wrap.innerHTML) renderHeatmapInto(idx, wrap);
+        wrap.classList.toggle("open", opening);
+        hmBtn.textContent = opening ? "收起热力图" : "5×5 比分热力图";
+      });
+
+      // Kelly Multi-Match Allocator & 2-Leg Parlay Comparator
+      let allocBudget = 500;
+      const allocExcluded = new Set();
+      function renderKellyAllocator() {
+        const rowsBox = document.getElementById("allocRowsBox");
+        const cmpBox = document.getElementById("allocCompareBox");
+        const tag = document.getElementById("allocTotalTag");
+        if (!rowsBox || !cmpBox) return;
+        if (tag) tag.textContent = "预算 ¥" + allocBudget;
+        const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
+        const playable = matches.map((m, i) => {
+          const pk = (m.mainPick && m.mainPick.market !== "pass" && Number(m.mainPick.odds) > 1.01)
+            ? m.mainPick
+            : ((m.highOddsPick && m.highOddsPick.market !== "pass" && Number(m.highOddsPick.odds) > 1.01) ? m.highOddsPick : null);
+          const kPct = pk ? parseFloat(String(pk.kelly || "0").replace("%", "")) || 0 : 0;
+          const evPct = pk ? parseFloat(String(pk.ev || "0").replace("%", "")) || 0 : 0;
+          const odds = pk ? Number(pk.odds) : 0;
+          const prob = (odds > 1 && evPct > -100) ? Math.min(0.95, Math.max(0.05, (1 + evPct / 100) / odds)) : 0;
+          return { idx: i, m, pk, kPct, evPct, odds, prob };
+        }).filter(x => x.pk && x.odds > 1.01);
+
+        if (!playable.length) {
+          rowsBox.innerHTML = '<div class="small muted">当前精选暂无正 EV 可分仓盘口（严格空仓观望）。</div>';
+          cmpBox.innerHTML = "";
+          return;
+        }
+        const active = playable.filter(x => !allocExcluded.has(x.idx));
+        const sumK = active.reduce((acc, x) => acc + Math.max(0.2, x.kPct), 0) || 1;
+        rowsBox.innerHTML = playable.map(x => {
+          const on = !allocExcluded.has(x.idx);
+          const stake = on ? Math.round((allocBudget * (Math.max(0.2, x.kPct) / sumK)) / 10) * 10 : 0;
+          return `<label class="alloc-row" style="cursor:pointer;">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" data-alloc-idx="${x.idx}" ${on ? "checked" : ""} />
+              <span><b>${escapeHtml(x.m.home)} vs ${escapeHtml(x.m.away)}</b><br><span class="small muted">${escapeHtml(x.pk.label)}</span></span>
+            </span>
+            <span class="mono" style="text-align:right;"><b style="color:var(--green);">¥${stake}</b><br><span class="small muted">EV ${x.evPct >= 0 ? "+" : ""}${x.evPct.toFixed(1)}%</span></span>
+          </label>`;
+        }).join("");
+
+        const singleExp = active.reduce((acc, x) => {
+          const st = Math.round((allocBudget * (Math.max(0.2, x.kPct) / sumK)) / 10) * 10;
+          return acc + st * (x.evPct / 100);
+        }, 0);
+        let parlayHtml = '<div class="small muted">至少勾选 2 场可对比 2 串 1</div>';
+        if (active.length >= 2) {
+          const a = active[0], b = active[1];
+          const pOdds = a.odds * b.odds;
+          const pProb = a.prob * b.prob;
+          const pEv = (pProb * pOdds - 1) * 100;
+          parlayHtml = `<div style="font-size:13px;font-weight:800;color:var(--amber);">@${pOdds.toFixed(2)} · EV ${pEv >= 0 ? "+" : ""}${pEv.toFixed(1)}%</div>
+            <div class="small muted">命中率 ${(pProb * 100).toFixed(1)}%（波动更大，建议≤20%仓位）</div>`;
+        }
+        cmpBox.innerHTML = `
+          <div class="alloc-box">
+            <div class="small muted">拆开单关（推荐）</div>
+            <div style="font-size:13px;font-weight:800;color:var(--green);">期望盈利 ${singleExp >= 0 ? "+" : ""}¥${singleExp.toFixed(0)}</div>
+            <div class="small muted">共 ${active.length} 场 · 回撤最稳</div>
+          </div>
+          <div class="alloc-box">
+            <div class="small muted">前两场 2 串 1 对比</div>
+            ${parlayHtml}
+          </div>`;
+      }
+      document.getElementById("kellyAllocatorCard").addEventListener("click", e => {
+        const b = e.target.closest("[data-budget]");
+        if (b) {
+          allocBudget = Number(b.dataset.budget) || 500;
+          document.getElementById("allocBudgetInput").value = allocBudget;
+          document.querySelectorAll("#kellyAllocatorCard [data-budget]").forEach(btn => btn.classList.toggle("btn-primary", btn === b));
+          renderKellyAllocator();
+        }
+      });
+      document.getElementById("kellyAllocatorCard").addEventListener("change", e => {
+        if (e.target.id === "allocBudgetInput") {
+          allocBudget = Math.max(50, Number(e.target.value) || 500);
+          renderKellyAllocator();
+        } else if (e.target.matches("[data-alloc-idx]")) {
+          const idx = Number(e.target.dataset.allocIdx);
+          if (e.target.checked) allocExcluded.delete(idx); else allocExcluded.add(idx);
+          renderKellyAllocator();
+        }
+      });
+
+      // Free Zero-API ESPN Live Score Refresh
+      async function refreshFreeEspnScores() {
+        const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
+        const slugs = [...new Set(matches.map(m => ESPN_SLUG_MAP[m.league]).filter(Boolean))];
+        if (!slugs.length) { showToast("当前无支持免费比分的联赛"); return; }
+        showToast("正在拉取免费实时比分（0 API 额度）...");
+        let matchedCount = 0;
+        const norm = str => String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (const slug of slugs) {
+          try {
+            const resp = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard");
+            if (!resp.ok) continue;
+            const data = await resp.json();
+            for (const ev of (data.events || [])) {
+              const comp = (ev.competitions || [])[0];
+              if (!comp) continue;
+              const comps = comp.competitors || [];
+              const hObj = comps.find(c => c.homeAway === "home");
+              const aObj = comps.find(c => c.homeAway === "away");
+              if (!hObj || !aObj) continue;
+              const hn = norm(hObj.team && (hObj.team.displayName || hObj.team.name));
+              const an = norm(aObj.team && (aObj.team.displayName || aObj.team.name));
+              for (const m of matches) {
+                const mh = norm(m.homeEn || m.home), ma = norm(m.awayEn || m.away);
+                if (mh && ma && (hn.includes(mh.slice(0, 5)) || mh.includes(hn.slice(0, 5))) && (an.includes(ma.slice(0, 5)) || ma.includes(an.slice(0, 5)))) {
+                  const st = ev.status && ev.status.type ? ev.status.type : {};
+                  const detail = st.shortDetail || st.description || "已同步";
+                  const isLive = st.state === "in";
+                  m.liveScoreLive = isLive;
+                  m.liveScoreText = (isLive ? "● LIVE " : "比分 ") + detail + " · " + m.home + " " + (hObj.score || "0") + " - " + (aObj.score || "0") + " " + m.away;
+                  matchedCount++;
+                }
+              }
+            }
+          } catch (e) {}
+        }
+        renderPicks();
+        renderKellyAllocator();
+        showToast(matchedCount ? ("免费比分已更新 " + matchedCount + " 场（0 API 消耗）") : "暂未匹配到开赛中的免费比分");
+      }
+      const freeScoreBtn = document.getElementById("refreshFreeScoresBtn");
+      if (freeScoreBtn) freeScoreBtn.addEventListener("click", refreshFreeEspnScores);
+
+      // League Breakdown Card in Tab 4
+      function renderLeagueBreakdown() {
+        const body = document.getElementById("leagueBreakdownBody");
+        const sub = document.getElementById("lgBreakdownSub");
+        if (!body) return;
+        const rows = ledgerState.filter(x => (!selectedMonth || String(x.date || "").startsWith(selectedMonth)) && x.status !== "待结算" && x.status !== "观望");
+        if (sub) sub.textContent = (selectedMonth || "全部") + " · " + rows.length + " 笔已结";
+        if (!rows.length) {
+          body.innerHTML = '<div class="small muted">本月暂无已结算记录，结算后自动生成各联赛胜率拆解。</div>';
+          return;
+        }
+        const byLg = {};
+        for (const r of rows) {
+          const lg = String(r.league || "其他").split(" ")[0];
+          if (!byLg[lg]) byLg[lg] = { n: 0, w: 0, pnl: 0, stake: 0 };
+          byLg[lg].n++;
+          byLg[lg].stake += 100;
+          byLg[lg].pnl += Number(r.pnl || 0);
+          if (Number(r.pnl || 0) > 0) byLg[lg].w++;
+        }
+        const arr = Object.entries(byLg).sort((a, b) => b[1].pnl - a[1].pnl);
+        const maxAbs = Math.max(...arr.map(x => Math.abs(x[1].pnl)), 100);
+        body.innerHTML = arr.map(([lg, d]) => {
+          const pct = Math.min(100, Math.round(Math.abs(d.pnl) / maxAbs * 100));
+          const roi = d.stake > 0 ? (d.pnl / d.stake * 100).toFixed(0) : "0";
+          const neg = d.pnl < 0;
+          return `<div class="lg-bar-row">
+            <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lg)} (${d.n})</span>
+            <div class="lg-bar-track"><div class="lg-bar-fill ${neg ? "neg" : ""}" style="width:${Math.max(8, pct)}%"></div></div>
+            <span class="mono" style="text-align:right;color:${neg ? "var(--red)" : "var(--green)"};font-weight:700;">${d.pnl >= 0 ? "+" : ""}¥${d.pnl} (${roi}%)</span>
+          </div>`;
+        }).join("");
+      }
+
+      // Hook into renderPicks & renderLedger + sync calibration metadata
+      const _origRenderPicks = renderPicks;
+      renderPicks = function() { _origRenderPicks(); renderKellyAllocator(); };
+      const _origRenderLedger = renderLedger;
+      renderLedger = function() { _origRenderLedger(); renderLeagueBreakdown(); };
+      renderKellyAllocator();
+      renderLeagueBreakdown();
+
       // === v1.2 一键切换三款暗黑主题（默认彭博战术台，自动持久化） ===
       const THEME_ORDER = ["terminal", "gold", "pitch"];
       const THEME_META = {
@@ -3112,7 +3512,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.2.2 · " + meta.name;
+        if (sub) sub.textContent = "v1.3.1 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

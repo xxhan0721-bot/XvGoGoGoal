@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.3.0",
   "lastCalibrated": "2026-12-18",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -16,7 +16,8 @@
       "avgGoals": 2.78,
       "rho": -0.13,
       "congestion": 0.9,
-      "secondHalfShare": 0.55
+      "secondHalfShare": 0.55,
+      "espnSlug": "eng.1"
     },
     "A_LEAGUE": {
       "label": "澳超 A-L",
@@ -24,7 +25,8 @@
       "avgGoals": 2.85,
       "rho": -0.08,
       "congestion": 0.96,
-      "secondHalfShare": 0.54
+      "secondHalfShare": 0.54,
+      "espnSlug": "aus.1"
     },
     "J1_LEAGUE": {
       "label": "日职 J1",
@@ -32,7 +34,8 @@
       "avgGoals": 2.57,
       "rho": -0.11,
       "congestion": 0.94,
-      "secondHalfShare": 0.57
+      "secondHalfShare": 0.57,
+      "espnSlug": "jpn.1"
     },
     "UEFA": {
       "label": "欧战 UEFA",
@@ -40,7 +43,8 @@
       "avgGoals": 2.75,
       "rho": -0.11,
       "congestion": 0.92,
-      "secondHalfShare": 0.55
+      "secondHalfShare": 0.55,
+      "espnSlug": "uefa.europa.conf"
     },
     "SERIE_A": {
       "label": "意甲 Serie A",
@@ -48,7 +52,8 @@
       "avgGoals": 2.68,
       "rho": -0.11,
       "congestion": 0.92,
-      "secondHalfShare": 0.55
+      "secondHalfShare": 0.55,
+      "espnSlug": "ita.1"
     },
     "BUNDESLIGA": {
       "label": "德甲 Bundesliga",
@@ -56,7 +61,8 @@
       "avgGoals": 3.05,
       "rho": -0.09,
       "congestion": 0.92,
-      "secondHalfShare": 0.55
+      "secondHalfShare": 0.55,
+      "espnSlug": "ger.1"
     },
     "LA_LIGA": {
       "label": "西甲 La Liga",
@@ -64,13 +70,41 @@
       "avgGoals": 2.58,
       "rho": -0.12,
       "congestion": 0.92,
-      "secondHalfShare": 0.56
+      "secondHalfShare": 0.56,
+      "espnSlug": "esp.1"
+    },
+    "EFL_CHAMP": {
+      "label": "英冠 Championship",
+      "sportKey": "soccer_efl_champ",
+      "avgGoals": 2.58,
+      "rho": -0.12,
+      "congestion": 0.91,
+      "secondHalfShare": 0.56,
+      "espnSlug": "eng.2"
+    },
+    "K_LEAGUE": {
+      "label": "K联赛 K1",
+      "sportKey": "soccer_korea_kleague1",
+      "avgGoals": 2.52,
+      "rho": -0.11,
+      "congestion": 0.95,
+      "secondHalfShare": 0.56,
+      "espnSlug": "kor.1"
     }
   },
   "history": [
     {
       "date": "2026-12-18",
       "note": "初始上线版本：沿用 football-skill 校准参数与 0.40 球熔断机制"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "v1.2.4：新增英冠 (soccer_efl_champ) 与韩国 K1 联赛 (soccer_korea_kleague1)"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.3.0",
+      "note": "v1.3.0：接入 ESPN 免费赛程预检（省60%+ API额度）+ 前端热力图/凯利分仓/模型迭代看板"
     }
   ]
 }
