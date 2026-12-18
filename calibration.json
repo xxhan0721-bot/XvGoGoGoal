@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "lastCalibrated": "2026-12-18",
+  "kellyFraction": 0.25,
+  "maxStakeCap": 0.05,
+  "redAttackPenalty": 0.68,
+  "redOpponentBoost": 1.45,
+  "fatigueAttackPenalty": 0.94,
+  "fatigueDefenseBoost": 1.12,
+  "divergenceThreshold": 0.4,
+  "divergenceStakeMult": 0.5,
+  "leagues": {
+    "EPL": {
+      "label": "英超 EPL",
+      "sportKey": "soccer_epl",
+      "avgGoals": 2.78,
+      "rho": -0.13,
+      "congestion": 0.9,
+      "secondHalfShare": 0.55
+    },
+    "A_LEAGUE": {
+      "label": "澳超 A-L",
+      "sportKey": "soccer_australia_aleague",
+      "avgGoals": 2.85,
+      "rho": -0.08,
+      "congestion": 0.96,
+      "secondHalfShare": 0.54
+    },
+    "J1_LEAGUE": {
+      "label": "日职 J1",
+      "sportKey": "soccer_japan_j_league",
+      "avgGoals": 2.57,
+      "rho": -0.11,
+      "congestion": 0.94,
+      "secondHalfShare": 0.57
+    },
+    "UEFA": {
+      "label": "欧战 UEFA",
+      "sportKey": "soccer_uefa_europa_conference_league",
+      "avgGoals": 2.75,
+      "rho": -0.11,
+      "congestion": 0.92,
+      "secondHalfShare": 0.55
+    },
+    "SERIE_A": {
+      "label": "意甲 Serie A",
+      "sportKey": "soccer_italy_serie_a",
+      "avgGoals": 2.68,
+      "rho": -0.11,
+      "congestion": 0.92,
+      "secondHalfShare": 0.55
+    },
+    "BUNDESLIGA": {
+      "label": "德甲 Bundesliga",
+      "sportKey": "soccer_germany_bundesliga",
+      "avgGoals": 3.05,
+      "rho": -0.09,
+      "congestion": 0.92,
+      "secondHalfShare": 0.55
+    },
+    "LA_LIGA": {
+      "label": "西甲 La Liga",
+      "sportKey": "soccer_spain_la_liga",
+      "avgGoals": 2.58,
+      "rho": -0.12,
+      "congestion": 0.92,
+      "secondHalfShare": 0.56
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-18",
+      "note": "初始上线版本：沿用 football-skill 校准参数与 0.40 球熔断机制"
+    }
+  ]
+}
