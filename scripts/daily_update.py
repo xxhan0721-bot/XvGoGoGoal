@@ -226,7 +226,17 @@ def fetch_espn_standings(espn_slug: str) -> dict:
                 continue
             tot_gp += gp
             tot_gf += gf
-            rec = {"gp": gp, "gf": gf, "ga": ga, "name": team.get("displayName", "")}
+            rec = {
+                "gp": int(gp),
+                "gf": int(gf),
+                "ga": int(ga),
+                "wins": int(stats.get("wins", 0)),
+                "ties": int(stats.get("ties", 0)),
+                "losses": int(stats.get("losses", 0)),
+                "pts": int(stats.get("points", 0)),
+                "rank": int(stats.get("rank", 0)),
+                "name": team.get("displayName", ""),
+            }
             for key_name in (team.get("displayName"), team.get("name"), team.get("shortDisplayName")):
                 nk = _norm_team(key_name)
                 if nk:
@@ -275,6 +285,20 @@ def estimate_xg_from_espn(cand: dict, standings: dict, league_avg_total: float =
 
     home_cn = TEAM_CN.get(cand["homeEn"], cand["homeEn"])
     away_cn = TEAM_CN.get(cand["awayEn"], cand["awayEn"])
+    h_gf_pg, h_ga_pg = h_rec["gf"] / h_rec["gp"], h_rec["ga"] / h_rec["gp"]
+    a_gf_pg, a_ga_pg = a_rec["gf"] / a_rec["gp"], a_rec["ga"] / a_rec["gp"]
+    fundamentals = {
+        "source": "ESPN 独立基本面",
+        "homeRank": f"第{h_rec['rank']}名" if h_rec.get("rank") else "-",
+        "awayRank": f"第{a_rec['rank']}名" if a_rec.get("rank") else "-",
+        "homeRecord": f"{h_rec['wins']}胜{h_rec['ties']}平{h_rec['losses']}负 ({h_rec['pts']}分)",
+        "awayRecord": f"{a_rec['wins']}胜{a_rec['ties']}平{a_rec['losses']}负 ({a_rec['pts']}分)",
+        "homeGoals": f"场均进 {h_gf_pg:.2f} / 失 {h_ga_pg:.2f}",
+        "awayGoals": f"场均进 {a_gf_pg:.2f} / 失 {a_ga_pg:.2f}",
+        "homeGp": h_rec["gp"],
+        "awayGp": a_rec["gp"],
+        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
+    }
     return {
         "home": home_cn,
         "away": away_cn,
@@ -282,7 +306,8 @@ def estimate_xg_from_espn(cand: dict, standings: dict, league_avg_total: float =
         "homeXg": round(home_xg, 2),
         "awayXg": round(away_xg, 2),
         "congestion": "normal",
-        "summary": f"ESPN 独立基本面建模：主队场均进{h_rec['gf']/h_rec['gp']:.2f}失{h_rec['ga']/h_rec['gp']:.2f}，客队场均进{a_rec['gf']/a_rec['gp']:.2f}失{a_rec['ga']/a_rec['gp']:.2f}（独立于庄家赔率）。",
+        "fundamentals": fundamentals,
+        "summary": f"ESPN 独立基本面：主队场均进{h_gf_pg:.2f}失{h_ga_pg:.2f}，客队场均进{a_gf_pg:.2f}失{a_ga_pg:.2f}。",
     }
 
 
@@ -376,9 +401,36 @@ def main():
             "bttsOdds": [],
             "lastRefreshed": now_bj.strftime("%H:%M"),
             "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+            "fundamentals": ai.get("fundamentals") or {
+                "source": "Gemini 联网估值" if c["eventId"] in ai_map else "盘口反推兜底",
+                "note": ai.get("summary", ""),
+            },
+            "baseSummary": ai.get("summary", ""),
             "summary": ai.get("summary", ""),
         }
-        priced.append(price_match(m, cal))
+        pm = price_match(m, cal)
+        # 生成清晰可追溯的选场理由
+        eff_tot = round(pm["homeXg"] + pm["awayXg"], 2)
+        mkt_tot = pm.get("marketTotalXg", eff_tot)
+        diff = abs(eff_tot - mkt_tot)
+        mp = pm.get("mainPick", {})
+        hp = pm.get("highOddsPick", {})
+        if mp.get("market") != "pass":
+            reason = (
+                f"模型总球 {eff_tot:.2f} vs 市场 {mkt_tot:.2f}（差值 {diff:.2f}"
+                f"{'，触发0.40熔断减半仓' if pm['circuitBreaker'] else '，未熔断'}）；"
+                f"稳健最优「{mp['label']}」高于公允 @{mp['fair']}（EV {mp['ev']}，1/4K {mp['kelly']}），"
+                f"在全盘口中期望值排第一入选。"
+            )
+        elif hp.get("market") != "pass":
+            reason = (
+                f"常规低水盘（≤2.40）暂无正 EV；模型总球 {eff_tot:.2f} vs 市场 {mkt_tot:.2f}（差值 {diff:.2f}），"
+                f"仅高赔博冷「{hp['label']}」高于公允 @{hp['fair']}（EV {hp['ev']}），建议小注或观望。"
+            )
+        else:
+            reason = "当前各盘口均无显著正 EV，不建议出手。"
+        pm["reason"] = reason
+        priced.append(pm)
 
     print(f"[INFO] 估值来源统计：Gemini={len(ai_map)}，ESPN独立基本面={espn_hits}，盘口兜底={market_hits}")
 
