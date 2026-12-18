@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Daily automated match selection: The Odds API + Gemini Search xG (with pure-math fallback) + Dixon-Coles Engine."""
+import datetime
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from football_engine import dixon_coles_matrix, infer_market_total_xg, price_match
+
+ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+BJ_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+TEAM_CN = {
+    "Arsenal": "阿森纳", "Aston Villa": "阿斯顿维拉", "Bournemouth": "伯恩茅斯", "Brentford": "布伦特福德",
+    "Brighton and Hove Albion": "布莱顿", "Chelsea": "切尔西", "Crystal Palace": "水晶宫", "Everton": "埃弗顿",
+    "Fulham": "富勒姆", "Liverpool": "利物浦", "Manchester City": "曼城", "Manchester United": "曼联",
+    "Newcastle United": "纽卡斯尔", "Nottingham Forest": "诺丁汉森林", "Tottenham Hotspur": "热刺",
+    "West Ham United": "西汉姆联", "Wolverhampton Wanderers": "狼队", "Leeds United": "利兹联",
+    "Hull City": "赫尔城", "Burnley": "伯恩利", "Sunderland": "桑德兰",
+    "Real Madrid": "皇马", "Barcelona": "巴塞罗那", "Atletico Madrid": "马德里竞技", "Athletic Bilbao": "毕尔巴鄂",
+    "Real Sociedad": "皇家社会", "Villarreal": "比利亚雷亚尔", "Real Betis": "皇家贝蒂斯", "Sevilla": "塞维利亚",
+    "Valencia": "瓦伦西亚", "Girona": "赫罗纳", "Celta Vigo": "塞尔塔", "Osasuna": "奥萨苏纳",
+    "Inter Milan": "国际米兰", "AC Milan": "AC米兰", "Juventus": "尤文图斯", "Napoli": "那不勒斯",
+    "AS Roma": "罗马", "Lazio": "拉齐奥", "Atalanta": "亚特兰大", "Fiorentina": "佛罗伦萨",
+    "Bologna": "博洛尼亚", "Torino": "都灵", "Udinese": "乌迪内斯", "Lecce": "莱切", "Frosinone": "弗罗西诺内",
+    "Bayern Munich": "拜仁慕尼黑", "Borussia Dortmund": "多特蒙德", "Bayer Leverkusen": "勒沃库森",
+    "RB Leipzig": "莱比锡红牛", "VfB Stuttgart": "斯图加特", "Eintracht Frankfurt": "法兰克福",
+    "SC Freiburg": "弗赖堡", "Werder Bremen": "不莱梅", "Wolfsburg": "沃尔夫斯堡",
+    "Paris Saint Germain": "巴黎圣日耳曼", "Marseille": "马赛", "AS Monaco": "摩纳哥", "Lyon": "里昂",
+    "Lille": "里尔", "Nice": "尼斯", "Lens": "朗斯", "Rennes": "雷恩",
+    "Sydney FC": "悉尼FC", "Melbourne Victory": "墨尔本胜利", "Melbourne City": "墨尔本城",
+    "Perth Glory": "珀斯光荣", "Western Sydney Wanderers": "西悉尼流浪者", "Adelaide United": "阿德莱德联",
+    "Brisbane Roar": "布里斯班狮吼", "Central Coast Mariners": "中央海岸水手", "Wellington Phoenix": "惠灵顿凤凰",
+    "Auckland FC": "奥克兰FC", "Macarthur FC": "麦克阿瑟FC", "Newcastle Jets": "纽卡斯尔喷气机",
+}
+
+
+def http_get_json(url: str):
+    req = urllib.request.Request(url, headers={"User-Agent": "XvGoGoGoal-Cloud/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+
+def has_espn_fixtures_in_window(espn_slug: str, now_utc: datetime.datetime, window_end: datetime.datetime) -> bool:
+    """Free zero-API pre-check via public ESPN scoreboard. Fail-open (True) on any error."""
+    if not espn_slug:
+        return True
+    d1 = now_utc.strftime("%Y%m%d")
+    d2 = (window_end + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/scoreboard?dates={d1}-{d2}"
+    try:
+        data = http_get_json(url)
+        events = data.get("events", [])
+        for ev in events:
+            dt_str = ev.get("date", "")
+            if not dt_str:
+                continue
+            ct = datetime.datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+            if now_utc + datetime.timedelta(minutes=15) <= ct <= window_end:
+                return True
+        return False
+    except Exception:
+        return True
+
+
+def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
+    now_bj = now_utc.astimezone(BJ_TZ)
+    # Matchday window: now+15m until next Beijing noon (12:00 BJ), never bleeding into tomorrow night's 23:00 slate
+    if now_bj.hour < 6:
+        end_bj = now_bj.replace(hour=12, minute=0, second=0, microsecond=0)
+    else:
+        end_bj = (now_bj + datetime.timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+    window_end = end_bj.astimezone(datetime.timezone.utc)
+
+    candidates = []
+    skipped_leagues, queried_leagues = 0, 0
+    pref_bms = ["pinnacle", "betfair_ex_eu", "onexbet", "unibet_eu", "marathonbet", "betmgm"]
+    for lg_code, cfg in cal["leagues"].items():
+        sk = cfg.get("sportKey")
+        if not sk:
+            continue
+        espn_slug = cfg.get("espnSlug", "")
+        if espn_slug and not has_espn_fixtures_in_window(espn_slug, now_utc, window_end):
+            skipped_leagues += 1
+            continue
+        queried_leagues += 1
+        rg = "au" if lg_code == "A_LEAGUE" else "eu"
+        url = (
+            f"https://api.the-odds-api.com/v4/sports/{urllib.parse.quote(sk)}/odds"
+            f"?regions={rg}&markets=h2h,spreads,totals&oddsFormat=decimal&apiKey={urllib.parse.quote(ODDS_API_KEY)}"
+        )
+        try:
+            events = http_get_json(url)
+        except Exception as e:
+            print(f"[WARN] {sk}: {e}")
+            continue
+        for ev in events:
+            ct = datetime.datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
+            if not (now_utc + datetime.timedelta(minutes=15) <= ct <= window_end):
+                continue
+            bms = sorted(
+                ev.get("bookmakers", []),
+                key=lambda b: pref_bms.index(b["key"]) if b["key"] in pref_bms else 99,
+            )
+            o1x2, ah_line, ah_odds, ou_line, ou_odds = None, 0.0, None, 2.5, None
+            for bm in bms:
+                for mk in bm.get("markets", []):
+                    if mk["key"] == "h2h" and not o1x2:
+                        o_h = next((o["price"] for o in mk["outcomes"] if o["name"] == ev["home_team"]), None)
+                        o_a = next((o["price"] for o in mk["outcomes"] if o["name"] == ev["away_team"]), None)
+                        o_d = next((o["price"] for o in mk["outcomes"] if o["name"].lower() == "draw"), None)
+                        if o_h and o_d and o_a:
+                            o1x2 = [float(o_h), float(o_d), float(o_a)]
+                    elif mk["key"] == "spreads" and not ah_odds:
+                        s_h = next((o for o in mk["outcomes"] if o["name"] == ev["home_team"]), None)
+                        s_a = next((o for o in mk["outcomes"] if o["name"] == ev["away_team"]), None)
+                        if s_h and s_a and "point" in s_h:
+                            ah_line = float(s_h["point"])
+                            ah_odds = [float(s_h["price"]), float(s_a["price"])]
+                    elif mk["key"] == "totals" and not ou_odds:
+                        t_o = next((o for o in mk["outcomes"] if o["name"].lower() == "over"), None)
+                        t_u = next((o for o in mk["outcomes"] if o["name"].lower() == "under"), None)
+                        if t_o and t_u and "point" in t_o:
+                            ou_line = float(t_o["point"])
+                            ou_odds = [float(t_o["price"]), float(t_u["price"])]
+            if o1x2 and ou_odds:
+                bj_dt = ct.astimezone(BJ_TZ)
+                candidates.append({
+                    "_ts": ct.timestamp(),
+                    "eventId": ev["id"],
+                    "league": lg_code,
+                    "leagueLabel": cfg["label"],
+                    "sportKey": sk,
+                    "kickoff": bj_dt.strftime("%m-%d %H:%M 北京时间"),
+                    "homeEn": ev["home_team"],
+                    "awayEn": ev["away_team"],
+                    "odds1x2": o1x2,
+                    "ahLine": ah_line,
+                    "ahOdds": ah_odds or [1.90, 1.90],
+                    "ouLine": ou_line,
+                    "ouOdds": ou_odds,
+                })
+    candidates.sort(key=lambda x: x["_ts"])
+    print(f"[QUOTA] ESPN 免费预检跳过 {skipped_leagues} 个无赛程联赛，仅请求 {queried_leagues} 个有球联赛。")
+    print(f"[INFO] 当日赛程窗口截止 {end_bj.strftime('%m-%d %H:%M 北京时间')}，共命中 {len(candidates)} 场候选比赛。")
+    return candidates[:24]
+
+
+def estimate_xg_with_gemini(candidates: list) -> dict:
+    """Use Gemini 2.5 Flash via x-goog-api-key header; gracefully return {} on any HTTP/API error."""
+    if not GEMINI_API_KEY:
+        print("[INFO] 未配置 GEMINI_API_KEY，直接使用纯数学盘口反推模式。")
+        return {}
+
+    prompt = (
+        "你是量化足球分析师。请结合最新伤停、近期主客场攻防数据与赛程密集体能情况，为以下即将开球的比赛给出客观保守的预期进球(homeXg, awayXg)、中文队名、球场、赛程疲态标签(normal/symmetric/home_fatigued/away_fatigued)和一句60字以内中文简评。\n"
+        "严格仅返回合法 JSON 数组，不要包含 Markdown 代码块或额外文字，每项字段："
+        '{"eventId":"...","home":"中文主队","away":"中文客队","venue":"球场","homeXg":1.45,"awayXg":1.10,"congestion":"normal","summary":"..."}'
+        "\n比赛列表：\n" + json.dumps([
+            {"eventId": c["eventId"], "league": c["leagueLabel"], "homeEn": c["homeEn"], "awayEn": c["awayEn"], "kickoff": c["kickoff"]}
+            for c in candidates
+        ], ensure_ascii=False)
+    )
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_API_KEY,
+    }
+
+    for use_search in (True, False):
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2},
+        }
+        if use_search:
+            payload["tools"] = [{"google_search": {}}]
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            s, e = text.find("["), text.rfind("]")
+            if s != -1 and e != -1 and e > s:
+                arr = json.loads(text[s:e + 1])
+                print(f"[OK] Gemini 估值成功 (google_search={use_search})，覆盖 {len(arr)} 场。")
+                return {item["eventId"]: item for item in arr if "eventId" in item}
+        except urllib.error.HTTPError as err:
+            body = err.read().decode("utf-8", errors="ignore")[:300]
+            print(f"[WARN] Gemini HTTP {err.code} (google_search={use_search}): {body}")
+        except Exception as err:
+            print(f"[WARN] Gemini 调用异常 (google_search={use_search}): {err}")
+
+    print("[INFO] Gemini 不可用，自动切换为纯数学盘口反推 xG 兜底模式。")
+    return {}
+
+
+def estimate_xg_from_market(cand: dict, rho: float = -0.11) -> dict:
+    """Pure-math fallback: invert O/U + de-vigged 1X2 odds into implied (homeXg, awayXg)."""
+    total_xg = infer_market_total_xg(cand["ouLine"], cand["ouOdds"][0], cand["ouOdds"][1]) or 2.65
+    o_h, o_d, o_a = cand["odds1x2"]
+    inv = [1.0 / o_h, 1.0 / o_d, 1.0 / o_a]
+    s_inv = sum(inv)
+    p_h, p_a = inv[0] / s_inv, inv[2] / s_inv
+    target_diff = p_h - p_a
+
+    lo, hi = 0.15, 0.85
+    for _ in range(18):
+        mid = (lo + hi) / 2.0
+        mat = dixon_coles_matrix(total_xg * mid, total_xg * (1.0 - mid), rho, max_g=8)
+        mh = sum(mat[i][j] for i in range(9) for j in range(9) if i > j)
+        ma = sum(mat[i][j] for i in range(9) for j in range(9) if i < j)
+        if (mh - ma) < target_diff:
+            lo = mid
+        else:
+            hi = mid
+    share = (lo + hi) / 2.0
+    home_cn = TEAM_CN.get(cand["homeEn"], cand["homeEn"])
+    away_cn = TEAM_CN.get(cand["awayEn"], cand["awayEn"])
+    return {
+        "home": home_cn,
+        "away": away_cn,
+        "venue": "",
+        "homeXg": round(total_xg * share, 2),
+        "awayXg": round(total_xg * (1.0 - share), 2),
+        "congestion": "normal",
+        "summary": "纯数学兜底模式：由实时 1X2 与大小球赔率反推隐含 xG（盘口为最新实时数据）。",
+    }
+
+
+def main():
+    if not ODDS_API_KEY:
+        raise SystemExit("缺少 ODDS_API_KEY 环境变量，请在 GitHub Repo Secrets 中配置。")
+
+    with open("calibration.json", "r", encoding="utf-8") as f:
+        cal = json.load(f)
+
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    now_bj = now_utc.astimezone(BJ_TZ)
+    is_weekend = now_bj.weekday() in (5, 6)
+    target_n = 4 if is_weekend else 2
+
+    cands = fetch_upcoming_matches(cal, now_utc)
+    if not cands:
+        print("当日赛程窗口内未检索到目标联赛比赛，保持现有 daily_picks.json。")
+        return
+
+    ai_map = estimate_xg_with_gemini(cands)
+    priced = []
+    for c in cands:
+        prof = cal.get("leagues", {}).get(c["league"], {"rho": -0.11})
+        ai = ai_map.get(c["eventId"]) or estimate_xg_from_market(c, float(prof.get("rho", -0.11)))
+        m = {
+            "id": f"{now_bj.strftime('%Y%m%d')}_{c['eventId'][:8]}",
+            "eventId": c["eventId"],
+            "league": c["league"],
+            "leagueLabel": c["leagueLabel"],
+            "kickoff": c["kickoff"],
+            "venue": ai.get("venue", ""),
+            "home": ai.get("home", TEAM_CN.get(c["homeEn"], c["homeEn"])),
+            "away": ai.get("away", TEAM_CN.get(c["awayEn"], c["awayEn"])),
+            "homeEn": c["homeEn"],
+            "awayEn": c["awayEn"],
+            "sportKey": c["sportKey"],
+            "homeXg": round(float(ai["homeXg"]), 2),
+            "awayXg": round(float(ai["awayXg"]), 2),
+            "congestion": ai.get("congestion", "normal"),
+            "odds1x2": c["odds1x2"],
+            "ahLine": c["ahLine"],
+            "ahOdds": c["ahOdds"],
+            "ouLine": c["ouLine"],
+            "ouOdds": c["ouOdds"],
+            "bttsOdds": [],
+            "lastRefreshed": now_bj.strftime("%H:%M"),
+            "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+            "summary": ai.get("summary", ""),
+        }
+        priced.append(price_match(m, cal))
+
+    priced.sort(key=lambda x: (not x["circuitBreaker"], x.get("bestEv", -1.0)), reverse=True)
+    selected = priced[:target_n]
+    for m in selected:
+        m.pop("bestEv", None)
+
+    out = {
+        "date": now_bj.strftime("%Y-%m-%d"),
+        "cadence": f"{'周末加码' if is_weekend else '工作日精选'} ({len(selected)}场)",
+        "generatedAt": now_bj.strftime("%Y-%m-%d %H:%M 北京时间"),
+        "matches": selected,
+    }
+    with open("daily_picks.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print(f"已自动生成 {len(selected)} 场精选并写入 daily_picks.json")
+
+
+if __name__ == "__main__":
+    main()
