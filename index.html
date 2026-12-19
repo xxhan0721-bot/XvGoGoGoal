@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.3.5</title>
+  <title>GoGoGoal · 足球量化终端 v1.3.6</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1022,6 +1022,15 @@
     }
     .advice-title { font-weight:800; color:var(--green); margin-bottom:3px; font-size:10px; }
     .advice-item { margin-bottom:2px; color:var(--text); }
+
+    /* === v1.3.6 Finished-match detection & next-match auto-swap === */
+    .match-card.is-finished { opacity: 0.72; border-color: rgba(148,163,184,0.22); }
+    .status-chip {
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 4px;
+    }
+    .status-chip.fin { background: rgba(148,163,184,0.18); color: #94a3b8; }
+    .status-chip.live { background: rgba(255,90,95,0.20); color: #ff5a5f; }
+    .status-chip.up { background: rgba(0,229,160,0.14); color: #00e5a0; }
   </style>
 </head>
 <body>
@@ -1031,7 +1040,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.3.5 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.3.6 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -1056,6 +1065,7 @@
             <button class="btn btn-amber btn-sm" id="bookAllTodayBtn">全部记入本月(100元/手)</button>
             <button class="btn btn-cyan btn-sm" id="refreshFreeScoresBtn">免费刷比分(0额度)</button>
             <button class="btn btn-sm" id="syncNowBtn">云端同步精选</button>
+            <button class="btn btn-sm" id="swapFinishedBtn">自动换下一场</button>
             <button class="btn btn-sm" id="openImportModalBtn">API / 云端设置</button>
           </div>
           <div class="model-ver-bar" id="modelVerBar" role="button" tabindex="0">
@@ -3383,7 +3393,7 @@
         SERIE_A: "ita.1", BUNDESLIGA: "ger.1", LA_LIGA: "esp.1", EFL_CHAMP: "eng.2", K_LEAGUE: "kor.1"
       };
       let modelMetaState = {
-        version: "1.3.5",
+        version: "1.3.6",
         lastCalibrated: "2026-12-19",
         history: [{ date: "2026-12-18", version: "1.3.0", note: "v1.3.0：ESPN 免费赛程预检 + 5×5热力图 + 凯利分仓器 + 联赛复盘" }]
       };
@@ -3543,7 +3553,10 @@
         const norm = str => String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
         for (const slug of slugs) {
           try {
-            const resp = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard");
+            const dNow = new Date();
+            const dPrev = new Date(Date.now() - 86400000);
+            const fmtD = dt => dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, "0") + String(dt.getDate()).padStart(2, "0");
+            const resp = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard?dates=" + fmtD(dPrev) + "-" + fmtD(dNow));
             if (!resp.ok) continue;
             const data = await resp.json();
             for (const ev of (data.events || [])) {
@@ -3611,10 +3624,100 @@
       }
 
       // Hook into renderPicks & renderLedger + sync calibration metadata
+      // === v1.3.6 自动识别已完赛 + 从备选池自动/手动切换下一场 ===
+      function getKickoffMs(m) {
+        if (!m) return null;
+        if (m.kickoffUtc) {
+          const t = Date.parse(m.kickoffUtc);
+          if (!isNaN(t)) return t;
+        }
+        const txt = String(m.kickoff || "");
+        const mt = txt.match(/(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+        if (!mt) return null;
+        const yr = String(picksState.date || new Date().getFullYear()).slice(0, 4);
+        const iso = yr + "-" + mt[1] + "-" + mt[2] + "T" + mt[3] + ":" + mt[4] + ":00+08:00";
+        const t = Date.parse(iso);
+        return isNaN(t) ? null : t;
+      }
+
+      function getMatchPhase(m) {
+        if (m && m.liveScoreLive) return "live";
+        if (m && m.liveScoreText && /FT|Final|完赛|全场/i.test(m.liveScoreText)) return "finished";
+        const ko = getKickoffMs(m);
+        if (!ko) return "upcoming";
+        const elapsedMin = (Date.now() - ko) / 60000;
+        if (elapsedMin >= 115) return "finished";
+        if (elapsedMin >= 0) return "live";
+        return "upcoming";
+      }
+
+      function swapFinishedFromBackup(silent) {
+        const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
+        const backups = Array.isArray(picksState.backupMatches) ? picksState.backupMatches : [];
+        if (!matches.length) return 0;
+        const usedIds = new Set(matches.map(x => x.id || x.eventId));
+        const availBackups = backups.filter(b => getMatchPhase(b) === "upcoming" && !usedIds.has(b.id || b.eventId));
+        let swapped = 0;
+        const newMatches = matches.map(m => {
+          if (getMatchPhase(m) === "finished" && availBackups.length > 0) {
+            const nxt = availBackups.shift();
+            usedIds.add(nxt.id || nxt.eventId);
+            swapped++;
+            return nxt;
+          }
+          return m;
+        });
+        if (swapped > 0) {
+          picksState.matches = newMatches;
+          picksState.backupMatches = backups.filter(b => !newMatches.some(nm => (nm.id || nm.eventId) === (b.id || b.eventId)));
+          safeSave(STORAGE_KEYS.picks, picksState);
+          if (!silent) showToast("已自动替换 " + swapped + " 场已完赛比赛，切至下一场最看好比赛");
+        } else if (!silent) {
+          const finCount = matches.filter(m => getMatchPhase(m) === "finished").length;
+          if (finCount > 0) showToast("检测到 " + finCount + " 场已完赛，但当前备选池已空，请到 GitHub Actions 手动跑一次更新");
+          else showToast("当前全部比赛均未完赛，无需切换");
+        }
+        return swapped;
+      }
+
+      function decoratePhaseBadges() {
+        const cards = document.querySelectorAll("#picksContainer .match-card");
+        const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
+        cards.forEach((card, idx) => {
+          const m = matches[idx];
+          if (!m) return;
+          const phase = getMatchPhase(m);
+          card.classList.toggle("is-finished", phase === "finished");
+          const meta = card.querySelector(".match-meta-row") || card.querySelector(".match-league");
+          if (meta && !card.querySelector(".status-chip")) {
+            const sp = document.createElement("span");
+            sp.className = "status-chip " + (phase === "finished" ? "fin" : (phase === "live" ? "live" : "up"));
+            sp.textContent = phase === "finished" ? "已完赛" : (phase === "live" ? "进行中" : "未开赛");
+            meta.appendChild(sp);
+          }
+          const rfBtn = card.querySelector("[data-refresh-odds]");
+          if (rfBtn && phase === "finished") {
+            rfBtn.textContent = "已完赛锁定";
+            rfBtn.disabled = true;
+            rfBtn.style.opacity = "0.55";
+          }
+        });
+      }
+
+      const swapBtn = document.getElementById("swapFinishedBtn");
+      if (swapBtn) {
+        swapBtn.addEventListener("click", () => {
+          swapFinishedFromBackup(false);
+          renderPicks();
+        });
+      }
+
       const _origRenderPicks = renderPicks;
-      renderPicks = function() { _origRenderPicks(); renderKellyAllocator(); };
+      renderPicks = function() { _origRenderPicks(); decoratePhaseBadges(); renderKellyAllocator(); };
       const _origRenderLedger = renderLedger;
       renderLedger = function() { _origRenderLedger(); renderLeagueBreakdown(); };
+      swapFinishedFromBackup(true);
+      decoratePhaseBadges();
       renderKellyAllocator();
       renderLeagueBreakdown();
 
@@ -3632,7 +3735,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.3.5 · " + meta.name;
+        if (sub) sub.textContent = "v1.3.6 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
