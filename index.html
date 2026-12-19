@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.5.0</title>
+  <title>GoGoGoal · 足球量化终端 v1.5.2</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1061,7 +1061,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.5.0 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.5.2 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -2179,7 +2179,7 @@
         document.getElementById("picksCadenceBadge").textContent = picksState.cadence || "工作日 1-2 场 · 周末 +2 场";
 
         if (matches.length === 0) {
-          container.innerHTML = '<div class="card muted" style="text-align:center;padding:24px;">本批次已完赛场次已自动隐藏，暂无更多未开赛比赛。云端每日 09/14/18/22 点自动更新，届时点击「云端同步精选」拉取新场次。</div>';
+          container.innerHTML = '<div class="card muted" style="text-align:center;padding:24px;">本批次已完赛场次已自动隐藏，暂无更多未开赛比赛。云端每日 09/14/18/22 点（周末另加 01:00）自动更新，届时点击「云端同步精选」拉取新场次。</div>';
           return;
         }
 
@@ -3977,7 +3977,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.5.0 · " + meta.name;
+        if (sub) sub.textContent = "v1.5.2 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
