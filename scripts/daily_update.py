@@ -34,6 +34,31 @@ TEAM_CN = {
     "Perth Glory": "珀斯光荣", "Western Sydney Wanderers": "西悉尼流浪者", "Adelaide United": "阿德莱德联",
     "Brisbane Roar": "布里斯班狮吼", "Central Coast Mariners": "中央海岸水手", "Wellington Phoenix": "惠灵顿凤凰",
     "Auckland FC": "奥克兰FC", "Macarthur FC": "麦克阿瑟FC", "Newcastle Jets": "纽卡斯尔喷气机",
+    # 日职 J1
+    "V-Varen Nagasaki": "长崎成功丸", "Urawa Red Diamonds": "浦和红钻", "Urawa Reds": "浦和红钻",
+    "Vissel Kobe": "神户胜利船", "Sanfrecce Hiroshima": "广岛三箭", "Machida Zelvia": "町田泽维亚",
+    "FC Machida Zelvia": "町田泽维亚", "Gamba Osaka": "大阪钢巴", "Kashima Antlers": "鹿岛鹿角",
+    "FC Tokyo": "FC东京", "Cerezo Osaka": "大阪樱花", "Yokohama F. Marinos": "横滨水手",
+    "Yokohama F Marinos": "横滨水手", "Kawasaki Frontale": "川崎前锋", "Nagoya Grampus": "名古屋鲸鱼",
+    "Kashiwa Reysol": "柏太阳神", "Avispa Fukuoka": "福冈黄蜂", "Kyoto Sanga": "京都不死鸟",
+    "Kyoto Sanga FC": "京都不死鸟", "Shimizu S-Pulse": "清水心跳", "Albirex Niigata": "新潟天鹅",
+    "Tokyo Verdy": "东京绿茵", "Shonan Bellmare": "湘南丽海", "Jubilo Iwata": "磐田喜悦",
+    "Fagiano Okayama": "冈山绿雉", "Yokohama FC": "横滨FC",
+    # 韩职 K1
+    "Ulsan HD": "蔚山HD", "Ulsan Hyundai": "蔚山HD", "Jeonbuk Hyundai Motors": "全北现代",
+    "Pohang Steelers": "浦项制铁", "FC Seoul": "FC首尔", "Gangwon FC": "江原FC",
+    "Gimcheon Sangmu": "金泉尚武", "Gwangju FC": "光州FC", "Jeju United": "济州联",
+    "Daejeon Hana Citizen": "大田市民", "Suwon FC": "水原FC", "Daegu FC": "大邱FC",
+    "Incheon United": "仁川联", "FC Anyang": "安养FC",
+    # 英冠补充
+    "Sheffield United": "谢菲尔德联", "Sheffield Wednesday": "谢周三", "Middlesbrough": "米德尔斯堡",
+    "West Bromwich Albion": "西布朗", "Norwich City": "诺维奇", "Coventry City": "考文垂",
+    "Watford": "沃特福德", "Blackburn Rovers": "布莱克本", "Bristol City": "布里斯托尔城",
+    "Millwall": "米尔沃尔", "Swansea City": "斯旺西", "Stoke City": "斯托克城",
+    "Queens Park Rangers": "女王公园巡游者", "Preston North End": "普雷斯顿", "Cardiff City": "卡迪夫城",
+    "Derby County": "德比郡", "Portsmouth": "朴茨茅斯", "Oxford United": "牛津联",
+    "Luton Town": "卢顿", "Plymouth Argyle": "普利茅斯", "Ipswich Town": "伊普斯维奇",
+    "Southampton": "南安普顿", "Leicester City": "莱斯特城",
 }
 
 
@@ -320,8 +345,11 @@ def _build_practical_advice(pm: dict, fund: dict) -> list:
         else:
             advice.append(f"备选容错：当前 {ou_line:g} 球为非整数盘（无走水），控制单注不超过半手至一手。")
 
-    # 3. Injury & divergence risk alert
-    if h_inj or a_inj:
+    # 3. Overfit / side divergence / injury & divergence risk alert
+    if pm.get("overfitAlert"):
+        reasons = "；".join(pm.get("overfitReasons", []))
+        advice.append(f"⚠️ 防误导警示：{reasons}。建议先人工复核排名/近况/首发，最多轻仓观望（≤1%）或直接跳过。")
+    elif h_inj or a_inj:
         advice.append(f"伤停风控：检测到公开缺阵名单（主 {len(h_inj)} 人 / 客 {len(a_inj)} 人），临场首发公布前务必复核核心球员是否替补或轮休。")
     elif diff >= 0.40:
         advice.append(f"分歧风控：模型总球与市场差 {diff:.2f} 球（≥0.40），可能存在未计入的临场伤停/战意因素，严禁重仓。")
@@ -546,10 +574,21 @@ def main():
         diff = abs(eff_tot - mkt_tot)
         mp = pm.get("mainPick", {})
         hp = pm.get("highOddsPick", {})
-        if mp.get("market") != "pass":
+        mw = pm.get("modelWinProbs")
+        kw = pm.get("marketWinProbs")
+        win_note = (
+            f"；主胜概率 模型 {mw[0]*100:.1f}% vs 市场 {kw[0]*100:.1f}%"
+            if mw and kw else ""
+        )
+        if pm.get("overfitAlert") and mp.get("market") != "pass":
+            reason = (
+                f"【注意：疑似过拟合，仅供参考】模型总球 {eff_tot:.2f} vs 市场 {mkt_tot:.2f}（差值 {diff:.2f}）{win_note}。"
+                f"虽然模型算出「{mp['label']}」EV {mp['ev']}，但与市场定价偏差过大，可能是失球均值或主场系数放大了冷门，切勿当成高把握重注。"
+            )
+        elif mp.get("market") != "pass":
             reason = (
                 f"模型总球 {eff_tot:.2f} vs 市场 {mkt_tot:.2f}（差值 {diff:.2f}"
-                f"{'，触发0.40熔断减半仓' if pm['circuitBreaker'] else '，未熔断'}）；"
+                f"{'，触发0.40熔断减半仓' if pm['circuitBreaker'] else '，未熔断'}）{win_note}；"
                 f"稳健最优「{mp['label']}」高于公允 @{mp['fair']}（EV {mp['ev']}，1/4K {mp['kelly']}），"
                 f"在全盘口中期望值排第一入选。"
             )
@@ -588,6 +627,7 @@ def main():
     ]
     pos_only.sort(
         key=lambda x: (
+            not x.get("overfitAlert", False),
             x.get("mainPick", {}).get("market") != "pass",
             not x["circuitBreaker"],
             x.get("bestEv", -1.0),

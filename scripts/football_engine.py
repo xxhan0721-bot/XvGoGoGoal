@@ -233,9 +233,9 @@ def price_match(match: Dict, cal: Dict) -> Dict:
 
     pos = sorted([c for c in cands if c["ev"] > 0.015], key=lambda x: x["ev"], reverse=True)
     std_pos = [c for c in pos if c["odds"] <= 2.40]
-    best_main = std_pos[0] if std_pos else (pos[0] if pos else None)
+    best_main = std_pos[0] if std_pos else None
     hi_pos = [c for c in pos if c["odds"] >= 2.05 and (not best_main or c["key"] != best_main["key"])]
-    best_hi = hi_pos[0] if hi_pos else (next((c for c in pos if not best_main or c["key"] != best_main["key"]), None))
+    best_hi = hi_pos[0] if hi_pos else None
 
     tag = " (减半仓)" if breaker else ""
     if best_main:
@@ -249,8 +249,8 @@ def price_match(match: Dict, cal: Dict) -> Dict:
         }
         match["bestEv"] = best_main["ev"]
     else:
-        match["mainPick"] = {"label": "暂无正 EV · 建议观望空仓", "odds": 1.0, "market": "pass", "ev": "0.00%", "kelly": "0.00%", "fair": "-"}
-        match["bestEv"] = -1.0
+        match["mainPick"] = {"label": "暂无稳健正 EV (≤2.40) · 建议观望", "odds": 1.0, "market": "pass", "ev": "0.00%", "kelly": "0.00%", "fair": "-"}
+        match["bestEv"] = (best_hi["ev"] * 0.5) if best_hi else -1.0
 
     if best_hi:
         match["highOddsPick"] = {
@@ -265,11 +265,48 @@ def price_match(match: Dict, cal: Dict) -> Dict:
         match["highOddsPick"] = {"label": "无高赔正 EV · 建议放弃", "odds": 0, "market": "pass", "ev": "0.00%", "kelly": "0.00%", "fair": "-"}
 
     sc_fair = 1.0 / best_sc[2] if best_sc[2] > 0 else 99.0
+    # 胜平负方向背离 & 异常高 EV 防过拟合检测（防止仅看总球差值漏掉明显错判）
+    inv_1x2 = [1.0 / max(1.01, float(o1x2[0])), 1.0 / max(1.01, float(o1x2[1])), 1.0 / max(1.01, float(o1x2[2]))]
+    sum_inv = sum(inv_1x2)
+    p_mkt_h, p_mkt_d, p_mkt_a = [v / sum_inv for v in inv_1x2]
+    side_div = max(abs(p_h - p_mkt_h), abs(p_a - p_mkt_a))
+    match["modelWinProbs"] = [round(p_h, 4), round(p_d, 4), round(p_a, 4)]
+    match["marketWinProbs"] = [round(p_mkt_h, 4), round(p_mkt_d, 4), round(p_mkt_a, 4)]
+    match["sideDivergence"] = round(side_div, 4)
+
+    overfit_reasons = []
+    if side_div >= 0.12:
+        overfit_reasons.append(
+            f"模型胜负判断与市场明显背离（主胜 模型 {p_h*100:.1f}% vs 市场 {p_mkt_h*100:.1f}%，客胜 模型 {p_a*100:.1f}% vs 市场 {p_mkt_a*100:.1f}%）"
+        )
+    if best_main and best_main["ev"] >= 0.20:
+        overfit_reasons.append(f"稳健主推 EV 高达 +{best_main['ev']*100:.1f}%（≥20% 极罕见，疑似失球均值/主场系数过拟合）")
+    if best_hi and best_hi["ev"] >= 0.35:
+        overfit_reasons.append(f"高赔方向 EV 高达 +{best_hi['ev']*100:.1f}%（≥35%，切勿盲信数字追冷）")
+
+    overfit = len(overfit_reasons) > 0
+    match["overfitAlert"] = overfit
+    match["overfitReasons"] = overfit_reasons
+
+    # 触发防过拟合时，强制提醒压低建议仓位（不虚报高把握）
+    if overfit and best_main:
+        capped_k = min(best_main["kelly"], 0.01)
+        match["mainPick"]["kelly"] = f"{capped_k*100:.2f}%*"
+        if "(减半仓)" not in match["mainPick"]["label"]:
+            match["mainPick"]["label"] += " (复核轻仓)"
+
     match["scorePick"] = {
         "label": f"{best_sc[0]}-{best_sc[1]} (公允 @{sc_fair:.2f})",
         "odds": round(sc_fair, 2),
         "ev": "高于公允可博",
         "prob": f"{best_sc[2]*100:.2f}%"
     }
-    match["confidence"] = "建议观望" if not best_main else ("熔断减半" if breaker else ("高把握" if best_main["ev"] >= 0.10 else "正EV可博"))
+    if not best_main:
+        match["confidence"] = "疑似过拟合" if (overfit and best_hi) else ("仅高赔博冷" if best_hi else "建议观望")
+    elif overfit:
+        match["confidence"] = "疑似过拟合"
+    elif breaker:
+        match["confidence"] = "熔断减半"
+    else:
+        match["confidence"] = "高把握" if best_main["ev"] >= 0.10 else "正EV可博"
     return match
