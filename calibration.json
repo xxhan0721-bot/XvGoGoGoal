@@ -1,5 +1,5 @@
 {
-  "version": "1.4.9",
+  "version": "1.5.0",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -163,6 +163,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-19",
+      "note": "v1.5.0：将实时比分（主/客大数字）、比赛分钟数以及角球🚩/黄牌/红牌数据全部移至顶部 VS 两侧，并通过 ESPN 免费 summary 接口自动补全技术统计"
+    },
     {
       "version": "1.4.9",
       "date": "2026-12-19",
