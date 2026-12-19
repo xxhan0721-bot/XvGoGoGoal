@@ -1,5 +1,5 @@
 {
-  "version": "1.3.6",
+  "version": "1.3.7",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -130,6 +130,11 @@
       "date": "2026-12-19",
       "version": "1.3.6",
       "note": "v1.3.6：自动识别已完赛场次并锁定刷盘口，新增备选池自动/手动换下一场，云端改为09:00与18:00双更"
+    },
+    {
+      "version": "1.3.7",
+      "date": "2026-12-19",
+      "note": "v1.3.7：修复 daily_update.py 中 window_end 未定义导致的 GitHub Actions 运行报错（NameError），并通过模拟全流程测试"
     }
   ]
 }
