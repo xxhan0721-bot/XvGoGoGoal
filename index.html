@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.2</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.3</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.2 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.3 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -2764,7 +2764,7 @@
         const bookBtn = e.target.closest("[data-book-100]");
         if (bookBtn) {
           try {
-            const m = (picksState.matches || [])[parseInt(bookBtn.dataset.book100, 10)];
+            const m = (picksState.matches || [])[parseInt(bookBtn.getAttribute("data-book-100"), 10)];
             if (!m) return showToast("未找到对应比赛，请先刷新页面");
             const mainLabel = (m.mainPick && m.mainPick.label) ? String(m.mainPick.label) : "主推";
             const rawOdds = (m.mainPick && m.mainPick.odds != null && m.mainPick.odds !== "")
@@ -3339,6 +3339,20 @@
           if (!data || !Array.isArray(data.matches) || !data.matches.length) {
             throw new Error("JSON 缺少 matches 数组");
           }
+          const remoteDate = data.date || "";
+          const remoteGen = data.generatedAt || "";
+          const localDate = picksState.date || "";
+          const localGen = picksState.generatedAt || "";
+          const localHasMatches = Array.isArray(picksState.matches) && picksState.matches.length > 0;
+          const isRemoteSameOrOlder = localHasMatches && (
+            (remoteDate && localDate && remoteDate < localDate) ||
+            (remoteDate === localDate && remoteGen && localGen && remoteGen <= localGen) ||
+            (remoteDate === localDate && !remoteGen)
+          );
+          if (silent && isRemoteSameOrOlder) {
+            setSyncStatus("已保留本地最新精选 · " + picksState.date + "（云端无更新版本）");
+            return;
+          }
           picksState = {
             date: data.date || new Date().toISOString().slice(0, 10),
             cadence: data.cadence || "每日精选 (" + data.matches.length + "场)",
@@ -3787,7 +3801,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.2 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.3 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
