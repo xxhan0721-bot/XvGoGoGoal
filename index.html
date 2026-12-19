@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.3.7</title>
+  <title>GoGoGoal · 足球量化终端 v1.3.8</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1023,6 +1023,11 @@
     .advice-title { font-weight:800; color:var(--green); margin-bottom:3px; font-size:10px; }
     .advice-item { margin-bottom:2px; color:var(--text); }
 
+    /* === v1.3.8 Overfit / Side-divergence warning banner === */
+    .overfit-alert { margin: 8px 0 10px; padding: 9px 11px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); font-size: 11.5px; line-height: 1.5; color: #fde68a; }
+    .overfit-alert strong { color: #fbbf24; }
+    .overfit-sub { margin-top: 3px; font-size: 10.5px; color: rgba(253, 230, 138, 0.85); }
+    .badge-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
     /* === v1.3.6 Finished-match detection & next-match auto-swap === */
     .match-card.is-finished { opacity: 0.72; border-color: rgba(148,163,184,0.22); }
     .status-chip {
@@ -1040,7 +1045,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.3.7 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.3.8 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -2166,11 +2171,27 @@
           const totalXg = (Number(m.homeXg) + Number(m.awayXg)).toFixed(2);
           const diff = Math.abs(Number(totalXg) - Number(m.marketTotalXg || totalXg)).toFixed(2);
           const isBreaker = m.circuitBreaker || Number(diff) >= CALIBRATION.divergenceThreshold;
+          const mainEvNum = parseFloat(String((m.mainPick && m.mainPick.ev) || "0").replace(/[^0-9.-]/g, "")) || 0;
+          const hiEvNum = parseFloat(String((m.highOddsPick && m.highOddsPick.ev) || "0").replace(/[^0-9.-]/g, "")) || 0;
+          const sideDivNum = Number(m.sideDivergence || 0);
+          const isOverfit = Boolean(m.overfitAlert) || sideDivNum >= 0.12 || mainEvNum >= 20 || hiEvNum >= 35;
+          const badgeClass = isOverfit ? "badge-amber" : (isBreaker ? "badge-red" : "badge-green");
+          const badgeText = isOverfit ? "疑似过拟合" : (isBreaker ? "0.40熔断减半" : escapeHtml(m.confidence || "高把握"));
+          const mw = Array.isArray(m.modelWinProbs) ? m.modelWinProbs : null;
+          const kw = Array.isArray(m.marketWinProbs) ? m.marketWinProbs : null;
+          const overfitList = Array.isArray(m.overfitReasons) && m.overfitReasons.length
+            ? m.overfitReasons.join("；")
+            : (mainEvNum >= 20 || hiEvNum >= 35
+                ? `EV 异常偏高（主推 ${mainEvNum.toFixed(1)}% / 高赔 ${hiEvNum.toFixed(1)}%），疑似纯统计失球/主场系数过拟合，切勿盲跟重注`
+                : "模型胜负判断与市场盘口严重背离，请人工复核排名、状态与首发后再决定");
+          const probLine = (mw && kw)
+            ? `模型胜平负 ${(mw[0]*100).toFixed(0)}% / ${(mw[1]*100).toFixed(0)}% / ${(mw[2]*100).toFixed(0)}% · 市场 ${(kw[0]*100).toFixed(0)}% / ${(kw[1]*100).toFixed(0)}% / ${(kw[2]*100).toFixed(0)}%`
+            : "";
           return `
             <article class="card">
               <div class="match-meta">
                 <span>${escapeHtml(m.leagueLabel || m.league)} · ${escapeHtml(m.kickoff || "")}</span>
-                <span class="badge ${isBreaker ? "badge-red" : "badge-green"}">${isBreaker ? "0.40熔断减半" : escapeHtml(m.confidence || "高把握")}</span>
+                <span class="badge ${badgeClass}">${badgeText}</span>
               </div>
               <div class="match-teams">
                 <div class="team-name">${escapeHtml(m.home)}</div>
@@ -2195,9 +2216,13 @@
                 </div>
                 <div>
                   <div class="xg-cell-label">分歧差值 (阈0.40)</div>
-                  <div class="xg-cell-val" style="color:${isBreaker ? "var(--red)" : "var(--green)"}">${diff}</div>
+                  <div class="xg-cell-val" style="color:${isBreaker ? "var(--red)" : (isOverfit ? "var(--amber)" : "var(--green)")}">${diff}</div>
                 </div>
               </div>
+              ${isOverfit ? `<div class="overfit-alert">
+                <div><strong>⚠️ 防误导提醒：</strong>${escapeHtml(overfitList)}。</div>
+                ${probLine ? `<div class="overfit-sub mono">${escapeHtml(probLine)}</div>` : ""}
+              </div>` : ""}
 
               ${m.mainPick ? `
               <div class="pick-row main">
@@ -3735,7 +3760,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.3.7 · " + meta.name;
+        if (sub) sub.textContent = "v1.3.8 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
