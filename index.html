@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.1</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.2</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.1 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.2 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -2763,21 +2763,29 @@
 
         const bookBtn = e.target.closest("[data-book-100]");
         if (bookBtn) {
-          const m = (picksState.matches || [])[parseInt(bookBtn.dataset.book100, 10)];
-          if (!m) return;
-          const mainLabel = m.mainPick ? m.mainPick.label : "";
-          const mainOdds = (m.mainPick && m.mainPick.odds) || extractOddsFromLabel(mainLabel, 1.90);
-          document.getElementById("lgDate").value = picksState.date || new Date().toISOString().slice(0, 10);
-          document.getElementById("lgLeague").value = m.leagueLabel || m.league || "";
-          document.getElementById("lgMatch").value = (m.home || "") + " vs " + (m.away || "");
-          document.getElementById("lgPickType").value = "主推";
-          document.getElementById("lgPick").value = mainLabel.replace(/@.*$/, "").trim();
-          document.getElementById("lgOdds").value = mainOdds.toFixed(2);
-          document.getElementById("lgPredXg").value = (Number(m.homeXg) + Number(m.awayXg)).toFixed(2);
-          document.getElementById("lgScore").value = "待定";
-          document.getElementById("lgStatus").value = "待结算";
-          document.getElementById("lgPnl").value = "0";
-          document.getElementById("addLedgerModal").classList.add("open");
+          try {
+            const m = (picksState.matches || [])[parseInt(bookBtn.dataset.book100, 10)];
+            if (!m) return showToast("未找到对应比赛，请先刷新页面");
+            const mainLabel = (m.mainPick && m.mainPick.label) ? String(m.mainPick.label) : "主推";
+            const rawOdds = (m.mainPick && m.mainPick.odds != null && m.mainPick.odds !== "")
+              ? Number(m.mainPick.odds)
+              : extractOddsFromLabel(mainLabel, 1.90);
+            const mainOdds = (Number.isFinite(rawOdds) && rawOdds > 0) ? rawOdds : extractOddsFromLabel(mainLabel, 1.90);
+            const predXg = (Number(m.homeXg) || 0) + (Number(m.awayXg) || 0);
+            document.getElementById("lgDate").value = picksState.date || new Date().toISOString().slice(0, 10);
+            document.getElementById("lgLeague").value = m.leagueLabel || m.league || "";
+            document.getElementById("lgMatch").value = (m.home || "") + " vs " + (m.away || "");
+            document.getElementById("lgPickType").value = "主推";
+            document.getElementById("lgPick").value = mainLabel.replace(/@.*$/, "").trim();
+            document.getElementById("lgOdds").value = mainOdds.toFixed(2);
+            document.getElementById("lgPredXg").value = predXg.toFixed(2);
+            document.getElementById("lgScore").value = "待定";
+            document.getElementById("lgStatus").value = "待结算";
+            document.getElementById("lgPnl").value = "0";
+            document.getElementById("addLedgerModal").classList.add("open");
+          } catch (err) {
+            showToast("打开记账失败：" + (err && err.message ? err.message : "未知错误"));
+          }
         }
       });
 
@@ -3779,7 +3787,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.1 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.2 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

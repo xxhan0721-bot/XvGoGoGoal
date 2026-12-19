@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -155,6 +155,11 @@
       "version": "1.4.1",
       "date": "2026-12-19",
       "note": "v1.4.1：修复云端同步 syncFromCloud() 漏保存 backupMatches 导致永远提示「备选池已空」的致命 bug，并在同步后自动替换已完赛场次"
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-20",
+      "note": "v1.4.2：加固「记账100元」弹窗按钮（修复 odds 为字符串/空值时静默报错导致点不动的问题）并增加异常提示"
     }
   ]
 }
