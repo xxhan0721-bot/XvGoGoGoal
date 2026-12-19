@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.5</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.6</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.5 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.6 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3807,8 +3807,38 @@
         });
       }
 
+      // === v1.4.6 前端球队名中文化兜底（立即生效，无需等云端重跑） ===
+      const FRONT_TEAM_CN = {"Sassuolo": "萨索洛", "Parma": "帕尔马", "Cagliari": "卡利亚里", "Genoa": "热那亚", "Como": "科莫", "Empoli": "恩波利", "Monza": "蒙扎", "Venezia": "威尼斯", "Hellas Verona": "维罗纳", "Verona": "维罗纳", "Pisa": "比萨", "Cremonese": "克雷莫内塞", "Spezia": "斯佩齐亚", "Salernitana": "萨勒尼塔纳", "Sampdoria": "桑普多利亚", "Bolton Wanderers": "博尔顿", "Bolton": "博尔顿", "Birmingham City": "伯明翰城", "Birmingham": "伯明翰城", "Coventry City": "考文垂", "Coventry": "考文垂", "Wigan Athletic": "维冈竞技", "Reading": "雷丁", "Huddersfield Town": "哈德斯菲尔德", "Rotherham United": "罗瑟汉姆", "Barnsley": "巴恩斯利", "Wycombe Wanderers": "韦康比流浪者", "Stockport County": "斯托克波特", "Peterborough United": "彼得堡联", "Getafe": "赫塔费", "Rayo Vallecano": "巴列卡诺", "Mallorca": "马略卡", "Alaves": "阿拉维斯", "Deportivo Alaves": "阿拉维斯", "Las Palmas": "拉斯帕尔马斯", "Espanyol": "西班牙人", "Leganes": "莱加内斯", "Valladolid": "巴拉多利德", "Real Valladolid": "巴拉多利德", "Elche": "埃尔切", "Levante": "莱万特", "Real Oviedo": "奥维耶多", "Cadiz": "加的斯", "Granada": "格拉纳达", "Almeria": "阿尔梅里亚", "Union Berlin": "柏林联合", "FC Augsburg": "奥格斯堡", "Augsburg": "奥格斯堡", "Mainz": "美因茨", "Mainz 05": "美因茨", "FSV Mainz 05": "美因茨", "Borussia Monchengladbach": "门兴格拉德巴赫", "Monchengladbach": "门兴", "Hoffenheim": "霍芬海姆", "TSG Hoffenheim": "霍芬海姆", "VfL Bochum": "波鸿", "Heidenheim": "海登海姆", "1. FC Heidenheim": "海登海姆", "FC St. Pauli": "圣保利", "St. Pauli": "圣保利", "Holstein Kiel": "荷尔斯泰因基尔", "FC Koln": "科隆", "Hamburger SV": "汉堡", "Hertha Berlin": "柏林赫塔", "Schalke 04": "沙尔克04", "Toulouse": "图卢兹", "Nantes": "南特", "Strasbourg": "斯特拉斯堡", "Brest": "布雷斯特", "Stade Brestois": "布雷斯特", "Reims": "兰斯", "Montpellier": "蒙彼利埃", "Auxerre": "欧塞尔", "Angers": "昂热", "Le Havre": "勒阿弗尔", "Saint-Etienne": "圣埃蒂安", "Lorient": "洛里昂", "Metz": "梅斯", "Paris FC": "巴黎FC"};
+      const FRONT_TEAM_KEYS = Object.keys(FRONT_TEAM_CN).sort((a, b) => b.length - a.length);
+      function trTeamText(str) {
+        if (!str || typeof str !== "string") return str;
+        let out = str;
+        for (let i = 0; i < FRONT_TEAM_KEYS.length; i++) {
+          const k = FRONT_TEAM_KEYS[i];
+          if (out.includes(k)) {
+            out = out.split(k).join(FRONT_TEAM_CN[k]);
+          }
+        }
+        return out;
+      }
+      function localizeMatchObj(m) {
+        if (!m || typeof m !== "object") return m;
+        if (m.home) m.home = trTeamText(m.home);
+        if (m.away) m.away = trTeamText(m.away);
+        if (m.summary) m.summary = trTeamText(m.summary);
+        if (m.mainPick && m.mainPick.label) m.mainPick.label = trTeamText(m.mainPick.label);
+        if (m.highOddsPick && m.highOddsPick.label) m.highOddsPick.label = trTeamText(m.highOddsPick.label);
+        if (m.scorePick && m.scorePick.label) m.scorePick.label = trTeamText(m.scorePick.label);
+        return m;
+      }
+      function localizeAllMatches() {
+        if (Array.isArray(picksState.matches)) picksState.matches.forEach(localizeMatchObj);
+        if (Array.isArray(picksState.backupMatches)) picksState.backupMatches.forEach(localizeMatchObj);
+      }
+
+      localizeAllMatches();
       const _origRenderPicks = renderPicks;
-      renderPicks = function() { _origRenderPicks(); decoratePhaseBadges(); renderKellyAllocator(); };
+      renderPicks = function() { localizeAllMatches(); _origRenderPicks(); decoratePhaseBadges(); renderKellyAllocator(); };
       const _origRenderLedger = renderLedger;
       renderLedger = function() { _origRenderLedger(); renderLeagueBreakdown(); };
       swapFinishedFromBackup(true);
@@ -3830,7 +3860,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.5 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.6 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
