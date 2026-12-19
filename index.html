@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.7</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.8</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.7 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.8 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3619,6 +3619,12 @@
           "布里斯班狮吼":"brisbane","西悉尼流浪者":"westernsydney","墨尔本城":"melbournecity","墨尔本胜利":"melbournevictory",
           "鹿岛鹿角":"kashima","东京绿茵":"tokyoverdy","长崎成功丸":"nagasaki","浦和红钻":"urawa","神户胜利船":"vissel","横滨水手":"yokohamafmarinos"
         };
+        if (typeof FRONT_TEAM_CN === "object" && FRONT_TEAM_CN) {
+          Object.keys(FRONT_TEAM_CN).forEach(en => {
+            const cn = FRONT_TEAM_CN[en];
+            if (cn && !CN_EN[cn]) CN_EN[cn] = en.toLowerCase().replace(/[^a-z0-9]/g, "");
+          });
+        }
         const norm = str => {
           const s = String(str || "").trim();
           if (CN_EN[s]) return CN_EN[s];
@@ -3823,6 +3829,8 @@
       }
       function localizeMatchObj(m) {
         if (!m || typeof m !== "object") return m;
+        if (m.home && !m.homeEn && /[A-Za-z]/.test(m.home)) m.homeEn = m.home;
+        if (m.away && !m.awayEn && /[A-Za-z]/.test(m.away)) m.awayEn = m.away;
         if (m.home) m.home = trTeamText(m.home);
         if (m.away) m.away = trTeamText(m.away);
         if (m.summary) m.summary = trTeamText(m.summary);
@@ -3859,7 +3867,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.7 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.8 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

@@ -1,5 +1,5 @@
 {
-  "version": "1.4.7",
+  "version": "1.4.8",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -163,6 +163,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.4.8",
+      "date": "2026-12-19",
+      "note": "v1.4.8：修复中文化后「免费刷比分(0额度)」匹配不到 ESPN 比分的问题——翻译前保留 homeEn/awayEn，并自动反转 FRONT_TEAM_CN 生成中英映射表"
+    },
     {
       "version": "1.4.7",
       "date": "2026-12-19",
