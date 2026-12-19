@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.6</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.7</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.6 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.7 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3842,8 +3842,7 @@
       const _origRenderLedger = renderLedger;
       renderLedger = function() { _origRenderLedger(); renderLeagueBreakdown(); };
       swapFinishedFromBackup(true);
-      decoratePhaseBadges();
-      renderKellyAllocator();
+      renderPicks();
       renderLeagueBreakdown();
 
       // === v1.2 一键切换三款暗黑主题（默认彭博战术台，自动持久化） ===
@@ -3860,7 +3859,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.6 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.7 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

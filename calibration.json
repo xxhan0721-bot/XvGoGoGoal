@@ -1,5 +1,5 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -163,6 +163,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.4.7",
+      "date": "2026-12-19",
+      "note": "v1.4.7：修复前端中文队名翻译后未重新渲染 renderPicks() 导致首屏仍显示 Sassuolo / Parma 的顺序 Bug"
+    },
     {
       "version": "1.4.6",
       "date": "2026-12-19",
