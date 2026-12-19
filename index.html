@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.8</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.9</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.8 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.9 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3611,13 +3611,17 @@
         if (!slugs.length) { showToast("当前无支持免费比分的联赛"); return; }
         showToast("正在拉取免费实时比分（0 API 额度）...");
         let matchedCount = 0;
+        let fetchedOk = 0;
+        let totalEvents = 0;
+        let lastErr = "";
         const CN_EN = {
           "西汉姆联":"westham","伯明翰城":"birmingham","伯明翰":"birmingham","利物浦":"liverpool","托特纳姆热刺":"tottenham","热刺":"tottenham",
           "曼城":"manchestercity","曼联":"manchesterunited","阿森纳":"arsenal","切尔西":"chelsea","布伦特福德":"brentford","纽卡斯尔联":"newcastle","纽卡斯尔":"newcastle",
           "罗马":"roma","尤文图斯":"juventus","国际米兰":"inter","AC米兰":"milan","拉齐奥":"lazio","弗罗西诺内":"frosinone",
           "奥萨苏纳":"osasuna","比利亚雷亚尔":"villarreal","皇马":"realmadrid","巴塞罗那":"barcelona","拜仁慕尼黑":"bayern","不莱梅":"werder",
           "布里斯班狮吼":"brisbane","西悉尼流浪者":"westernsydney","墨尔本城":"melbournecity","墨尔本胜利":"melbournevictory",
-          "鹿岛鹿角":"kashima","东京绿茵":"tokyoverdy","长崎成功丸":"nagasaki","浦和红钻":"urawa","神户胜利船":"vissel","横滨水手":"yokohamafmarinos"
+          "鹿岛鹿角":"kashima","东京绿茵":"tokyoverdy","长崎成功丸":"nagasaki","浦和红钻":"urawa","神户胜利船":"vissel","横滨水手":"yokohamafmarinos",
+          "萨索洛":"sassuolo","帕尔马":"parma","考文垂":"coventry","博尔顿":"bolton","沃特福德":"watford","伯恩茅斯":"bournemouth"
         };
         if (typeof FRONT_TEAM_CN === "object" && FRONT_TEAM_CN) {
           Object.keys(FRONT_TEAM_CN).forEach(en => {
@@ -3625,45 +3629,73 @@
             if (cn && !CN_EN[cn]) CN_EN[cn] = en.toLowerCase().replace(/[^a-z0-9]/g, "");
           });
         }
+        const stripPrefix = s => String(s || "").toLowerCase().replace(/\b(us|afc|fc|ac|as|sc|cf|cd|ud|rc|rcd|ssc|ss|sv|vfl|vfb|tsg|fsv)\b/g, "").replace(/[^a-z0-9]/g, "");
         const norm = str => {
           const s = String(str || "").trim();
-          if (CN_EN[s]) return CN_EN[s];
-          return s.toLowerCase().replace(/[^a-z0-9]/g, "");
+          if (CN_EN[s]) return stripPrefix(CN_EN[s]);
+          return stripPrefix(s);
         };
+        const teamHit = (a, b) => {
+          if (!a || !b) return false;
+          if (a === b || a.includes(b) || b.includes(a)) return true;
+          const pa = a.slice(0, Math.min(5, a.length));
+          const pb = b.slice(0, Math.min(5, b.length));
+          return (pa.length >= 4 && b.includes(pa)) || (pb.length >= 4 && a.includes(pb));
+        };
+        const fmtD = dt => dt.getUTCFullYear() + String(dt.getUTCMonth() + 1).padStart(2, "0") + String(dt.getUTCDate()).padStart(2, "0");
+        const todayStr = fmtD(new Date());
         for (const slug of slugs) {
-          try {
-            const dNext = new Date(Date.now() + 86400000);
-            const dPrev = new Date(Date.now() - 86400000);
-            const fmtD = dt => dt.getUTCFullYear() + String(dt.getUTCMonth() + 1).padStart(2, "0") + String(dt.getUTCDate()).padStart(2, "0");
-            const resp = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard?dates=" + fmtD(dPrev) + "-" + fmtD(dNext));
-            if (!resp.ok) continue;
-            const data = await resp.json();
-            for (const ev of (data.events || [])) {
-              const comp = (ev.competitions || [])[0];
-              if (!comp) continue;
-              const comps = comp.competitors || [];
-              const hObj = comps.find(c => c.homeAway === "home");
-              const aObj = comps.find(c => c.homeAway === "away");
-              if (!hObj || !aObj) continue;
-              const hn = norm(hObj.team && (hObj.team.displayName || hObj.team.name));
-              const an = norm(aObj.team && (aObj.team.displayName || aObj.team.name));
-              for (const m of matches) {
-                const mh = norm(m.homeEn || m.home), ma = norm(m.awayEn || m.away);
-                if (mh && ma && (hn.includes(mh.slice(0, 5)) || mh.includes(hn.slice(0, 5))) && (an.includes(ma.slice(0, 5)) || ma.includes(an.slice(0, 5)))) {
-                  const st = ev.status && ev.status.type ? ev.status.type : {};
-                  const detail = st.shortDetail || st.description || "已同步";
-                  const isLive = st.state === "in";
-                  m.liveScoreLive = isLive;
-                  m.liveScoreText = (isLive ? "● LIVE " : "比分 ") + detail + " · " + m.home + " " + (hObj.score || "0") + " - " + (aObj.score || "0") + " " + m.away;
-                  matchedCount++;
+          const urls = [
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard",
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/" + slug + "/scoreboard?dates=" + todayStr
+          ];
+          const seenEv = new Set();
+          for (const url of urls) {
+            try {
+              const resp = await fetch(url, { cache: "no-store" });
+              if (!resp.ok) { lastErr = "HTTP " + resp.status; continue; }
+              fetchedOk++;
+              const data = await resp.json();
+              const evs = data.events || [];
+              for (const ev of evs) {
+                if (ev.id && seenEv.has(ev.id)) continue;
+                if (ev.id) seenEv.add(ev.id);
+                totalEvents++;
+                const comp = (ev.competitions || [])[0];
+                if (!comp) continue;
+                const comps = comp.competitors || [];
+                const hObj = comps.find(c => c.homeAway === "home");
+                const aObj = comps.find(c => c.homeAway === "away");
+                if (!hObj || !aObj) continue;
+                const hn = norm(hObj.team && (hObj.team.displayName || hObj.team.name || hObj.team.shortDisplayName));
+                const an = norm(aObj.team && (aObj.team.displayName || aObj.team.name || aObj.team.shortDisplayName));
+                for (const m of matches) {
+                  const mh = norm(m.homeEn || m.home), ma = norm(m.awayEn || m.away);
+                  if (teamHit(hn, mh) && teamHit(an, ma)) {
+                    const st = ev.status && ev.status.type ? ev.status.type : {};
+                    const detail = st.shortDetail || st.description || "已同步";
+                    const isLive = st.state === "in";
+                    m.liveScoreLive = isLive;
+                    m.liveScoreText = (isLive ? "● LIVE " : "比分 ") + detail + " · " + m.home + " " + (hObj.score || "0") + " - " + (aObj.score || "0") + " " + m.away;
+                    matchedCount++;
+                  }
                 }
               }
+              if (evs.length > 0) break;
+            } catch (e) {
+              lastErr = (e && e.message) ? e.message : "网络请求失败";
             }
-          } catch (e) {}
+          }
         }
         renderPicks();
         renderKellyAllocator();
-        showToast(matchedCount ? ("免费比分已更新 " + matchedCount + " 场（0 API 消耗）") : "暂未匹配到开赛中的免费比分");
+        if (matchedCount > 0) {
+          showToast("免费比分已更新 " + matchedCount + " 场（0 API 消耗）");
+        } else if (fetchedOk === 0) {
+          showToast("ESPN 比分接口连接失败：" + (lastErr || "请检查网络"));
+        } else {
+          showToast("已扫 " + totalEvents + " 场赛事，暂未匹配到开赛中的免费比分");
+        }
       }
       const freeScoreBtn = document.getElementById("refreshFreeScoresBtn");
       if (freeScoreBtn) freeScoreBtn.addEventListener("click", refreshFreeEspnScores);
@@ -3867,7 +3899,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.8 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.9 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

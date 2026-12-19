@@ -1,5 +1,5 @@
 {
-  "version": "1.4.8",
+  "version": "1.4.9",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -163,6 +163,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.4.9",
+      "date": "2026-12-19",
+      "note": "v1.4.9：重写 ESPN 免费比分拉取——改用官方无范围 /scoreboard 接口并加单日兜底、去俱乐部前缀模糊匹配、并显示真实网络/HTTP错误或扫描场次，不再静默失败"
+    },
     {
       "version": "1.4.8",
       "date": "2026-12-19",
