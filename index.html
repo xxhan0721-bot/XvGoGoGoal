@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.0</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.1</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.0 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.1 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3334,13 +3334,17 @@
           picksState = {
             date: data.date || new Date().toISOString().slice(0, 10),
             cadence: data.cadence || "每日精选 (" + data.matches.length + "场)",
-            matches: data.matches
+            generatedAt: data.generatedAt || "",
+            matches: data.matches,
+            backupMatches: Array.isArray(data.backupMatches) ? data.backupMatches : []
           };
           safeSave(STORAGE_KEYS.picks, picksState);
+          if (typeof swapFinishedFromBackup === "function") swapFinishedFromBackup(true);
           renderPicks();
+          if (typeof renderKellyAllocator === "function") renderKellyAllocator();
           const nowStr = new Date().toTimeString().slice(0, 5);
           setSyncStatus("云端自动同步成功 · " + picksState.date + "（" + nowStr + "）");
-          if (!silent) showToast("已从云端同步 " + picksState.matches.length + " 场最新精选");
+          if (!silent) showToast("已同步 " + picksState.matches.length + " 场精选 · 备选 " + (picksState.backupMatches || []).length + " 场");
         } catch (err) {
           setSyncStatus("已使用内置 " + picksState.date + " 精选（云端暂不可达）");
           if (!silent) showToast("云端同步失败：" + err.message);
@@ -3775,7 +3779,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.0 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.1 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}

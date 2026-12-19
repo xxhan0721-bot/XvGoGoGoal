@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "lastCalibrated": "2026-12-19",
   "kellyFraction": 0.25,
   "maxStakeCap": 0.05,
@@ -150,6 +150,11 @@
       "version": "1.4.0",
       "date": "2026-12-19",
       "note": "v1.4.0：云端改为每日4次自动更新（09/14/18/22点北京时间）并将备选池扩至48小时10场，免手动跑Actions；修复Toast溢出屏幕与免费刷比分跨时区/中文队名兜底"
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-19",
+      "note": "v1.4.1：修复云端同步 syncFromCloud() 漏保存 backupMatches 导致永远提示「备选池已空」的致命 bug，并在同步后自动替换已完赛场次"
     }
   ]
 }
