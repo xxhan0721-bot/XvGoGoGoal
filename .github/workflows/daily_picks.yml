@@ -1,8 +1,9 @@
-name: Daily Football Picks (18:00 Beijing)
+name: Daily Football Picks (09:00 & 18:00 Beijing)
 
 on:
   schedule:
-    - cron: "0 10 * * *"
+    - cron: "0 1 * * *"   # 09:00 北京时间（早间自动换场，不等到晚上18:00）
+    - cron: "0 10 * * *"  # 18:00 北京时间（晚间主赛程更新）
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Generate daily picks via Odds API + Gemini + Dixon-Coles
+      - name: Generate daily picks via Odds API + ESPN + Dixon-Coles
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -24,7 +25,7 @@ jobs:
       - name: Commit updated daily_picks.json
         run: |
           git config user.name "XvGoGoGoal Bot"
-          git config user.email "bot@xvgogogoal.local"
+          git config user.email "bot@xvgogoal.local"
           git add daily_picks.json
           git diff --cached --quiet || git commit -m "chore: auto update daily picks"
           git push
