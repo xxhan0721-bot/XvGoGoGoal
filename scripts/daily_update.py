@@ -59,6 +59,27 @@ TEAM_CN = {
     "Derby County": "德比郡", "Portsmouth": "朴茨茅斯", "Oxford United": "牛津联",
     "Luton Town": "卢顿", "Plymouth Argyle": "普利茅斯", "Ipswich Town": "伊普斯维奇",
     "Southampton": "南安普顿", "Leicester City": "莱斯特城",
+    # 补全意甲/西甲/德甲/法甲/英冠常见球队
+    "Sassuolo": "萨索洛", "Parma": "帕尔马", "Cagliari": "卡利亚里", "Genoa": "热那亚",
+    "Como": "科莫", "Empoli": "恩波利", "Monza": "蒙扎", "Venezia": "威尼斯",
+    "Hellas Verona": "维罗纳", "Verona": "维罗纳", "Pisa": "比萨", "Cremonese": "克雷莫内塞",
+    "Spezia": "斯佩齐亚", "Salernitana": "萨勒尼塔纳", "Sampdoria": "桑普多利亚", "Bolton Wanderers": "博尔顿",
+    "Bolton": "博尔顿", "Birmingham City": "伯明翰城", "Birmingham": "伯明翰城", "Coventry City": "考文垂",
+    "Coventry": "考文垂", "Wigan Athletic": "维冈竞技", "Reading": "雷丁", "Huddersfield Town": "哈德斯菲尔德",
+    "Rotherham United": "罗瑟汉姆", "Barnsley": "巴恩斯利", "Wycombe Wanderers": "韦康比流浪者", "Stockport County": "斯托克波特",
+    "Peterborough United": "彼得堡联", "Getafe": "赫塔费", "Rayo Vallecano": "巴列卡诺", "Mallorca": "马略卡",
+    "Alaves": "阿拉维斯", "Deportivo Alaves": "阿拉维斯", "Las Palmas": "拉斯帕尔马斯", "Espanyol": "西班牙人",
+    "Leganes": "莱加内斯", "Valladolid": "巴拉多利德", "Real Valladolid": "巴拉多利德", "Elche": "埃尔切",
+    "Levante": "莱万特", "Real Oviedo": "奥维耶多", "Cadiz": "加的斯", "Granada": "格拉纳达",
+    "Almeria": "阿尔梅里亚", "Union Berlin": "柏林联合", "FC Augsburg": "奥格斯堡", "Augsburg": "奥格斯堡",
+    "Mainz": "美因茨", "Mainz 05": "美因茨", "FSV Mainz 05": "美因茨", "Borussia Monchengladbach": "门兴格拉德巴赫",
+    "Monchengladbach": "门兴", "Hoffenheim": "霍芬海姆", "TSG Hoffenheim": "霍芬海姆", "VfL Bochum": "波鸿",
+    "Heidenheim": "海登海姆", "1. FC Heidenheim": "海登海姆", "FC St. Pauli": "圣保利", "St. Pauli": "圣保利",
+    "Holstein Kiel": "荷尔斯泰因基尔", "FC Koln": "科隆", "Hamburger SV": "汉堡", "Hertha Berlin": "柏林赫塔",
+    "Schalke 04": "沙尔克04", "Toulouse": "图卢兹", "Nantes": "南特", "Strasbourg": "斯特拉斯堡",
+    "Brest": "布雷斯特", "Stade Brestois": "布雷斯特", "Reims": "兰斯", "Montpellier": "蒙彼利埃",
+    "Auxerre": "欧塞尔", "Angers": "昂热", "Le Havre": "勒阿弗尔", "Saint-Etienne": "圣埃蒂安",
+    "Lorient": "洛里昂", "Metz": "梅斯", "Paris FC": "巴黎FC",
 }
 
 
