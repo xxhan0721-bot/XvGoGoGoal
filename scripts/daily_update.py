@@ -68,11 +68,8 @@ def has_espn_fixtures_in_window(espn_slug: str, now_utc: datetime.datetime, wind
 
 def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
     now_bj = now_utc.astimezone(BJ_TZ)
-    # Matchday window: now+15m until next Beijing noon (12:00 BJ), never bleeding into tomorrow night's 23:00 slate
-    if now_bj.hour < 6:
-        end_bj = now_bj.replace(hour=12, minute=0, second=0, microsecond=0)
-    else:
-        end_bj = (now_bj + datetime.timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+    # 滚动36小时窗口：确保早上刷新也有下一场接力备选（backupMatches），不必干等18:00
+    end_bj = (now_bj + datetime.timedelta(hours=36))
     window_end = end_bj.astimezone(datetime.timezone.utc)
 
     candidates = []
@@ -135,6 +132,7 @@ def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
                     "leagueLabel": cfg["label"],
                     "sportKey": sk,
                     "kickoff": bj_dt.strftime("%m-%d %H:%M 北京时间"),
+                    "kickoffUtc": ct.isoformat(),
                     "homeEn": ev["home_team"],
                     "awayEn": ev["away_team"],
                     "odds1x2": o1x2,
@@ -515,6 +513,7 @@ def main():
             "league": lg,
             "leagueLabel": c["leagueLabel"],
             "kickoff": c["kickoff"],
+            "kickoffUtc": c.get("kickoffUtc", ""),
             "venue": ai.get("venue", ""),
             "home": ai.get("home", TEAM_CN.get(c["homeEn"], c["homeEn"])),
             "away": ai.get("away", TEAM_CN.get(c["awayEn"], c["awayEn"])),
@@ -595,11 +594,12 @@ def main():
         reverse=True,
     )
     selected = pos_only[:target_n]
-    for m in selected:
+    backups = pos_only[target_n:target_n + 6]
+    for m in selected + backups:
         m.pop("bestEv", None)
 
     cadence_label = (
-        f"{'周末加码' if is_weekend else '工作日精选'} ({len(selected)}场)"
+        f"{'周末加码' if is_weekend else '工作日精选'} ({len(selected)}场 · 备选{len(backups)}场)"
         if selected
         else "今日无正 EV · 严格空仓"
     )
@@ -608,6 +608,7 @@ def main():
         "cadence": cadence_label,
         "generatedAt": now_bj.strftime("%Y-%m-%d %H:%M 北京时间"),
         "matches": selected,
+        "backupMatches": backups,
     }
     with open("daily_picks.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
