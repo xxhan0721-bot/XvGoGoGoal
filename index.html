@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.3</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.4</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.3 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.4 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -2166,7 +2166,7 @@
         document.getElementById("picksCadenceBadge").textContent = picksState.cadence || "工作日 1-2 场 · 周末 +2 场";
 
         if (matches.length === 0) {
-          container.innerHTML = '<div class="card muted" style="text-align:center;padding:24px;">暂无精选比赛，请点击上方“导入每日精选 JSON”。</div>';
+          container.innerHTML = '<div class="card muted" style="text-align:center;padding:24px;">本批次已完赛场次已自动隐藏，暂无更多未开赛比赛。云端每日 09/14/18/22 点自动更新，届时点击「云端同步精选」拉取新场次。</div>';
           return;
         }
 
@@ -3269,7 +3269,14 @@
         selectedMonth = getMonthKey(dateStr);
         renderLedger();
         document.getElementById("addLedgerModal").classList.remove("open");
-        showToast("已记入 " + selectedMonth + " 月度记账台");
+        let changed = 0;
+        if (typeof swapFinishedFromBackup === "function") {
+          changed = swapFinishedFromBackup(true);
+          renderPicks();
+        }
+        showToast(changed > 0
+          ? "已记入 " + selectedMonth + " 月度记账台，并自动清掉已完赛场次/换上新未开赛"
+          : "已记入 " + selectedMonth + " 月度记账台");
       });
 
       document.getElementById("ledgerList").addEventListener("click", e => {
@@ -3717,33 +3724,52 @@
         return "upcoming";
       }
 
+      function matchKey(m) {
+        if (!m) return "";
+        return String(m.id || m.eventId || ((m.home || "") + "_" + (m.away || "")));
+      }
+
       function swapFinishedFromBackup(silent) {
         const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
         const backups = Array.isArray(picksState.backupMatches) ? picksState.backupMatches : [];
         if (!matches.length) return 0;
-        const usedIds = new Set(matches.map(x => x.id || x.eventId));
-        const availBackups = backups.filter(b => getMatchPhase(b) === "upcoming" && !usedIds.has(b.id || b.eventId));
+        const usedKeys = new Set(matches.map(matchKey));
+        const availBackups = backups.filter(b => getMatchPhase(b) === "upcoming" && !usedKeys.has(matchKey(b)));
         let swapped = 0;
-        const newMatches = matches.map(m => {
-          if (getMatchPhase(m) === "finished" && availBackups.length > 0) {
-            const nxt = availBackups.shift();
-            usedIds.add(nxt.id || nxt.eventId);
-            swapped++;
-            return nxt;
+        let removed = 0;
+        const newMatches = [];
+        matches.forEach(m => {
+          if (getMatchPhase(m) === "finished") {
+            if (availBackups.length > 0) {
+              const nxt = availBackups.shift();
+              usedKeys.add(matchKey(nxt));
+              newMatches.push(nxt);
+              swapped++;
+            } else {
+              removed++;
+            }
+          } else {
+            newMatches.push(m);
           }
-          return m;
         });
-        if (swapped > 0) {
+        if (swapped > 0 || removed > 0) {
           picksState.matches = newMatches;
-          picksState.backupMatches = backups.filter(b => !newMatches.some(nm => (nm.id || nm.eventId) === (b.id || b.eventId)));
+          const keptKeys = new Set(newMatches.map(matchKey));
+          picksState.backupMatches = backups.filter(b => !keptKeys.has(matchKey(b)) && getMatchPhase(b) !== "finished");
           safeSave(STORAGE_KEYS.picks, picksState);
-          if (!silent) showToast("已自动替换 " + swapped + " 场已完赛比赛，切至下一场最看好比赛");
+          if (!silent) {
+            if (swapped > 0 && removed > 0) {
+              showToast("已替换 " + swapped + " 场新未开赛比赛，并隐藏 " + removed + " 场已完赛");
+            } else if (swapped > 0) {
+              showToast("已自动替换 " + swapped + " 场已完赛比赛，切至下一场未开赛");
+            } else {
+              showToast("已隐藏 " + removed + " 场已完赛比赛（备选池暂无更多未开赛场次）");
+            }
+          }
         } else if (!silent) {
-          const finCount = matches.filter(m => getMatchPhase(m) === "finished").length;
-          if (finCount > 0) showToast("检测到 " + finCount + " 场已完赛；云端每日 09/14/18/22 点自动更新，届时点「云端同步精选」即可");
-          else showToast("当前全部比赛均未完赛，无需切换");
+          showToast("当前全部比赛均未完赛，无需切换");
         }
-        return swapped;
+        return swapped + removed;
       }
 
       function decoratePhaseBadges() {
@@ -3801,7 +3827,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.3 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.4 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
