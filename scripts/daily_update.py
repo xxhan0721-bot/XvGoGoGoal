@@ -481,6 +481,7 @@ def main():
         cal = json.load(f)
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    window_end = now_utc + datetime.timedelta(hours=36)
     now_bj = now_utc.astimezone(BJ_TZ)
     is_weekend = now_bj.weekday() in (5, 6)
     target_n = 4 if is_weekend else 2
