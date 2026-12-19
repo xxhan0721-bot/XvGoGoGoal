@@ -192,7 +192,7 @@ def price_match(match: Dict, cal: Dict) -> Dict:
     mkt_total = float(match.get("marketTotalXg") or inferred or eff_total)
     match["marketTotalXg"] = round(mkt_total, 2)
 
-    diff = abs(eff_total - mkt_total)
+    diff = round(abs(eff_total - mkt_total), 2)
     breaker = diff >= float(cal.get("divergenceThreshold", 0.40))
     match["circuitBreaker"] = breaker
     mult = float(cal.get("divergenceStakeMult", 0.50)) if breaker else 1.0

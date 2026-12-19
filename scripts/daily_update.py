@@ -51,7 +51,7 @@ TEAM_CN = {
     "Daejeon Hana Citizen": "大田市民", "Suwon FC": "水原FC", "Daegu FC": "大邱FC",
     "Incheon United": "仁川联", "FC Anyang": "安养FC",
     # 英冠补充
-    "Sheffield United": "谢菲尔德联", "Sheffield Wednesday": "谢周三", "Middlesbrough": "米德尔斯堡",
+    "Birmingham City": "伯明翰城", "Sheffield United": "谢菲尔德联", "Wrexham": "雷克瑟姆", "Charlton Athletic": "查尔顿", "Sheffield Wednesday": "谢周三", "Middlesbrough": "米德尔斯堡",
     "West Bromwich Albion": "西布朗", "Norwich City": "诺维奇", "Coventry City": "考文垂",
     "Watford": "沃特福德", "Blackburn Rovers": "布莱克本", "Bristol City": "布里斯托尔城",
     "Millwall": "米尔沃尔", "Swansea City": "斯旺西", "Stoke City": "斯托克城",
@@ -94,7 +94,7 @@ def has_espn_fixtures_in_window(espn_slug: str, now_utc: datetime.datetime, wind
 def fetch_upcoming_matches(cal: dict, now_utc: datetime.datetime):
     now_bj = now_utc.astimezone(BJ_TZ)
     # 滚动36小时窗口：确保早上刷新也有下一场接力备选（backupMatches），不必干等18:00
-    end_bj = (now_bj + datetime.timedelta(hours=36))
+    end_bj = (now_bj + datetime.timedelta(hours=48))
     window_end = end_bj.astimezone(datetime.timezone.utc)
 
     candidates = []
@@ -509,7 +509,7 @@ def main():
         cal = json.load(f)
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    window_end = now_utc + datetime.timedelta(hours=36)
+    window_end = now_utc + datetime.timedelta(hours=48)
     now_bj = now_utc.astimezone(BJ_TZ)
     is_weekend = now_bj.weekday() in (5, 6)
     target_n = 4 if is_weekend else 2
@@ -530,11 +530,29 @@ def main():
             espn_cache[lg] = fetch_espn_standings(prof.get("espnSlug", ""))
         ai = ai_map.get(c["eventId"])
         if not ai:
-            ai = estimate_xg_from_espn(c, espn_cache[lg], float(prof.get("avgGoals", 2.68)))
-            if ai:
+            espn_ai = estimate_xg_from_espn(c, espn_cache[lg], float(prof.get("avgGoals", 2.68)))
+            mkt_ai = estimate_xg_from_market(c, float(prof.get("rho", -0.11)))
+            if espn_ai:
+                # 70% 市场隐含 xG + 30% ESPN 独立基本面（贝叶斯融合，显著降低纯统计过拟合与误报）
+                raw_h, raw_a = float(espn_ai["homeXg"]), float(espn_ai["awayXg"])
+                mkt_h, mkt_a = float(mkt_ai["homeXg"]), float(mkt_ai["awayXg"])
+                blend_h = round(0.70 * mkt_h + 0.30 * raw_h, 2)
+                blend_a = round(0.70 * mkt_a + 0.30 * raw_a, 2)
+                ai = dict(espn_ai)
+                ai["homeXg"] = blend_h
+                ai["awayXg"] = blend_a
+                fund_b = dict(ai.get("fundamentals") or {})
+                fund_b["source"] = "市场70%+ESPN30%"
+                fund_b["rawEspnXg"] = f"{raw_h:.2f}-{raw_a:.2f}"
+                fund_b["marketImpliedXg"] = f"{mkt_h:.2f}-{mkt_a:.2f}"
+                ai["fundamentals"] = fund_b
+                ai["summary"] = (
+                    f"70/30 融合定价（市场 {mkt_h:.2f}-{mkt_a:.2f} ×70% + ESPN独立 {raw_h:.2f}-{raw_a:.2f} ×30%）。"
+                    + (espn_ai.get("summary", ""))
+                )
                 espn_hits += 1
             else:
-                ai = estimate_xg_from_market(c, float(prof.get("rho", -0.11)))
+                ai = mkt_ai
                 market_hits += 1
         m = {
             "id": f"{now_bj.strftime('%Y%m%d')}_{c['eventId'][:8]}",
@@ -571,7 +589,7 @@ def main():
         # 生成清晰可追溯的选场理由
         eff_tot = round(pm["homeXg"] + pm["awayXg"], 2)
         mkt_tot = pm.get("marketTotalXg", eff_tot)
-        diff = abs(eff_tot - mkt_tot)
+        diff = round(abs(eff_tot - mkt_tot), 2)
         mp = pm.get("mainPick", {})
         hp = pm.get("highOddsPick", {})
         mw = pm.get("modelWinProbs")
@@ -635,7 +653,7 @@ def main():
         reverse=True,
     )
     selected = pos_only[:target_n]
-    backups = pos_only[target_n:target_n + 6]
+    backups = pos_only[target_n:target_n + 10]
     for m in selected + backups:
         m.pop("bestEv", None)
 
