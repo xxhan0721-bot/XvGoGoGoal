@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "cadence": "周末加码 (4场 · 备选6场)",
-  "generatedAt": "2026-12-19 11:43 北京时间",
+  "generatedAt": "2026-12-19 11:55 北京时间",
   "matches": [
     {
       "id": "20261219_5e68e615",
@@ -35,7 +35,7 @@
         2.03
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -83,85 +83,6 @@
       "reason": "模型总球 2.94 vs 市场 3.02（差值 0.08，未熔断）；稳健最优「V-Varen Nagasaki +0.75 @ 1.85」高于公允 @1.29（EV +40.47%，1/4K 5.00%），在全盘口中期望值排第一入选。"
     },
     {
-      "id": "20261219_cffbbb74",
-      "eventId": "cffbbb74eef144fe28064521ac758928",
-      "league": "A_LEAGUE",
-      "leagueLabel": "澳超 A-L",
-      "kickoff": "12-19 12:00 北京时间",
-      "kickoffUtc": "2026-12-19T04:00:00+00:00",
-      "venue": "",
-      "home": "Wellington Phoenix FC",
-      "away": "奥克兰FC",
-      "homeEn": "Wellington Phoenix FC",
-      "awayEn": "Auckland FC",
-      "sportKey": "soccer_australia_aleague",
-      "homeXg": 2.27,
-      "awayXg": 0.92,
-      "congestion": "normal",
-      "odds1x2": [
-        2.02,
-        3.45,
-        3.3
-      ],
-      "ahLine": -1.5,
-      "ahOdds": [
-        3.6,
-        1.28
-      ],
-      "ouLine": 2.5,
-      "ouOdds": [
-        1.74,
-        1.95
-      ],
-      "bttsOdds": [],
-      "lastRefreshed": "11:43",
-      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "fundamentals": {
-        "source": "ESPN 独立基本面",
-        "homeRank": "第1名",
-        "awayRank": "第7名",
-        "homeRecord": "5胜1平1负 (16分)",
-        "awayRecord": "2胜3平2负 (9分)",
-        "homeGoals": "场均进 2.29 / 失 0.71",
-        "awayGoals": "场均进 1.43 / 失 1.57",
-        "homeGp": 7,
-        "awayGp": 7,
-        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "advice": [
-          "主推仓位：Wellington Phoenix FC 胜 @ 2.02，按 100 元/手参考投入约 100 元（1/4 凯利参考 5.00%）。",
-          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
-        ]
-      },
-      "baseSummary": "ESPN 独立基本面：主队场均进2.29失0.71，客队场均进1.43失1.57。",
-      "summary": "ESPN 独立基本面：主队场均进2.29失0.71，客队场均进1.43失1.57。",
-      "marketTotalXg": 2.79,
-      "circuitBreaker": false,
-      "mainPick": {
-        "label": "Wellington Phoenix FC 胜 @ 2.02",
-        "odds": 2.02,
-        "market": "home",
-        "ev": "+35.56%",
-        "kelly": "5.00%",
-        "fair": "1.49"
-      },
-      "highOddsPick": {
-        "label": "Wellington Phoenix FC -1.5 @ 3.60",
-        "odds": 3.6,
-        "market": "ah_home",
-        "ev": "+60.70%",
-        "kelly": "5.00%",
-        "fair": "2.24"
-      },
-      "scorePick": {
-        "label": "2-0 (公允 @9.43)",
-        "odds": 9.43,
-        "ev": "高于公允可博",
-        "prob": "10.61%"
-      },
-      "confidence": "高把握",
-      "reason": "模型总球 3.19 vs 市场 2.79（差值 0.40，未熔断）；稳健最优「Wellington Phoenix FC 胜 @ 2.02」高于公允 @1.49（EV +35.56%，1/4K 5.00%），在全盘口中期望值排第一入选。"
-    },
-    {
       "id": "20261219_8b8731f2",
       "eventId": "8b8731f2f7ce028afae22379fb009ac9",
       "league": "J1_LEAGUE",
@@ -178,9 +99,9 @@
       "awayXg": 1.6,
       "congestion": "normal",
       "odds1x2": [
-        3.44,
-        3.47,
-        2.21
+        3.45,
+        3.45,
+        2.22
       ],
       "ahLine": 0.25,
       "ahOdds": [
@@ -189,11 +110,11 @@
       ],
       "ouLine": 2.5,
       "ouOdds": [
-        1.98,
-        1.91
+        1.99,
+        1.9
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -207,20 +128,20 @@
         "awayGp": 19,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "advice": [
-          "主推仓位：FC Machida Zelvia 胜 @ 2.21，按 100 元/手参考投入约 100 元（1/4 凯利参考 4.26%）。",
+          "主推仓位：FC Machida Zelvia 胜 @ 2.22，按 100 元/手参考投入约 100 元（1/4 凯利参考 4.33%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
       "baseSummary": "ESPN 独立基本面：主队场均进1.05失1.37，客队场均进1.95失0.74。",
       "summary": "ESPN 独立基本面：主队场均进1.05失1.37，客队场均进1.95失0.74。",
-      "marketTotalXg": 2.64,
+      "marketTotalXg": 2.63,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "FC Machida Zelvia 胜 @ 2.21",
-        "odds": 2.21,
+        "label": "FC Machida Zelvia 胜 @ 2.22",
+        "odds": 2.22,
         "market": "away",
-        "ev": "+20.60%",
-        "kelly": "4.26%",
+        "ev": "+21.15%",
+        "kelly": "4.33%",
         "fair": "1.83"
       },
       "highOddsPick": {
@@ -238,7 +159,7 @@
         "prob": "12.95%"
       },
       "confidence": "高把握",
-      "reason": "模型总球 2.42 vs 市场 2.64（差值 0.22，未熔断）；稳健最优「FC Machida Zelvia 胜 @ 2.21」高于公允 @1.83（EV +20.60%，1/4K 4.26%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 2.42 vs 市场 2.63（差值 0.21，未熔断）；稳健最优「FC Machida Zelvia 胜 @ 2.22」高于公允 @1.83（EV +21.15%，1/4K 4.33%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20261219_b2f32707",
@@ -272,7 +193,7 @@
         1.84
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -318,88 +239,6 @@
       },
       "confidence": "高把握",
       "reason": "模型总球 3.23 vs 市场 2.83（差值 0.40，未熔断）；稳健最优「Birmingham City 0 @ 2.05」高于公允 @1.64（EV +18.78%，1/4K 5.00%），在全盘口中期望值排第一入选。"
-    }
-  ],
-  "backupMatches": [
-    {
-      "id": "20261219_48d2b1af",
-      "eventId": "48d2b1af534ebfc20c250fda88abd2dd",
-      "league": "J1_LEAGUE",
-      "leagueLabel": "日职 J1",
-      "kickoff": "12-19 14:00 北京时间",
-      "kickoffUtc": "2026-12-19T06:00:00+00:00",
-      "venue": "",
-      "home": "Kashima Antlers",
-      "away": "Tokyo Verdy",
-      "homeEn": "Kashima Antlers",
-      "awayEn": "Tokyo Verdy",
-      "sportKey": "soccer_japan_j_league",
-      "homeXg": 2.03,
-      "awayXg": 0.92,
-      "congestion": "normal",
-      "odds1x2": [
-        1.72,
-        3.84,
-        5.19
-      ],
-      "ahLine": -0.75,
-      "ahOdds": [
-        1.94,
-        1.96
-      ],
-      "ouLine": 2.5,
-      "ouOdds": [
-        2.04,
-        1.86
-      ],
-      "bttsOdds": [],
-      "lastRefreshed": "11:43",
-      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "fundamentals": {
-        "source": "ESPN 独立基本面",
-        "homeRank": "第8名",
-        "awayRank": "第18名",
-        "homeRecord": "8胜4平7负 (28分)",
-        "awayRecord": "4胜6平9负 (18分)",
-        "homeGoals": "场均进 1.84 / 失 1.68",
-        "awayGoals": "场均进 0.74 / 失 1.47",
-        "homeGp": 19,
-        "awayGp": 19,
-        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "advice": [
-          "主推仓位：大 2.5 球 @ 2.04，按 100 元/手参考投入约 100 元（1/4 凯利参考 3.69%）。",
-          "备选容错：当前 2.5 球为非整数盘（无走水），控制单注不超过半手至一手。",
-          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
-        ]
-      },
-      "baseSummary": "ESPN 独立基本面：主队场均进1.84失1.68，客队场均进0.74失1.47。",
-      "summary": "ESPN 独立基本面：主队场均进1.84失1.68，客队场均进0.74失1.47。",
-      "marketTotalXg": 2.58,
-      "circuitBreaker": false,
-      "mainPick": {
-        "label": "大 2.5 球 @ 2.04",
-        "odds": 2.04,
-        "market": "over",
-        "ev": "+15.36%",
-        "kelly": "3.69%",
-        "fair": "1.77"
-      },
-      "highOddsPick": {
-        "label": "Kashima Antlers -0.75 @ 1.94",
-        "odds": 1.94,
-        "market": "ah_home",
-        "ev": "+9.51%",
-        "kelly": "3.01%",
-        "fair": "1.75"
-      },
-      "scorePick": {
-        "label": "1-1 (公允 @9.22)",
-        "odds": 9.22,
-        "ev": "高于公允可博",
-        "prob": "10.85%"
-      },
-      "confidence": "高把握",
-      "reason": "模型总球 2.95 vs 市场 2.58（差值 0.37，未熔断）；稳健最优「大 2.5 球 @ 2.04」高于公允 @1.77（EV +15.36%，1/4K 3.69%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20261219_fc73f0c7",
@@ -433,7 +272,7 @@
         1.93
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -479,6 +318,88 @@
       },
       "confidence": "高把握",
       "reason": "模型总球 2.79 vs 市场 3.15（差值 0.36，未熔断）；稳健最优「布伦特福德 胜 @ 1.96」高于公允 @1.70（EV +15.23%，1/4K 3.97%），在全盘口中期望值排第一入选。"
+    }
+  ],
+  "backupMatches": [
+    {
+      "id": "20261219_48d2b1af",
+      "eventId": "48d2b1af534ebfc20c250fda88abd2dd",
+      "league": "J1_LEAGUE",
+      "leagueLabel": "日职 J1",
+      "kickoff": "12-19 14:00 北京时间",
+      "kickoffUtc": "2026-12-19T06:00:00+00:00",
+      "venue": "",
+      "home": "Kashima Antlers",
+      "away": "Tokyo Verdy",
+      "homeEn": "Kashima Antlers",
+      "awayEn": "Tokyo Verdy",
+      "sportKey": "soccer_japan_j_league",
+      "homeXg": 2.03,
+      "awayXg": 0.92,
+      "congestion": "normal",
+      "odds1x2": [
+        1.7,
+        3.87,
+        5.32
+      ],
+      "ahLine": -0.75,
+      "ahOdds": [
+        1.92,
+        1.99
+      ],
+      "ouLine": 2.5,
+      "ouOdds": [
+        2.03,
+        1.86
+      ],
+      "bttsOdds": [],
+      "lastRefreshed": "11:55",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "fundamentals": {
+        "source": "ESPN 独立基本面",
+        "homeRank": "第8名",
+        "awayRank": "第18名",
+        "homeRecord": "8胜4平7负 (28分)",
+        "awayRecord": "4胜6平9负 (18分)",
+        "homeGoals": "场均进 1.84 / 失 1.68",
+        "awayGoals": "场均进 0.74 / 失 1.47",
+        "homeGp": 19,
+        "awayGp": 19,
+        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
+        "advice": [
+          "主推仓位：大 2.5 球 @ 2.03，按 100 元/手参考投入约 100 元（1/4 凯利参考 3.59%）。",
+          "备选容错：当前 2.5 球为非整数盘（无走水），控制单注不超过半手至一手。",
+          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
+        ]
+      },
+      "baseSummary": "ESPN 独立基本面：主队场均进1.84失1.68，客队场均进0.74失1.47。",
+      "summary": "ESPN 独立基本面：主队场均进1.84失1.68，客队场均进0.74失1.47。",
+      "marketTotalXg": 2.59,
+      "circuitBreaker": false,
+      "mainPick": {
+        "label": "大 2.5 球 @ 2.03",
+        "odds": 2.03,
+        "market": "over",
+        "ev": "+14.80%",
+        "kelly": "3.59%",
+        "fair": "1.77"
+      },
+      "highOddsPick": {
+        "label": "Kashima Antlers -0.75 @ 1.92",
+        "odds": 1.92,
+        "market": "ah_home",
+        "ev": "+8.50%",
+        "kelly": "2.75%",
+        "fair": "1.75"
+      },
+      "scorePick": {
+        "label": "1-1 (公允 @9.22)",
+        "odds": 9.22,
+        "ev": "高于公允可博",
+        "prob": "10.85%"
+      },
+      "confidence": "高把握",
+      "reason": "模型总球 2.95 vs 市场 2.59（差值 0.36，未熔断）；稳健最优「大 2.5 球 @ 2.03」高于公允 @1.77（EV +14.80%，1/4K 3.59%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20261219_d701da46",
@@ -497,22 +418,22 @@
       "awayXg": 1.61,
       "congestion": "normal",
       "odds1x2": [
-        3.16,
-        3.61,
-        2.29
+        3.19,
+        3.62,
+        2.27
       ],
       "ahLine": 0.25,
       "ahOdds": [
-        1.92,
-        1.99
+        1.93,
+        1.97
       ],
       "ouLine": 3.0,
       "ouOdds": [
-        2.0,
-        1.88
+        1.99,
+        1.9
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -526,28 +447,28 @@
         "awayGp": 19,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "advice": [
-          "主推仓位：Kawasaki Frontale +0.25 @ 1.92，按 100 元/手参考投入约 100 元（1/4 凯利参考 4.59%）。",
+          "主推仓位：Kawasaki Frontale +0.25 @ 1.93，按 100 元/手参考投入约 100 元（1/4 凯利参考 4.71%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
       "baseSummary": "ESPN 独立基本面：主队场均进1.84失1.47，客队场均进1.84失1.21。",
       "summary": "ESPN 独立基本面：主队场均进1.84失1.47，客队场均进1.84失1.21。",
-      "marketTotalXg": 3.1,
+      "marketTotalXg": 3.12,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "Kawasaki Frontale +0.25 @ 1.92",
-        "odds": 1.92,
+        "label": "Kawasaki Frontale +0.25 @ 1.93",
+        "odds": 1.93,
         "market": "ah_home",
-        "ev": "+14.06%",
-        "kelly": "4.59%",
+        "ev": "+14.59%",
+        "kelly": "4.71%",
         "fair": "1.65"
       },
       "highOddsPick": {
-        "label": "Kawasaki Frontale 胜 @ 3.16",
-        "odds": 3.16,
+        "label": "Kawasaki Frontale 胜 @ 3.19",
+        "odds": 3.19,
         "market": "home",
-        "ev": "+27.91%",
-        "kelly": "3.23%",
+        "ev": "+29.12%",
+        "kelly": "3.32%",
         "fair": "2.47"
       },
       "scorePick": {
@@ -557,7 +478,7 @@
         "prob": "10.86%"
       },
       "confidence": "高把握",
-      "reason": "模型总球 3.36 vs 市场 3.10（差值 0.26，未熔断）；稳健最优「Kawasaki Frontale +0.25 @ 1.92」高于公允 @1.65（EV +14.06%，1/4K 4.59%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.36 vs 市场 3.12（差值 0.24，未熔断）；稳健最优「Kawasaki Frontale +0.25 @ 1.93」高于公允 @1.65（EV +14.59%，1/4K 4.71%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20261219_35a3e963",
@@ -591,7 +512,7 @@
         1.85
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -670,7 +591,7 @@
         1.81
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
@@ -718,6 +639,85 @@
       "reason": "模型总球 2.70 vs 市场 2.79（差值 0.09，未熔断）；稳健最优「Parma +0.5 @ 2.07」高于公允 @1.88（EV +10.37%，1/4K 2.42%），在全盘口中期望值排第一入选。"
     },
     {
+      "id": "20261219_f5e520d6",
+      "eventId": "f5e520d67f4c776f3b24ba967e835d4c",
+      "league": "EPL",
+      "leagueLabel": "英超 EPL",
+      "kickoff": "12-19 23:00 北京时间",
+      "kickoffUtc": "2026-12-19T15:00:00+00:00",
+      "venue": "",
+      "home": "伯恩茅斯",
+      "away": "Coventry City",
+      "homeEn": "Bournemouth",
+      "awayEn": "Coventry City",
+      "sportKey": "soccer_epl",
+      "homeXg": 2.21,
+      "awayXg": 1.04,
+      "congestion": "normal",
+      "odds1x2": [
+        1.41,
+        5.02,
+        7.9
+      ],
+      "ahLine": -1.25,
+      "ahOdds": [
+        1.86,
+        2.06
+      ],
+      "ouLine": 3.0,
+      "ouOdds": [
+        1.88,
+        2.01
+      ],
+      "bttsOdds": [],
+      "lastRefreshed": "11:55",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "fundamentals": {
+        "source": "ESPN 独立基本面",
+        "homeRank": "第11名",
+        "awayRank": "第15名",
+        "homeRecord": "6胜4平5负 (22分)",
+        "awayRecord": "5胜0平10负 (15分)",
+        "homeGoals": "场均进 1.40 / 失 1.40",
+        "awayGoals": "场均进 1.07 / 失 2.20",
+        "homeGp": 15,
+        "awayGp": 15,
+        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
+        "advice": [
+          "主推仓位：Coventry City +1.25 @ 2.06，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.85%）。",
+          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
+        ]
+      },
+      "baseSummary": "ESPN 独立基本面：主队场均进1.40失1.40，客队场均进1.07失2.20。",
+      "summary": "ESPN 独立基本面：主队场均进1.40失1.40，客队场均进1.07失2.20。",
+      "marketTotalXg": 3.22,
+      "circuitBreaker": false,
+      "mainPick": {
+        "label": "Coventry City +1.25 @ 2.06",
+        "odds": 2.06,
+        "market": "ah_away",
+        "ev": "+10.19%",
+        "kelly": "2.85%",
+        "fair": "1.85"
+      },
+      "highOddsPick": {
+        "label": "Coventry City 胜 @ 7.90",
+        "odds": 7.9,
+        "market": "away",
+        "ev": "+22.65%",
+        "kelly": "0.82%",
+        "fair": "6.44"
+      },
+      "scorePick": {
+        "label": "1-1 (公允 @9.93)",
+        "odds": 9.93,
+        "ev": "高于公允可博",
+        "prob": "10.07%"
+      },
+      "confidence": "高把握",
+      "reason": "模型总球 3.25 vs 市场 3.22（差值 0.03，未熔断）；稳健最优「Coventry City +1.25 @ 2.06」高于公允 @1.85（EV +10.19%，1/4K 2.85%），在全盘口中期望值排第一入选。"
+    },
+    {
       "id": "20261219_bab6fbb8",
       "eventId": "bab6fbb8177710d49f5fc7187ebc1dea",
       "league": "EFL_CHAMP",
@@ -749,7 +749,7 @@
         1.88
       ],
       "bttsOdds": [],
-      "lastRefreshed": "11:43",
+      "lastRefreshed": "11:55",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "ESPN 独立基本面",
