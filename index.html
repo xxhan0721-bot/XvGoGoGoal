@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050807" />
   <link rel="apple-touch-icon" sizes="512x512" href="./apple-touch-icon.png?v=133" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=133" />
-  <title>GoGoGoal · 足球量化终端 v1.4.4</title>
+  <title>GoGoGoal · 足球量化终端 v1.4.5</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1048,7 +1048,7 @@
         <div class="brand-icon" aria-hidden="true">Xv</div>
         <div>
           <div class="brand-title">GoGoGoal</div>
-          <div class="brand-sub" id="brandSubText">v1.4.4 · 彭博战术台</div>
+          <div class="brand-sub" id="brandSubText">v1.4.5 · 彭博战术台</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -3732,44 +3732,47 @@
       function swapFinishedFromBackup(silent) {
         const matches = Array.isArray(picksState.matches) ? picksState.matches : [];
         const backups = Array.isArray(picksState.backupMatches) ? picksState.backupMatches : [];
-        if (!matches.length) return 0;
-        const usedKeys = new Set(matches.map(matchKey));
-        const availBackups = backups.filter(b => getMatchPhase(b) === "upcoming" && !usedKeys.has(matchKey(b)));
-        let swapped = 0;
-        let removed = 0;
-        const newMatches = [];
-        matches.forEach(m => {
-          if (getMatchPhase(m) === "finished") {
-            if (availBackups.length > 0) {
-              const nxt = availBackups.shift();
-              usedKeys.add(matchKey(nxt));
-              newMatches.push(nxt);
-              swapped++;
-            } else {
-              removed++;
-            }
-          } else {
-            newMatches.push(m);
-          }
-        });
-        if (swapped > 0 || removed > 0) {
+        if (!matches.length && !backups.length) return 0;
+        const day = new Date().getDay();
+        const targetQuota = (day === 0 || day === 6) ? 4 : 2;
+        const desiredCount = Math.max(matches.length, targetQuota);
+        const kept = matches.filter(m => getMatchPhase(m) !== "finished");
+        const removed = matches.length - kept.length;
+        const usedKeys = new Set(kept.map(matchKey));
+        // 优先补入「未开赛(upcoming)」，若不够再补「进行中(live)」，绝不丢弃进行中比赛导致 0 场空屏
+        const availBackups = backups
+          .filter(b => getMatchPhase(b) !== "finished" && !usedKeys.has(matchKey(b)))
+          .sort((a, b) => {
+            const pa = getMatchPhase(a) === "upcoming" ? 0 : 1;
+            const pb = getMatchPhase(b) === "upcoming" ? 0 : 1;
+            return pa - pb;
+          });
+        let added = 0;
+        const newMatches = kept.slice();
+        while (newMatches.length < desiredCount && availBackups.length > 0) {
+          const nxt = availBackups.shift();
+          usedKeys.add(matchKey(nxt));
+          newMatches.push(nxt);
+          added++;
+        }
+        if (added > 0 || removed > 0) {
           picksState.matches = newMatches;
           const keptKeys = new Set(newMatches.map(matchKey));
           picksState.backupMatches = backups.filter(b => !keptKeys.has(matchKey(b)) && getMatchPhase(b) !== "finished");
           safeSave(STORAGE_KEYS.picks, picksState);
           if (!silent) {
-            if (swapped > 0 && removed > 0) {
-              showToast("已替换 " + swapped + " 场新未开赛比赛，并隐藏 " + removed + " 场已完赛");
-            } else if (swapped > 0) {
-              showToast("已自动替换 " + swapped + " 场已完赛比赛，切至下一场未开赛");
+            if (added > 0 && removed > 0) {
+              showToast("已补入 " + added + " 场未完赛比赛，并隐藏 " + removed + " 场已完赛");
+            } else if (added > 0) {
+              showToast("已从备选池补入 " + added + " 场未完赛比赛");
             } else {
-              showToast("已隐藏 " + removed + " 场已完赛比赛（备选池暂无更多未开赛场次）");
+              showToast("已隐藏 " + removed + " 场已完赛比赛（备选池暂无更多未完赛场次）");
             }
           }
         } else if (!silent) {
           showToast("当前全部比赛均未完赛，无需切换");
         }
-        return swapped + removed;
+        return added + removed;
       }
 
       function decoratePhaseBadges() {
@@ -3827,7 +3830,7 @@
         const btn = document.getElementById("themeSwitchBtn");
         if (btn) btn.textContent = meta.btn;
         const sub = document.getElementById("brandSubText");
-        if (sub) sub.textContent = "v1.4.4 · " + meta.name;
+        if (sub) sub.textContent = "v1.4.5 · " + meta.name;
         const tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", meta.color);
         try { localStorage.setItem("gogogoal_theme_v1", k); } catch (e) {}
