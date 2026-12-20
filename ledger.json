@@ -1,5 +1,21 @@
 [
   {
+    "id": "auto_20261220_609b2e14_main",
+    "date": "2026-12-20",
+    "league": "意甲 Serie A",
+    "leagueKey": "SERIE_A",
+    "match": "罗马 vs 尤文图斯",
+    "pickType": "主推",
+    "score": "0-3",
+    "actualGoals": 3,
+    "predXg": 3.08,
+    "pick": "罗马 胜 @ 2.13",
+    "odds": 2.13,
+    "status": "全输",
+    "pnl": -100,
+    "noise": false
+  },
+  {
     "id": "auto_20261218_a59c135f_main",
     "date": "2026-12-18",
     "league": "意甲 Serie A",
