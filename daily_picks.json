@@ -1,71 +1,71 @@
 {
   "date": "2027-01-02",
   "cadence": "周末加码 (4场 · 备选10场)",
-  "generatedAt": "2027-01-02 15:18 北京时间",
+  "generatedAt": "2027-01-02 20:59 北京时间",
   "matches": [
     {
-      "id": "20270102_463e4b62",
-      "eventId": "463e4b62d1ce56e5db8c960ad4543782",
-      "league": "EPL",
-      "leagueLabel": "英超 EPL",
-      "kickoff": "01-02 20:30 北京时间",
-      "kickoffUtc": "2027-01-02T12:30:00+00:00",
+      "id": "20270102_19cd4e77",
+      "eventId": "19cd4e77eb4b0ccc0a46af26273d2cc6",
+      "league": "SERIE_A",
+      "leagueLabel": "意甲 Serie A",
+      "kickoff": "01-02 22:00 北京时间",
+      "kickoffUtc": "2027-01-02T14:00:00+00:00",
       "venue": "",
-      "home": "布莱顿",
-      "away": "曼联",
-      "homeEn": "Brighton and Hove Albion",
-      "awayEn": "Manchester United",
-      "sportKey": "soccer_epl",
-      "homeXg": 2.24,
-      "awayXg": 1.12,
+      "home": "佛罗伦萨",
+      "away": "拉齐奥",
+      "homeEn": "Fiorentina",
+      "awayEn": "Lazio",
+      "sportKey": "soccer_italy_serie_a",
+      "homeXg": 1.3,
+      "awayXg": 2.09,
       "congestion": "normal",
       "odds1x2": [
-        1.79,
-        4.21,
-        4.23
+        3.62,
+        3.91,
+        2.04
       ],
-      "ahLine": -0.75,
+      "ahLine": 0.5,
       "ahOdds": [
-        2.0,
-        1.91
+        1.89,
+        2.04
       ],
-      "ouLine": 3.25,
+      "ouLine": 3.0,
       "ouOdds": [
-        2.01,
-        1.88
+        1.82,
+        2.11
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
-        "homeRank": "第3名",
-        "awayRank": "第15名",
-        "homeRecord": "10胜4平4负 (34分)",
-        "awayRecord": "4胜5平9负 (17分)",
-        "homeGoals": "场均进 2.06 / 失 0.67",
-        "awayGoals": "场均进 1.39 / 失 1.94",
-        "homeGp": 18,
-        "awayGp": 18,
+        "homeRank": "第17名",
+        "awayRank": "第1名",
+        "homeRecord": "3胜3平10负 (12分)",
+        "awayRecord": "13胜3平0负 (42分)",
+        "homeGoals": "场均进 1.31 / 失 2.12",
+        "awayGoals": "场均进 2.50 / 失 0.94",
+        "homeGp": 16,
+        "awayGp": 16,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "rawEspnXg": "2.72-0.75",
-        "marketImpliedXg": "2.04-1.28",
+        "rawEspnXg": "1.10-2.53",
+        "marketImpliedXg": "1.39-1.90",
         "advice": [
-          "主推仓位：布莱顿 -0.75 @ 2.00，按 100 元/手参考投入约 100 元（1/4 凯利参考 3.62%）。",
+          "主推仓位：拉齐奥 -0.5 @ 2.04，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.73%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 2.04-1.28 ×70% + ESPN独立 2.72-0.75 ×30%）。ESPN 独立基本面：主队场均进2.06失0.67，客队场均进1.39失1.94。",
-      "summary": "70/30 融合定价（市场 2.04-1.28 ×70% + ESPN独立 2.72-0.75 ×30%）。ESPN 独立基本面：主队场均进2.06失0.67，客队场均进1.39失1.94。",
-      "marketTotalXg": 3.32,
+      "baseSummary": "70/30 融合定价（市场 1.39-1.90 ×70% + ESPN独立 1.10-2.53 ×30%）。ESPN 独立基本面：主队场均进1.31失2.12，客队场均进2.50失0.94。",
+      "summary": "70/30 融合定价（市场 1.39-1.90 ×70% + ESPN独立 1.10-2.53 ×30%）。ESPN 独立基本面：主队场均进1.31失2.12，客队场均进2.50失0.94。",
+      "marketTotalXg": 3.29,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "布莱顿 -0.75 @ 2.00",
-        "odds": 2.0,
-        "market": "ah_home",
-        "ev": "+12.31%",
-        "kelly": "3.62%",
-        "fair": "1.76"
+        "label": "拉齐奥 -0.5 @ 2.04",
+        "odds": 2.04,
+        "market": "ah_away",
+        "ev": "+11.34%",
+        "kelly": "2.73%",
+        "fair": "1.83"
       },
       "highOddsPick": {
         "label": "无高赔正 EV · 建议放弃",
@@ -76,26 +76,120 @@
         "fair": "-"
       },
       "modelWinProbs": [
-        0.6152,
-        0.2171,
-        0.1677
+        0.2242,
+        0.23,
+        0.5458
       ],
       "marketWinProbs": [
-        0.541,
-        0.23,
-        0.2289
+        0.2702,
+        0.2502,
+        0.4796
       ],
-      "sideDivergence": 0.0742,
+      "sideDivergence": 0.0662,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @10.15)",
-        "odds": 10.15,
+        "label": "1-1 (公允 @9.84)",
+        "odds": 9.84,
         "ev": "高于公允可博",
-        "prob": "9.85%"
+        "prob": "10.17%"
       },
       "confidence": "高把握",
-      "reason": "模型总球 3.36 vs 市场 3.32（差值 0.04，未熔断）；主胜概率 模型 61.5% vs 市场 54.1%；稳健最优「布莱顿 -0.75 @ 2.00」高于公允 @1.76（EV +12.31%，1/4K 3.62%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.39 vs 市场 3.29（差值 0.10，未熔断）；主胜概率 模型 22.4% vs 市场 27.0%；稳健最优「拉齐奥 -0.5 @ 2.04」高于公允 @1.83（EV +11.34%，1/4K 2.73%），在全盘口中期望值排第一入选。"
+    },
+    {
+      "id": "20270102_cfbcaad6",
+      "eventId": "cfbcaad691a9bb0dd489b71b3e36af54",
+      "league": "SERIE_A",
+      "leagueLabel": "意甲 Serie A",
+      "kickoff": "01-02 22:00 北京时间",
+      "kickoffUtc": "2027-01-02T14:00:00+00:00",
+      "venue": "",
+      "home": "都灵",
+      "away": "威尼斯",
+      "homeEn": "Torino",
+      "awayEn": "Venezia",
+      "sportKey": "soccer_italy_serie_a",
+      "homeXg": 1.52,
+      "awayXg": 1.08,
+      "congestion": "normal",
+      "odds1x2": [
+        2.4,
+        3.32,
+        3.26
+      ],
+      "ahLine": -0.25,
+      "ahOdds": [
+        2.05,
+        1.88
+      ],
+      "ouLine": 2.5,
+      "ouOdds": [
+        2.01,
+        1.89
+      ],
+      "bttsOdds": [],
+      "lastRefreshed": "20:59",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "fundamentals": {
+        "source": "市场70%+ESPN30%",
+        "homeRank": "第11名",
+        "awayRank": "第19名",
+        "homeRecord": "5胜4平7负 (19分)",
+        "awayRecord": "3胜2平11负 (11分)",
+        "homeGoals": "场均进 1.38 / 失 1.56",
+        "awayGoals": "场均进 0.69 / 失 1.75",
+        "homeGp": 16,
+        "awayGp": 16,
+        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
+        "rawEspnXg": "1.74-0.83",
+        "marketImpliedXg": "1.42-1.19",
+        "advice": [
+          "主推仓位：都灵 胜 @ 2.40，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.88%）。",
+          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
+        ]
+      },
+      "baseSummary": "70/30 融合定价（市场 1.42-1.19 ×70% + ESPN独立 1.74-0.83 ×30%）。ESPN 独立基本面：主队场均进1.38失1.56，客队场均进0.69失1.75。",
+      "summary": "70/30 融合定价（市场 1.42-1.19 ×70% + ESPN独立 1.74-0.83 ×30%）。ESPN 独立基本面：主队场均进1.38失1.56，客队场均进0.69失1.75。",
+      "marketTotalXg": 2.61,
+      "circuitBreaker": false,
+      "mainPick": {
+        "label": "都灵 胜 @ 2.40",
+        "odds": 2.4,
+        "market": "home",
+        "ev": "+10.55%",
+        "kelly": "1.88%",
+        "fair": "2.17"
+      },
+      "highOddsPick": {
+        "label": "都灵 -0.25 @ 2.05",
+        "odds": 2.05,
+        "market": "ah_home",
+        "ev": "+8.59%",
+        "kelly": "2.62%",
+        "fair": "1.86"
+      },
+      "modelWinProbs": [
+        0.4606,
+        0.2832,
+        0.2562
+      ],
+      "marketWinProbs": [
+        0.4067,
+        0.294,
+        0.2994
+      ],
+      "sideDivergence": 0.054,
+      "overfitAlert": false,
+      "overfitReasons": [],
+      "scorePick": {
+        "label": "1-1 (公允 @7.39)",
+        "odds": 7.39,
+        "ev": "高于公允可博",
+        "prob": "13.53%"
+      },
+      "confidence": "高把握",
+      "reason": "模型总球 2.60 vs 市场 2.61（差值 0.01，未熔断）；主胜概率 模型 46.1% vs 市场 40.7%；稳健最优「都灵 胜 @ 2.40」高于公允 @2.17（EV +10.55%，1/4K 1.88%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_ffc65ae8",
@@ -110,26 +204,26 @@
       "homeEn": "Sunderland",
       "awayEn": "Hull City",
       "sportKey": "soccer_epl",
-      "homeXg": 1.26,
-      "awayXg": 0.94,
+      "homeXg": 1.23,
+      "awayXg": 0.95,
       "congestion": "normal",
       "odds1x2": [
-        1.99,
-        3.24,
-        4.53
+        2.08,
+        3.2,
+        4.33
       ],
       "ahLine": -0.5,
       "ahOdds": [
-        2.0,
-        1.91
+        2.08,
+        1.85
       ],
       "ouLine": 2.0,
       "ouOdds": [
-        1.91,
-        1.97
+        1.98,
+        1.93
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -143,147 +237,53 @@
         "awayGp": 18,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "1.03-1.22",
-        "marketImpliedXg": "1.36-0.82",
+        "marketImpliedXg": "1.31-0.83",
         "advice": [
-          "主推仓位：赫尔城 +0.5 @ 1.91，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.97%）。",
+          "主推仓位：赫尔城 +0.5 @ 1.85，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.76%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 1.36-0.82 ×70% + ESPN独立 1.03-1.22 ×30%）。ESPN 独立基本面：主队场均进0.89失1.50，客队场均进1.28失1.22。",
-      "summary": "70/30 融合定价（市场 1.36-0.82 ×70% + ESPN独立 1.03-1.22 ×30%）。ESPN 独立基本面：主队场均进0.89失1.50，客队场均进1.28失1.22。",
-      "marketTotalXg": 2.18,
+      "baseSummary": "70/30 融合定价（市场 1.31-0.83 ×70% + ESPN独立 1.03-1.22 ×30%）。ESPN 独立基本面：主队场均进0.89失1.50，客队场均进1.28失1.22。",
+      "summary": "70/30 融合定价（市场 1.31-0.83 ×70% + ESPN独立 1.03-1.22 ×30%）。ESPN 独立基本面：主队场均进0.89失1.50，客队场均进1.28失1.22。",
+      "marketTotalXg": 2.14,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "赫尔城 +0.5 @ 1.91",
-        "odds": 1.91,
+        "label": "赫尔城 +0.5 @ 1.85",
+        "odds": 1.85,
         "market": "ah_away",
-        "ev": "+10.80%",
-        "kelly": "2.97%",
-        "fair": "1.72"
+        "ev": "+9.38%",
+        "kelly": "2.76%",
+        "fair": "1.69"
       },
       "highOddsPick": {
-        "label": "赫尔城 胜 @ 4.53",
-        "odds": 4.53,
+        "label": "赫尔城 胜 @ 4.33",
+        "odds": 4.33,
         "market": "away",
-        "ev": "+17.59%",
-        "kelly": "1.25%",
-        "fair": "3.85"
+        "ev": "+15.95%",
+        "kelly": "1.20%",
+        "fair": "3.73"
       },
       "modelWinProbs": [
-        0.4199,
-        0.3205,
-        0.2596
+        0.4088,
+        0.3235,
+        0.2678
       ],
       "marketWinProbs": [
-        0.487,
-        0.2991,
-        0.2139
+        0.4694,
+        0.3051,
+        0.2255
       ],
-      "sideDivergence": 0.0671,
+      "sideDivergence": 0.0606,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @6.74)",
-        "odds": 6.74,
+        "label": "1-1 (公允 @6.70)",
+        "odds": 6.7,
         "ev": "高于公允可博",
-        "prob": "14.83%"
-      },
-      "confidence": "高把握",
-      "reason": "模型总球 2.20 vs 市场 2.18（差值 0.02，未熔断）；主胜概率 模型 42.0% vs 市场 48.7%；稳健最优「赫尔城 +0.5 @ 1.91」高于公允 @1.72（EV +10.80%，1/4K 2.97%），在全盘口中期望值排第一入选。"
-    },
-    {
-      "id": "20270102_19cd4e77",
-      "eventId": "19cd4e77eb4b0ccc0a46af26273d2cc6",
-      "league": "SERIE_A",
-      "leagueLabel": "意甲 Serie A",
-      "kickoff": "01-02 22:00 北京时间",
-      "kickoffUtc": "2027-01-02T14:00:00+00:00",
-      "venue": "",
-      "home": "佛罗伦萨",
-      "away": "拉齐奥",
-      "homeEn": "Fiorentina",
-      "awayEn": "Lazio",
-      "sportKey": "soccer_italy_serie_a",
-      "homeXg": 1.29,
-      "awayXg": 2.07,
-      "congestion": "normal",
-      "odds1x2": [
-        3.58,
-        3.92,
-        2.01
-      ],
-      "ahLine": 0.5,
-      "ahOdds": [
-        1.89,
-        2.02
-      ],
-      "ouLine": 3.0,
-      "ouOdds": [
-        1.85,
-        2.04
-      ],
-      "bttsOdds": [],
-      "lastRefreshed": "15:18",
-      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "fundamentals": {
-        "source": "市场70%+ESPN30%",
-        "homeRank": "第17名",
-        "awayRank": "第1名",
-        "homeRecord": "3胜3平10负 (12分)",
-        "awayRecord": "13胜3平0负 (42分)",
-        "homeGoals": "场均进 1.31 / 失 2.12",
-        "awayGoals": "场均进 2.50 / 失 0.94",
-        "homeGp": 16,
-        "awayGp": 16,
-        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "rawEspnXg": "1.10-2.53",
-        "marketImpliedXg": "1.37-1.88",
-        "advice": [
-          "主推仓位：拉齐奥 -0.5 @ 2.02，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.41%）。",
-          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
-        ]
-      },
-      "baseSummary": "70/30 融合定价（市场 1.37-1.88 ×70% + ESPN独立 1.10-2.53 ×30%）。ESPN 独立基本面：主队场均进1.31失2.12，客队场均进2.50失0.94。",
-      "summary": "70/30 融合定价（市场 1.37-1.88 ×70% + ESPN独立 1.10-2.53 ×30%）。ESPN 独立基本面：主队场均进1.31失2.12，客队场均进2.50失0.94。",
-      "marketTotalXg": 3.25,
-      "circuitBreaker": false,
-      "mainPick": {
-        "label": "拉齐奥 -0.5 @ 2.02",
-        "odds": 2.02,
-        "market": "ah_away",
-        "ev": "+9.82%",
-        "kelly": "2.41%",
-        "fair": "1.84"
-      },
-      "highOddsPick": {
-        "label": "无高赔正 EV · 建议放弃",
-        "odds": 0,
-        "market": "pass",
-        "ev": "0.00%",
-        "kelly": "0.00%",
-        "fair": "-"
-      },
-      "modelWinProbs": [
-        0.2248,
-        0.2316,
-        0.5436
-      ],
-      "marketWinProbs": [
-        0.2707,
-        0.2472,
-        0.4821
-      ],
-      "sideDivergence": 0.0615,
-      "overfitAlert": false,
-      "overfitReasons": [],
-      "scorePick": {
-        "label": "1-1 (公允 @9.71)",
-        "odds": 9.71,
-        "ev": "高于公允可博",
-        "prob": "10.30%"
+        "prob": "14.93%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 3.36 vs 市场 3.25（差值 0.11，未熔断）；主胜概率 模型 22.5% vs 市场 27.1%；稳健最优「拉齐奥 -0.5 @ 2.02」高于公允 @1.84（EV +9.82%，1/4K 2.41%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 2.18 vs 市场 2.14（差值 0.04，未熔断）；主胜概率 模型 40.9% vs 市场 46.9%；稳健最优「赫尔城 +0.5 @ 1.85」高于公允 @1.69（EV +9.38%，1/4K 2.76%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_4a44ba4a",
@@ -298,26 +298,26 @@
       "homeEn": "Inter Milan",
       "awayEn": "Sassuolo",
       "sportKey": "soccer_italy_serie_a",
-      "homeXg": 3.11,
+      "homeXg": 3.12,
       "awayXg": 1.02,
       "congestion": "normal",
       "odds1x2": [
         1.24,
-        7.44,
-        10.13
+        7.48,
+        10.23
       ],
       "ahLine": -2.0,
       "ahOdds": [
-        2.07,
-        1.83
+        2.05,
+        1.84
       ],
       "ouLine": 3.5,
       "ouOdds": [
-        1.85,
-        2.03
+        1.84,
+        2.04
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -331,150 +331,151 @@
         "awayGp": 16,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "3.69-1.27",
-        "marketImpliedXg": "2.86-0.92",
+        "marketImpliedXg": "2.88-0.92",
         "advice": [
-          "主推仓位：大 3.5 球 @ 1.85，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.76%）。",
+          "主推仓位：大 3.5 球 @ 1.84，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.72%）。",
           "备选容错：当前 3.5 球为非整数盘（无走水），控制单注不超过半手至一手。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 2.86-0.92 ×70% + ESPN独立 3.69-1.27 ×30%）。ESPN 独立基本面：主队场均进3.00失1.56，客队场均进1.38失2.12。",
-      "summary": "70/30 融合定价（市场 2.86-0.92 ×70% + ESPN独立 3.69-1.27 ×30%）。ESPN 独立基本面：主队场均进3.00失1.56，客队场均进1.38失2.12。",
-      "marketTotalXg": 3.78,
+      "baseSummary": "70/30 融合定价（市场 2.88-0.92 ×70% + ESPN独立 3.69-1.27 ×30%）。ESPN 独立基本面：主队场均进3.00失1.56，客队场均进1.38失2.12。",
+      "summary": "70/30 融合定价（市场 2.88-0.92 ×70% + ESPN独立 3.69-1.27 ×30%）。ESPN 独立基本面：主队场均进3.00失1.56，客队场均进1.38失2.12。",
+      "marketTotalXg": 3.8,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "大 3.5 球 @ 1.85",
-        "odds": 1.85,
+        "label": "大 3.5 球 @ 1.84",
+        "odds": 1.84,
         "market": "over",
-        "ev": "+9.40%",
-        "kelly": "2.76%",
+        "ev": "+9.15%",
+        "kelly": "2.72%",
         "fair": "1.69"
       },
       "highOddsPick": {
-        "label": "国际米兰 -2 @ 2.07",
-        "odds": 2.07,
+        "label": "国际米兰 -2 @ 2.05",
+        "odds": 2.05,
         "market": "ah_home",
-        "ev": "+2.91%",
-        "kelly": "0.85%",
-        "fair": "2.00"
+        "ev": "+2.50%",
+        "kelly": "0.75%",
+        "fair": "1.99"
       },
       "modelWinProbs": [
-        0.7797,
-        0.1363,
-        0.084
+        0.7809,
+        0.1356,
+        0.0835
       ],
       "marketWinProbs": [
-        0.7757,
-        0.1293,
-        0.095
+        0.777,
+        0.1288,
+        0.0942
       ],
-      "sideDivergence": 0.0109,
+      "sideDivergence": 0.0107,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "3-1 (公允 @12.15)",
-        "odds": 12.15,
+        "label": "3-1 (公允 @12.16)",
+        "odds": 12.16,
         "ev": "高于公允可博",
-        "prob": "8.23%"
+        "prob": "8.22%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 4.13 vs 市场 3.78（差值 0.35，未熔断）；主胜概率 模型 78.0% vs 市场 77.6%；稳健最优「大 3.5 球 @ 1.85」高于公允 @1.69（EV +9.40%，1/4K 2.76%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 4.14 vs 市场 3.80（差值 0.34，未熔断）；主胜概率 模型 78.1% vs 市场 77.7%；稳健最优「大 3.5 球 @ 1.84」高于公允 @1.69（EV +9.15%，1/4K 2.72%），在全盘口中期望值排第一入选。"
     }
   ],
   "backupMatches": [
     {
-      "id": "20270102_cfbcaad6",
-      "eventId": "cfbcaad691a9bb0dd489b71b3e36af54",
+      "id": "20270102_a4b6f876",
+      "eventId": "a4b6f876d00cf267fe28f4bca33b3f4e",
       "league": "SERIE_A",
       "leagueLabel": "意甲 Serie A",
-      "kickoff": "01-02 22:00 北京时间",
-      "kickoffUtc": "2027-01-02T14:00:00+00:00",
+      "kickoff": "01-04 01:00 北京时间",
+      "kickoffUtc": "2027-01-03T17:00:00+00:00",
       "venue": "",
-      "home": "都灵",
-      "away": "威尼斯",
-      "homeEn": "Torino",
-      "awayEn": "Venezia",
+      "home": "帕尔马",
+      "away": "那不勒斯",
+      "homeEn": "Parma",
+      "awayEn": "Napoli",
       "sportKey": "soccer_italy_serie_a",
-      "homeXg": 1.53,
-      "awayXg": 1.04,
+      "homeXg": 0.85,
+      "awayXg": 1.96,
       "congestion": "normal",
       "odds1x2": [
-        2.28,
-        3.34,
-        3.42
+        7.47,
+        4.95,
+        1.43
       ],
-      "ahLine": -0.25,
+      "ahLine": 1.25,
       "ahOdds": [
         1.95,
         1.95
       ],
-      "ouLine": 2.5,
+      "ouLine": 2.75,
       "ouOdds": [
-        2.05,
-        1.85
+        1.86,
+        2.03
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
-        "homeRank": "第11名",
-        "awayRank": "第19名",
-        "homeRecord": "5胜4平7负 (19分)",
-        "awayRecord": "3胜2平11负 (11分)",
-        "homeGoals": "场均进 1.38 / 失 1.56",
-        "awayGoals": "场均进 0.69 / 失 1.75",
+        "homeRank": "第20名",
+        "awayRank": "第10名",
+        "homeRecord": "3胜2平11负 (11分)",
+        "awayRecord": "5胜6平5负 (21分)",
+        "homeGoals": "场均进 0.75 / 失 1.88",
+        "awayGoals": "场均进 1.38 / 失 1.12",
         "homeGp": 16,
         "awayGp": 16,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "rawEspnXg": "1.74-0.83",
-        "marketImpliedXg": "1.44-1.13",
+        "rawEspnXg": "0.87-1.46",
+        "marketImpliedXg": "0.84-2.18",
         "advice": [
-          "主推仓位：都灵 胜 @ 2.28，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.52%）。",
+          "主推仓位：帕尔马 +1.25 @ 1.95，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.68%）。",
+          "备选容错：若看好进球偏少且想提升容错，可关注「小 2.75 球 @ 2.03」。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 1.44-1.13 ×70% + ESPN独立 1.74-0.83 ×30%）。ESPN 独立基本面：主队场均进1.38失1.56，客队场均进0.69失1.75。",
-      "summary": "70/30 融合定价（市场 1.44-1.13 ×70% + ESPN独立 1.74-0.83 ×30%）。ESPN 独立基本面：主队场均进1.38失1.56，客队场均进0.69失1.75。",
-      "marketTotalXg": 2.57,
+      "baseSummary": "70/30 融合定价（市场 0.84-2.18 ×70% + ESPN独立 0.87-1.46 ×30%）。ESPN 独立基本面：主队场均进0.75失1.88，客队场均进1.38失1.12。",
+      "summary": "70/30 融合定价（市场 0.84-2.18 ×70% + ESPN独立 0.87-1.46 ×30%）。ESPN 独立基本面：主队场均进0.75失1.88，客队场均进1.38失1.12。",
+      "marketTotalXg": 3.02,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "都灵 胜 @ 2.28",
-        "odds": 2.28,
-        "market": "home",
-        "ev": "+7.77%",
-        "kelly": "1.52%",
-        "fair": "2.12"
+        "label": "帕尔马 +1.25 @ 1.95",
+        "odds": 1.95,
+        "market": "ah_home",
+        "ev": "+8.49%",
+        "kelly": "2.68%",
+        "fair": "1.78"
       },
       "highOddsPick": {
-        "label": "无高赔正 EV · 建议放弃",
-        "odds": 0,
-        "market": "pass",
-        "ev": "0.00%",
-        "kelly": "0.00%",
-        "fair": "-"
+        "label": "平局 @ 4.95",
+        "odds": 4.95,
+        "market": "draw",
+        "ev": "+15.31%",
+        "kelly": "0.97%",
+        "fair": "4.29"
       },
       "modelWinProbs": [
-        0.4727,
-        0.283,
-        0.2443
+        0.1444,
+        0.2329,
+        0.6227
       ],
       "marketWinProbs": [
-        0.4257,
-        0.2906,
-        0.2838
+        0.1293,
+        0.1952,
+        0.6755
       ],
-      "sideDivergence": 0.047,
+      "sideDivergence": 0.0529,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @7.40)",
-        "odds": 7.4,
+        "label": "0-2 (公允 @8.65)",
+        "odds": 8.65,
         "ev": "高于公允可博",
-        "prob": "13.52%"
+        "prob": "11.56%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 2.57 vs 市场 2.57（差值 0.00，未熔断）；主胜概率 模型 47.3% vs 市场 42.6%；稳健最优「都灵 胜 @ 2.28」高于公允 @2.12（EV +7.77%，1/4K 1.52%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 2.81 vs 市场 3.02（差值 0.21，未熔断）；主胜概率 模型 14.4% vs 市场 12.9%；稳健最优「帕尔马 +1.25 @ 1.95」高于公允 @1.78（EV +8.49%，1/4K 2.68%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_65fb374c",
@@ -489,26 +490,26 @@
       "homeEn": "Brentford",
       "awayEn": "Crystal Palace",
       "sportKey": "soccer_epl",
-      "homeXg": 2.27,
-      "awayXg": 0.94,
+      "homeXg": 2.25,
+      "awayXg": 0.95,
       "congestion": "normal",
       "odds1x2": [
-        1.55,
-        4.43,
-        6.09
+        1.58,
+        4.37,
+        5.94
       ],
       "ahLine": -1.0,
       "ahOdds": [
-        1.91,
-        2.0
+        1.96,
+        1.96
       ],
-      "ouLine": 3.0,
+      "ouLine": 2.75,
       "ouOdds": [
-        2.12,
-        1.79
+        1.88,
+        2.03
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -522,24 +523,23 @@
         "awayGp": 18,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "2.75-0.91",
-        "marketImpliedXg": "2.06-0.95",
+        "marketImpliedXg": "2.04-0.97",
         "advice": [
-          "主推仓位：大 3 球 @ 2.12，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.00%）。",
-          "备选容错：当前 3 球为整数盘，恰好打出可全额走水退本，容错较高。",
+          "主推仓位：布伦特福德 -1 @ 1.96，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.48%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 2.06-0.95 ×70% + ESPN独立 2.75-0.91 ×30%）。ESPN 独立基本面：主队场均进1.78失1.00，客队场均进1.28失2.28。",
-      "summary": "70/30 融合定价（市场 2.06-0.95 ×70% + ESPN独立 2.75-0.91 ×30%）。ESPN 独立基本面：主队场均进1.78失1.00，客队场均进1.28失2.28。",
+      "baseSummary": "70/30 融合定价（市场 2.04-0.97 ×70% + ESPN独立 2.75-0.91 ×30%）。ESPN 独立基本面：主队场均进1.78失1.00，客队场均进1.28失2.28。",
+      "summary": "70/30 融合定价（市场 2.04-0.97 ×70% + ESPN独立 2.75-0.91 ×30%）。ESPN 独立基本面：主队场均进1.78失1.00，客队场均进1.28失2.28。",
       "marketTotalXg": 3.01,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "大 3 球 @ 2.12",
-        "odds": 2.12,
-        "market": "over",
-        "ev": "+6.98%",
-        "kelly": "2.00%",
-        "fair": "1.95"
+        "label": "布伦特福德 -1 @ 1.96",
+        "odds": 1.96,
+        "market": "ah_home",
+        "ev": "+7.43%",
+        "kelly": "2.48%",
+        "fair": "1.79"
       },
       "highOddsPick": {
         "label": "无高赔正 EV · 建议放弃",
@@ -550,26 +550,26 @@
         "fair": "-"
       },
       "modelWinProbs": [
-        0.6622,
-        0.2073,
-        0.1306
+        0.656,
+        0.2098,
+        0.1342
       ],
       "marketWinProbs": [
-        0.6233,
-        0.2181,
-        0.1586
+        0.6144,
+        0.2221,
+        0.1634
       ],
-      "sideDivergence": 0.0389,
+      "sideDivergence": 0.0416,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "2-0 (公允 @9.62)",
-        "odds": 9.62,
+        "label": "2-0 (公允 @9.69)",
+        "odds": 9.69,
         "ev": "高于公允可博",
-        "prob": "10.40%"
+        "prob": "10.32%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 3.21 vs 市场 3.01（差值 0.20，未熔断）；主胜概率 模型 66.2% vs 市场 62.3%；稳健最优「大 3 球 @ 2.12」高于公允 @1.95（EV +6.98%，1/4K 2.00%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.20 vs 市场 3.01（差值 0.19，未熔断）；主胜概率 模型 65.6% vs 市场 61.4%；稳健最优「布伦特福德 -1 @ 1.96」高于公允 @1.79（EV +7.43%，1/4K 2.48%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_4702c088",
@@ -584,26 +584,26 @@
       "homeEn": "Espanyol",
       "awayEn": "Barcelona",
       "sportKey": "soccer_spain_la_liga",
-      "homeXg": 0.94,
-      "awayXg": 2.86,
+      "homeXg": 0.95,
+      "awayXg": 2.88,
       "congestion": "normal",
       "odds1x2": [
-        13.25,
-        8.19,
+        13.01,
+        7.89,
         1.19
       ],
       "ahLine": 2.25,
       "ahOdds": [
-        1.8,
-        2.11
+        1.81,
+        2.12
       ],
       "ouLine": 3.75,
       "ouOdds": [
-        1.85,
-        2.03
+        1.83,
+        2.08
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -617,54 +617,54 @@
         "awayGp": 18,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "1.02-2.22",
-        "marketImpliedXg": "0.90-3.14",
+        "marketImpliedXg": "0.92-3.16",
         "advice": [
-          "主推仓位：西班牙人 +2.25 @ 1.80，按 100 元/手参考投入约 100 元（1/4 凯利参考 2.34%）。",
-          "备选容错：若看好进球偏少且想提升容错，可关注「小 3.75 球 @ 2.03」。",
+          "主推仓位：小 3.75 球 @ 2.08，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.89%）。",
+          "备选容错：当前 3.75 球为非整数盘（无走水），控制单注不超过半手至一手。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 0.90-3.14 ×70% + ESPN独立 1.02-2.22 ×30%）。ESPN 独立基本面：主队场均进1.12失1.00，客队场均进3.94失1.00。",
-      "summary": "70/30 融合定价（市场 0.90-3.14 ×70% + ESPN独立 1.02-2.22 ×30%）。ESPN 独立基本面：主队场均进1.12失1.00，客队场均进3.94失1.00。",
-      "marketTotalXg": 4.04,
+      "baseSummary": "70/30 融合定价（市场 0.92-3.16 ×70% + ESPN独立 1.02-2.22 ×30%）。ESPN 独立基本面：主队场均进1.12失1.00，客队场均进3.94失1.00。",
+      "summary": "70/30 融合定价（市场 0.92-3.16 ×70% + ESPN独立 1.02-2.22 ×30%）。ESPN 独立基本面：主队场均进1.12失1.00，客队场均进3.94失1.00。",
+      "marketTotalXg": 4.08,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "西班牙人 +2.25 @ 1.80",
-        "odds": 1.8,
-        "market": "ah_home",
-        "ev": "+6.43%",
-        "kelly": "2.34%",
-        "fair": "1.68"
+        "label": "小 3.75 球 @ 2.08",
+        "odds": 2.08,
+        "market": "under",
+        "ev": "+6.97%",
+        "kelly": "1.89%",
+        "fair": "1.93"
       },
       "highOddsPick": {
-        "label": "平局 @ 8.19",
-        "odds": 8.19,
+        "label": "平局 @ 7.89",
+        "odds": 7.89,
         "market": "draw",
-        "ev": "+24.27%",
-        "kelly": "0.84%",
-        "fair": "6.59"
+        "ev": "+18.93%",
+        "kelly": "0.69%",
+        "fair": "6.63"
       },
       "modelWinProbs": [
-        0.0876,
-        0.1517,
-        0.7606
+        0.0878,
+        0.1507,
+        0.7615
       ],
       "marketWinProbs": [
-        0.0727,
-        0.1176,
-        0.8096
+        0.0736,
+        0.1214,
+        0.805
       ],
-      "sideDivergence": 0.049,
+      "sideDivergence": 0.0435,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "0-2 (公允 @10.93)",
-        "odds": 10.93,
+        "label": "0-2 (公允 @11.10)",
+        "odds": 11.1,
         "ev": "高于公允可博",
-        "prob": "9.15%"
+        "prob": "9.01%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 3.80 vs 市场 4.04（差值 0.24，未熔断）；主胜概率 模型 8.8% vs 市场 7.3%；稳健最优「西班牙人 +2.25 @ 1.80」高于公允 @1.68（EV +6.43%，1/4K 2.34%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.83 vs 市场 4.08（差值 0.25，未熔断）；主胜概率 模型 8.8% vs 市场 7.4%；稳健最优「小 3.75 球 @ 2.08」高于公允 @1.93（EV +6.97%，1/4K 1.89%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_c56867f3",
@@ -679,26 +679,26 @@
       "homeEn": "Monza",
       "awayEn": "AC Milan",
       "sportKey": "soccer_italy_serie_a",
-      "homeXg": 1.12,
-      "awayXg": 1.76,
+      "homeXg": 1.13,
+      "awayXg": 1.75,
       "congestion": "normal",
       "odds1x2": [
-        4.28,
-        3.69,
-        1.89
+        4.19,
+        3.73,
+        1.93
       ],
       "ahLine": 0.5,
       "ahOdds": [
-        2.01,
-        1.9
+        1.99,
+        1.93
       ],
       "ouLine": 2.5,
       "ouOdds": [
         1.92,
-        1.97
+        1.99
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -712,16 +712,16 @@
         "awayGp": 16,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "1.33-1.97",
-        "marketImpliedXg": "1.03-1.67",
+        "marketImpliedXg": "1.05-1.66",
         "advice": [
           "主推仓位：大 2.5 球 @ 1.92，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.49%）。",
           "备选容错：当前 2.5 球为非整数盘（无走水），控制单注不超过半手至一手。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 1.03-1.67 ×70% + ESPN独立 1.33-1.97 ×30%）。ESPN 独立基本面：主队场均进1.62失1.94，客队场均进2.00失1.00。",
-      "summary": "70/30 融合定价（市场 1.03-1.67 ×70% + ESPN独立 1.33-1.97 ×30%）。ESPN 独立基本面：主队场均进1.62失1.94，客队场均进2.00失1.00。",
-      "marketTotalXg": 2.7,
+      "baseSummary": "70/30 融合定价（市场 1.05-1.66 ×70% + ESPN独立 1.33-1.97 ×30%）。ESPN 独立基本面：主队场均进1.62失1.94，客队场均进2.00失1.00。",
+      "summary": "70/30 融合定价（市场 1.05-1.66 ×70% + ESPN独立 1.33-1.97 ×30%）。ESPN 独立基本面：主队场均进1.62失1.94，客队场均进2.00失1.00。",
+      "marketTotalXg": 2.71,
       "circuitBreaker": false,
       "mainPick": {
         "label": "大 2.5 球 @ 1.92",
@@ -740,26 +740,121 @@
         "fair": "-"
       },
       "modelWinProbs": [
-        0.2294,
-        0.2592,
-        0.5114
+        0.2332,
+        0.2601,
+        0.5067
       ],
       "marketWinProbs": [
-        0.226,
-        0.2622,
-        0.5118
+        0.2329,
+        0.2616,
+        0.5055
       ],
-      "sideDivergence": 0.0034,
+      "sideDivergence": 0.0011,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @8.14)",
-        "odds": 8.14,
+        "label": "1-1 (公允 @8.12)",
+        "odds": 8.12,
         "ev": "高于公允可博",
-        "prob": "12.28%"
+        "prob": "12.32%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 2.88 vs 市场 2.70（差值 0.18，未熔断）；主胜概率 模型 22.9% vs 市场 22.6%；稳健最优「大 2.5 球 @ 1.92」高于公允 @1.82（EV +5.48%，1/4K 1.49%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 2.88 vs 市场 2.71（差值 0.17，未熔断）；主胜概率 模型 23.3% vs 市场 23.3%；稳健最优「大 2.5 球 @ 1.92」高于公允 @1.82（EV +5.48%，1/4K 1.49%），在全盘口中期望值排第一入选。"
+    },
+    {
+      "id": "20270102_71ae9875",
+      "eventId": "71ae98755d91051c7f0644ef3f811520",
+      "league": "EPL",
+      "leagueLabel": "英超 EPL",
+      "kickoff": "01-04 00:30 北京时间",
+      "kickoffUtc": "2027-01-03T16:30:00+00:00",
+      "venue": "",
+      "home": "曼城",
+      "away": "热刺",
+      "homeEn": "Manchester City",
+      "awayEn": "Tottenham Hotspur",
+      "sportKey": "soccer_epl",
+      "homeXg": 1.83,
+      "awayXg": 1.05,
+      "congestion": "normal",
+      "odds1x2": [
+        1.72,
+        4.14,
+        4.74
+      ],
+      "ahLine": -0.75,
+      "ahOdds": [
+        1.91,
+        2.0
+      ],
+      "ouLine": 3.0,
+      "ouOdds": [
+        2.07,
+        1.83
+      ],
+      "bttsOdds": [],
+      "lastRefreshed": "20:59",
+      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
+      "fundamentals": {
+        "source": "市场70%+ESPN30%",
+        "homeRank": "第2名",
+        "awayRank": "第12名",
+        "homeRecord": "10胜5平3负 (35分)",
+        "awayRecord": "6胜6平6负 (24分)",
+        "homeGoals": "场均进 1.89 / 失 1.22",
+        "awayGoals": "场均进 1.06 / 失 1.00",
+        "homeGp": 18,
+        "awayGp": 18,
+        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
+        "rawEspnXg": "1.55-0.92",
+        "marketImpliedXg": "1.95-1.10",
+        "advice": [
+          "主推仓位：小 3 球 @ 1.83，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.87%）。",
+          "备选容错：当前 3 球为整数盘，恰好打出可全额走水退本，容错较高。",
+          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
+        ]
+      },
+      "baseSummary": "70/30 融合定价（市场 1.95-1.10 ×70% + ESPN独立 1.55-0.92 ×30%）。ESPN 独立基本面：主队场均进1.89失1.22，客队场均进1.06失1.00。",
+      "summary": "70/30 融合定价（市场 1.95-1.10 ×70% + ESPN独立 1.55-0.92 ×30%）。ESPN 独立基本面：主队场均进1.89失1.22，客队场均进1.06失1.00。",
+      "marketTotalXg": 3.05,
+      "circuitBreaker": false,
+      "mainPick": {
+        "label": "小 3 球 @ 1.83",
+        "odds": 1.83,
+        "market": "under",
+        "ev": "+4.81%",
+        "kelly": "1.87%",
+        "fair": "1.72"
+      },
+      "highOddsPick": {
+        "label": "平局 @ 4.14",
+        "odds": 4.14,
+        "market": "draw",
+        "ev": "+6.13%",
+        "kelly": "0.49%",
+        "fair": "3.90"
+      },
+      "modelWinProbs": [
+        0.5423,
+        0.2564,
+        0.2013
+      ],
+      "marketWinProbs": [
+        0.5623,
+        0.2336,
+        0.2041
+      ],
+      "sideDivergence": 0.02,
+      "overfitAlert": false,
+      "overfitReasons": [],
+      "scorePick": {
+        "label": "1-1 (公允 @8.20)",
+        "odds": 8.2,
+        "ev": "高于公允可博",
+        "prob": "12.19%"
+      },
+      "confidence": "正EV可博",
+      "reason": "模型总球 2.88 vs 市场 3.05（差值 0.17，未熔断）；主胜概率 模型 54.2% vs 市场 56.2%；稳健最优「小 3 球 @ 1.83」高于公允 @1.72（EV +4.81%，1/4K 1.87%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_59cacc32",
@@ -793,7 +888,7 @@
         2.04
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -857,101 +952,6 @@
       "reason": "模型总球 3.18 vs 市场 3.03（差值 0.15，未熔断）；主胜概率 模型 28.4% vs 市场 27.6%；稳健最优「大 2.75 球 @ 1.85」高于公允 @1.76（EV +4.47%，1/4K 1.56%），在全盘口中期望值排第一入选。"
     },
     {
-      "id": "20270102_ff08e916",
-      "eventId": "ff08e916069f446df13d7d0f27d89022",
-      "league": "LA_LIGA",
-      "leagueLabel": "西甲 La Liga",
-      "kickoff": "01-02 21:00 北京时间",
-      "kickoffUtc": "2027-01-02T13:00:00+00:00",
-      "venue": "",
-      "home": "巴列卡诺",
-      "away": "Atlético Madrid",
-      "homeEn": "Rayo Vallecano",
-      "awayEn": "Atlético Madrid",
-      "sportKey": "soccer_spain_la_liga",
-      "homeXg": 1.09,
-      "awayXg": 1.97,
-      "congestion": "normal",
-      "odds1x2": [
-        5.13,
-        4.09,
-        1.68
-      ],
-      "ahLine": 0.75,
-      "ahOdds": [
-        2.04,
-        1.87
-      ],
-      "ouLine": 2.75,
-      "ouOdds": [
-        1.95,
-        1.93
-      ],
-      "bttsOdds": [],
-      "lastRefreshed": "15:18",
-      "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
-      "fundamentals": {
-        "source": "市场70%+ESPN30%",
-        "homeRank": "第11名",
-        "awayRank": "第3名",
-        "homeRecord": "6胜3平8负 (21分)",
-        "awayRecord": "12胜2平4负 (38分)",
-        "homeGoals": "场均进 1.24 / 失 1.88",
-        "awayGoals": "场均进 2.17 / 失 1.22",
-        "homeGp": 17,
-        "awayGp": 18,
-        "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
-        "rawEspnXg": "1.25-2.10",
-        "marketImpliedXg": "1.02-1.91",
-        "advice": [
-          "主推仓位：大 2.75 球 @ 1.95，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.39%）。",
-          "备选容错：当前 2.75 球为非整数盘（无走水），控制单注不超过半手至一手。",
-          "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
-        ]
-      },
-      "baseSummary": "70/30 融合定价（市场 1.02-1.91 ×70% + ESPN独立 1.25-2.10 ×30%）。ESPN 独立基本面：主队场均进1.24失1.88，客队场均进2.17失1.22。",
-      "summary": "70/30 融合定价（市场 1.02-1.91 ×70% + ESPN独立 1.25-2.10 ×30%）。ESPN 独立基本面：主队场均进1.24失1.88，客队场均进2.17失1.22。",
-      "marketTotalXg": 2.93,
-      "circuitBreaker": false,
-      "mainPick": {
-        "label": "大 2.75 球 @ 1.95",
-        "odds": 1.95,
-        "market": "over",
-        "ev": "+4.44%",
-        "kelly": "1.39%",
-        "fair": "1.86"
-      },
-      "highOddsPick": {
-        "label": "无高赔正 EV · 建议放弃",
-        "odds": 0,
-        "market": "pass",
-        "ev": "0.00%",
-        "kelly": "0.00%",
-        "fair": "-"
-      },
-      "modelWinProbs": [
-        0.1935,
-        0.2406,
-        0.5659
-      ],
-      "marketWinProbs": [
-        0.1884,
-        0.2363,
-        0.5753
-      ],
-      "sideDivergence": 0.0094,
-      "overfitAlert": false,
-      "overfitReasons": [],
-      "scorePick": {
-        "label": "1-1 (公允 @8.87)",
-        "odds": 8.87,
-        "ev": "高于公允可博",
-        "prob": "11.28%"
-      },
-      "confidence": "正EV可博",
-      "reason": "模型总球 3.06 vs 市场 2.93（差值 0.13，未熔断）；主胜概率 模型 19.4% vs 市场 18.8%；稳健最优「大 2.75 球 @ 1.95」高于公允 @1.86（EV +4.44%，1/4K 1.39%），在全盘口中期望值排第一入选。"
-    },
-    {
       "id": "20270102_c2478bdb",
       "eventId": "c2478bdbc2c0590f4acf60d1cc4c0f04",
       "league": "LA_LIGA",
@@ -964,26 +964,26 @@
       "homeEn": "Levante",
       "awayEn": "Valencia",
       "sportKey": "soccer_spain_la_liga",
-      "homeXg": 1.29,
-      "awayXg": 1.18,
+      "homeXg": 1.3,
+      "awayXg": 1.17,
       "congestion": "normal",
       "odds1x2": [
-        2.8,
-        3.23,
-        2.75
+        2.76,
+        3.24,
+        2.82
       ],
       "ahLine": 0.0,
       "ahOdds": [
-        1.97,
-        1.93
+        1.94,
+        1.98
       ],
       "ouLine": 2.25,
       "ouOdds": [
         1.88,
-        2.01
+        2.02
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -997,53 +997,53 @@
         "awayGp": 17,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "1.48-1.07",
-        "marketImpliedXg": "1.21-1.23",
+        "marketImpliedXg": "1.23-1.21",
         "advice": [
-          "主推仓位：莱万特 0 @ 1.97，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.53%）。",
+          "主推仓位：莱万特 0 @ 1.94，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.50%）。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 1.21-1.23 ×70% + ESPN独立 1.48-1.07 ×30%）。ESPN 独立基本面：主队场均进1.29失1.82，客队场均进0.88失1.47。",
-      "summary": "70/30 融合定价（市场 1.21-1.23 ×70% + ESPN独立 1.48-1.07 ×30%）。ESPN 独立基本面：主队场均进1.29失1.82，客队场均进0.88失1.47。",
+      "baseSummary": "70/30 融合定价（市场 1.23-1.21 ×70% + ESPN独立 1.48-1.07 ×30%）。ESPN 独立基本面：主队场均进1.29失1.82，客队场均进0.88失1.47。",
+      "summary": "70/30 融合定价（市场 1.23-1.21 ×70% + ESPN独立 1.48-1.07 ×30%）。ESPN 独立基本面：主队场均进1.29失1.82，客队场均进0.88失1.47。",
       "marketTotalXg": 2.44,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "莱万特 0 @ 1.97",
-        "odds": 1.97,
+        "label": "莱万特 0 @ 1.94",
+        "odds": 1.94,
         "market": "ah_home",
-        "ev": "+4.14%",
-        "kelly": "1.53%",
-        "fair": "1.86"
+        "ev": "+3.94%",
+        "kelly": "1.50%",
+        "fair": "1.84"
       },
       "highOddsPick": {
-        "label": "莱万特 胜 @ 2.80",
-        "odds": 2.8,
+        "label": "莱万特 胜 @ 2.76",
+        "odds": 2.76,
         "market": "home",
-        "ev": "+5.04%",
+        "ev": "+4.89%",
         "kelly": "0.70%",
-        "fair": "2.67"
+        "fair": "2.63"
       },
       "modelWinProbs": [
-        0.3752,
-        0.3024,
-        0.3225
+        0.3801,
+        0.3021,
+        0.3178
       ],
       "marketWinProbs": [
-        0.3466,
-        0.3005,
-        0.3529
+        0.3533,
+        0.3009,
+        0.3458
       ],
-      "sideDivergence": 0.0304,
+      "sideDivergence": 0.028,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @6.93)",
-        "odds": 6.93,
+        "label": "1-1 (公允 @6.94)",
+        "odds": 6.94,
         "ev": "高于公允可博",
-        "prob": "14.42%"
+        "prob": "14.41%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 2.47 vs 市场 2.44（差值 0.03，未熔断）；主胜概率 模型 37.5% vs 市场 34.7%；稳健最优「莱万特 0 @ 1.97」高于公允 @1.86（EV +4.14%，1/4K 1.53%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 2.47 vs 市场 2.44（差值 0.03，未熔断）；主胜概率 模型 38.0% vs 市场 35.3%；稳健最优「莱万特 0 @ 1.94」高于公允 @1.84（EV +3.94%，1/4K 1.50%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_67762642",
@@ -1058,26 +1058,26 @@
       "homeEn": "Chelsea",
       "awayEn": "Newcastle United",
       "sportKey": "soccer_epl",
-      "homeXg": 1.98,
+      "homeXg": 1.99,
       "awayXg": 1.31,
       "congestion": "normal",
       "odds1x2": [
         1.81,
-        4.04,
+        4.05,
         4.3
       ],
       "ahLine": -0.5,
       "ahOdds": [
         1.81,
-        2.11
+        2.12
       ],
       "ouLine": 3.0,
       "ouOdds": [
-        1.96,
-        1.93
+        1.94,
+        1.94
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -1091,54 +1091,54 @@
         "awayGp": 18,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "2.09-1.53",
-        "marketImpliedXg": "1.94-1.21",
+        "marketImpliedXg": "1.95-1.21",
         "advice": [
-          "主推仓位：大 3 球 @ 1.96，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.31%）。",
+          "主推仓位：大 3 球 @ 1.94，按 100 元/手参考投入约 100 元（1/4 凯利参考 1.20%）。",
           "备选容错：当前 3 球为整数盘，恰好打出可全额走水退本，容错较高。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 1.94-1.21 ×70% + ESPN独立 2.09-1.53 ×30%）。ESPN 独立基本面：主队场均进2.06失1.67，客队场均进1.56失1.39。",
-      "summary": "70/30 融合定价（市场 1.94-1.21 ×70% + ESPN独立 2.09-1.53 ×30%）。ESPN 独立基本面：主队场均进2.06失1.67，客队场均进1.56失1.39。",
-      "marketTotalXg": 3.15,
+      "baseSummary": "70/30 融合定价（市场 1.95-1.21 ×70% + ESPN独立 2.09-1.53 ×30%）。ESPN 独立基本面：主队场均进2.06失1.67，客队场均进1.56失1.39。",
+      "summary": "70/30 融合定价（市场 1.95-1.21 ×70% + ESPN独立 2.09-1.53 ×30%）。ESPN 独立基本面：主队场均进2.06失1.67，客队场均进1.56失1.39。",
+      "marketTotalXg": 3.16,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "大 3 球 @ 1.96",
-        "odds": 1.96,
+        "label": "大 3 球 @ 1.94",
+        "odds": 1.94,
         "market": "over",
-        "ev": "+3.93%",
-        "kelly": "1.31%",
-        "fair": "1.87"
+        "ev": "+3.50%",
+        "kelly": "1.20%",
+        "fair": "1.86"
       },
       "highOddsPick": {
         "label": "纽卡斯尔 胜 @ 4.30",
         "odds": 4.3,
         "market": "away",
-        "ev": "+2.97%",
-        "kelly": "0.23%",
-        "fair": "4.18"
+        "ev": "+2.37%",
+        "kelly": "0.18%",
+        "fair": "4.20"
       },
       "modelWinProbs": [
-        0.5175,
-        0.243,
-        0.2395
+        0.5198,
+        0.2421,
+        0.2381
       ],
       "marketWinProbs": [
-        0.5351,
-        0.2397,
-        0.2252
+        0.5354,
+        0.2393,
+        0.2254
       ],
-      "sideDivergence": 0.0175,
+      "sideDivergence": 0.0156,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "1-1 (公允 @9.16)",
-        "odds": 9.16,
+        "label": "1-1 (公允 @9.20)",
+        "odds": 9.2,
         "ev": "高于公允可博",
-        "prob": "10.92%"
+        "prob": "10.87%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 3.29 vs 市场 3.15（差值 0.14，未熔断）；主胜概率 模型 51.7% vs 市场 53.5%；稳健最优「大 3 球 @ 1.96」高于公允 @1.87（EV +3.93%，1/4K 1.31%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.30 vs 市场 3.16（差值 0.14，未熔断）；主胜概率 模型 52.0% vs 市场 53.5%；稳健最优「大 3 球 @ 1.94」高于公允 @1.86（EV +3.50%，1/4K 1.20%），在全盘口中期望值排第一入选。"
     },
     {
       "id": "20270102_e38c9cf0",
@@ -1172,7 +1172,7 @@
         1.87
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -1248,26 +1248,26 @@
       "homeEn": "Liverpool",
       "awayEn": "Coventry City",
       "sportKey": "soccer_epl",
-      "homeXg": 2.75,
-      "awayXg": 0.83,
+      "homeXg": 2.76,
+      "awayXg": 0.9,
       "congestion": "normal",
       "odds1x2": [
-        1.22,
-        7.09,
-        12.26
+        1.26,
+        6.73,
+        10.68
       ],
       "ahLine": -2.0,
       "ahOdds": [
-        2.0,
-        1.89
+        2.12,
+        1.81
       ],
       "ouLine": 3.5,
       "ouOdds": [
-        1.93,
-        1.94
+        1.85,
+        2.05
       ],
       "bttsOdds": [],
-      "lastRefreshed": "15:18",
+      "lastRefreshed": "20:59",
       "oddsDeltaNote": "云端自动拉取 Pinnacle/主流实时盘口",
       "fundamentals": {
         "source": "市场70%+ESPN30%",
@@ -1281,53 +1281,54 @@
         "awayGp": 18,
         "note": "攻防数据来自 ESPN 公开积分榜（带小样本贝叶斯收缩），完全独立于庄家赔率。",
         "rawEspnXg": "2.50-0.83",
-        "marketImpliedXg": "2.85-0.83",
+        "marketImpliedXg": "2.87-0.93",
         "advice": [
-          "主推仓位：考文垂 +2 @ 1.89，按 100 元/手参考投入约 100 元（1/4 凯利参考 0.87%）。",
+          "主推仓位：小 3.5 球 @ 2.05，按 100 元/手参考投入约 100 元（1/4 凯利参考 0.72%）。",
+          "备选容错：当前 3.5 球为非整数盘（无走水），控制单注不超过半手至一手。",
           "临场提醒：开球前 15–30 分钟点「联网刷盘口」复核水位，若 EV 转负立刻放弃。"
         ]
       },
-      "baseSummary": "70/30 融合定价（市场 2.85-0.83 ×70% + ESPN独立 2.50-0.83 ×30%）。ESPN 独立基本面：主队场均进1.61失1.06，客队场均进1.06失2.22。",
-      "summary": "70/30 融合定价（市场 2.85-0.83 ×70% + ESPN独立 2.50-0.83 ×30%）。ESPN 独立基本面：主队场均进1.61失1.06，客队场均进1.06失2.22。",
-      "marketTotalXg": 3.68,
+      "baseSummary": "70/30 融合定价（市场 2.87-0.93 ×70% + ESPN独立 2.50-0.83 ×30%）。ESPN 独立基本面：主队场均进1.61失1.06，客队场均进1.06失2.22。",
+      "summary": "70/30 融合定价（市场 2.87-0.93 ×70% + ESPN独立 2.50-0.83 ×30%）。ESPN 独立基本面：主队场均进1.61失1.06，客队场均进1.06失2.22。",
+      "marketTotalXg": 3.8,
       "circuitBreaker": false,
       "mainPick": {
-        "label": "考文垂 +2 @ 1.89",
-        "odds": 1.89,
-        "market": "ah_away",
-        "ev": "+2.45%",
-        "kelly": "0.87%",
-        "fair": "1.83"
+        "label": "小 3.5 球 @ 2.05",
+        "odds": 2.05,
+        "market": "under",
+        "ev": "+3.03%",
+        "kelly": "0.72%",
+        "fair": "1.99"
       },
       "highOddsPick": {
-        "label": "平局 @ 7.09",
-        "odds": 7.09,
+        "label": "平局 @ 6.73",
+        "odds": 6.73,
         "market": "draw",
-        "ev": "+9.91%",
-        "kelly": "0.41%",
-        "fair": "6.45"
+        "ev": "+6.89%",
+        "kelly": "0.30%",
+        "fair": "6.30"
       },
       "modelWinProbs": [
-        0.7666,
-        0.155,
-        0.0784
+        0.7536,
+        0.1588,
+        0.0875
       ],
       "marketWinProbs": [
-        0.7864,
-        0.1353,
-        0.0783
+        0.7662,
+        0.1434,
+        0.0904
       ],
-      "sideDivergence": 0.0198,
+      "sideDivergence": 0.0125,
       "overfitAlert": false,
       "overfitReasons": [],
       "scorePick": {
-        "label": "2-0 (公允 @9.49)",
-        "odds": 9.49,
+        "label": "2-0 (公允 @10.20)",
+        "odds": 10.2,
         "ev": "高于公允可博",
-        "prob": "10.54%"
+        "prob": "9.80%"
       },
       "confidence": "正EV可博",
-      "reason": "模型总球 3.58 vs 市场 3.68（差值 0.10，未熔断）；主胜概率 模型 76.7% vs 市场 78.6%；稳健最优「考文垂 +2 @ 1.89」高于公允 @1.83（EV +2.45%，1/4K 0.87%），在全盘口中期望值排第一入选。"
+      "reason": "模型总球 3.66 vs 市场 3.80（差值 0.14，未熔断）；主胜概率 模型 75.4% vs 市场 76.6%；稳健最优「小 3.5 球 @ 2.05」高于公允 @1.99（EV +3.03%，1/4K 0.72%），在全盘口中期望值排第一入选。"
     }
   ]
 }
